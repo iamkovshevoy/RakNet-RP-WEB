@@ -45,7 +45,7 @@ if($member['member_id'] && SecurityCode::isConfirmed($member))
 	{
 		echo "3";
 	}
-	elseif($number == $pnumber['Pnumber'])
+	elseif($number == $pnumber['Pnumber'] || Param::isServiceNumber($number))
 	{
 		echo "4";
 	}

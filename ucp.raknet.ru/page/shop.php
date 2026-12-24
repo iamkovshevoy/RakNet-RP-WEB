@@ -135,7 +135,7 @@ $style->content("{content}", "<div class=\"row\">
 														<label class=\"label\">Введите имя игрока</label>
 														<label class=\"input\"> 
 															<i class=\"icon-append fa fa-edit\"></i>
-															<input type=\"text\" maxlength=\"20\" id=\"oname\">
+															<input type=\"text\" maxlength=\"24\" id=\"oname\">
 															<b class=\"tooltip tooltip-top-right\">
 																<i class=\"fa fa-edit txt-color-teal\"></i> Введите имя игрока
 															</b>
@@ -145,7 +145,7 @@ $style->content("{content}", "<div class=\"row\">
 														<label class=\"label\">Придумайте новое имя игрока</label>
 														<label class=\"input\"> 
 															<i class=\"icon-append fa fa-edit\"></i>
-															<input type=\"text\" maxlength=\"20\" id=\"name\">
+															<input type=\"text\" maxlength=\"24\" id=\"name\">
 															<b class=\"tooltip tooltip-top-right\">
 																<i class=\"fa fa-edit txt-color-teal\"></i> Придумайте новое имя игрока
 															</b>

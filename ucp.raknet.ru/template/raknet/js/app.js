@@ -692,7 +692,7 @@ function changename(param)
 		{
 			$.bigBox({
 				title : "Произошла ошибка",
-				content : "Имя персонажа должно быть не меньше 6 и не больше 20 символов!",
+				content : "Имя персонажа должно быть не меньше 6 и не больше 24 символов!",
 				color : "#C46A69",
 				icon : "fa fa-warning shake animated",
 				number : "#"+param,

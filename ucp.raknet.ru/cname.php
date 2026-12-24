@@ -46,7 +46,7 @@ if($member['member_id'] && SecurityCode::isConfirmed($member))
 		{
 			echo "5";
 		}
-		elseif(strlen($name) < 6 || strlen($name) > 20)
+		elseif(strlen($name) < 6 || strlen($name) > 24)
 		{
 			echo "6";
 		} 

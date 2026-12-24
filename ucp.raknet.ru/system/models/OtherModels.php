@@ -8,6 +8,12 @@ class Param
 		return 40 + 10 * (max(max(count_chars($number, 1)), 2) - 2);
 	}
 	
+	// Numbers of the services in the game (PHONE_SERVICES and PHONE_NUMBER_... in chat/phone_dialogs.inc): a call to them never reaches a player.
+	static public function isServiceNumber($number)
+	{
+		return in_array((int)$number, array(888555, 999555, 222555, 333555, 999888, 555333, 444555), true);
+	}
+	
 	// Discount card in percent, by the sum of all payments (the same table as in the game menu).
 	static public function discount($paid)
 	{
@@ -335,7 +341,7 @@ class Param
 					case 9: $rank = "Министр финансов"; break;
 					case 10: $rank = "Министр здравоохранения"; break;
 					case 11: $rank = "Министр обороны"; break;
-					case 12: $rank = "Заместитель Мэра"; break;
+					case 12: $rank = "Зам. Мэра"; break;
 					case 13: $rank = "Мэр"; break;
 					default: $rank = "Стажёр";
 				}

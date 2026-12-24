@@ -302,7 +302,7 @@ class Param
 					case 9: $rank = "Министр финансов"; break;
 					case 10: $rank = "Министр здравоохранения"; break;
 					case 11: $rank = "Министр обороны"; break;
-					case 12: $rank = "Заместитель Мэра"; break;
+					case 12: $rank = "Зам. Мэра"; break;
 					case 13: $rank = "Мэр"; break;
 					default: $rank = "Стажёр";
 				}
