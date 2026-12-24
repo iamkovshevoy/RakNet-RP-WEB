@@ -1,0 +1,440 @@
+/* Made by local/make-forum-dark.py from css_9: edit theme.css instead */
+/* calendar_select.css */
+html.dark-theme .calendar_date_select{color:#ffffff;border-color:#4c6072}
+html.dark-theme .calendar_date_select thead th{background-color:#394956;border-top-color:#4c6072;border-bottom-color:#4c6072;color:#ffffff !important}
+html.dark-theme .calendar_date_select .cds_buttons{background-color:#2c3742}
+html.dark-theme .calendar_date_select .cds_footer{background-color:#2c3742}
+html.dark-theme .calendar_date_select .cds_header{background-color:#303d48;border-bottom-color:#425463}
+html.dark-theme .calendar_date_select .cds_header span{color:#ebedef}
+html.dark-theme .calendar_date_select .cds_header a:hover{color:#ffffff}
+html.dark-theme .calendar_date_select .cds_header a{color:#ebedef !important}
+html.dark-theme .calendar_date_select .cds_buttons a{color:#ffffff}
+html.dark-theme .calendar_date_select td{background-color:#222b32}
+html.dark-theme .calendar_date_select td.weekend{background-color:#26313a;border-left-color:#384754;border-right-color:#384754}
+html.dark-theme .calendar_date_select td div{color:#ebedef}
+html.dark-theme .calendar_date_select td div.other{color:#c8ccd0}
+html.dark-theme .calendar_date_select td.selected div{color:#ffffff}
+html.dark-theme .calendar_date_select tbody td{border-bottom-color:#384754}
+html.dark-theme .calendar_date_select td.selected{background-color:#777}
+html.dark-theme .calendar_date_select td:hover{background-color:#303d48}
+html.dark-theme .calendar_date_select td.today{border-color:#455868}
+html.dark-theme .calendar_date_select td.disabled div{color:#e4e6e8}
+/* ipb_ckeditor.css */
+html.dark-theme .cke_top{background-color:#263039 !important;background-image:none !important}
+html.dark-theme .cke_skin_ips .cke_wrapper.minimized{background-color:transparent !important}
+html.dark-theme .cke_skin_ips .cke_wrapper.minimized.std{border-color:#384754 !important}
+html.dark-theme .cke_skin_ips .cke_wrapper{border-color:#384754 !important;background-color:#263039 !important}
+html.dark-theme .cke_skin_ips .cke_toolgroup{background-color:transparent !important}
+html.dark-theme .cke_skin_ips .cke_button a:hover,html.dark-theme .cke_skin_ips .cke_button a:focus,html.dark-theme .cke_skin_ips .cke_button a:active{background-color:#2b3741 !important}
+html.dark-theme .cke_skin_ips .cke_button a.cke_on,html.dark-theme .cke_skin_ips .cke_button a:hover.cke_on,html.dark-theme .cke_skin_ips .cke_button a:focus.cke_on,html.dark-theme .cke_skin_ips .cke_button a:active.cke_on{background-color:#2b3741 !important;box-shadow:inset rgba(0,0,0,0.12) 0px 1px 2px !important}
+html.dark-theme .cke_skin_ips .cke_separator{border-left-color:#384754}
+html.dark-theme .cke_dialog_background_cover{background-color:#2c3742 !important}
+html.dark-theme .cke_skin_ips .cke_dialog_title{background-color:#2c3742 !important;background-image:none !important;color:#ffffff !important;text-shadow:0 -1px 0px rgba(0,0,0,0.4)}
+html.dark-theme .cke_skin_ips .cke_dialog_tabs{background-color:#2c3742 !important}
+html.dark-theme .cke_skin_ips .cke_dialog_close_button{background-color:transparent !important}
+html.dark-theme .cke_skin_ips span.cke_dialog_ui_button{background-color:#646464 !important;background-image:none !important;border-color:#585858 !important;color:#ffffff !important;text-shadow:#474747 0px -1px 0px !important;box-shadow:rgba(0,0,0,0.43) 0px 1px 3px !important}
+html.dark-theme .ipsSmileyTray{border-color:#384754;box-shadow:0px 1px 4px rgba(0,0,0,0.15);background-color:#263039;background-image:none}
+html.dark-theme .ipsSmileyTray .ipsSmileyTray_next{background-color:transparent}
+html.dark-theme .ipsSmileyTray .ipsSmileyTray_prev{background-color:transparent}
+html.dark-theme .cke_text,html.dark-theme .cke_openbutton,html.dark-theme .cke_panel{border-color:#435565 !important}
+html.dark-theme .cke_skin_ips input.cke_dialog_ui_input_text,html.dark-theme .cke_skin_ips input.cke_dialog_ui_input_password{background-color:transparent !important}
+html.dark-theme .cke_skin_ips .cke_dialog_contents{border-top-color:#333 !important}
+/* ipb_common.css */
+html.dark-theme #outerImageContainer{background-color:#222b32}
+html.dark-theme #prevLink:hover,html.dark-theme #prevLink:visited:hover{background-color:transparent}
+html.dark-theme #nextLink:hover,html.dark-theme #nextLink:visited:hover{background-color:transparent}
+html.dark-theme #imageDataContainer{background-color:#222b32}
+html.dark-theme #imageData{color:#bdc5cb}
+html.dark-theme #overlay{background-color:#2c3742}
+html.dark-theme acronym.bbc{border-bottom-color:#000}
+html.dark-theme span.bbc{border-top-color:#4c6072}
+html.dark-theme div.bbc_spoiler_content{background-color:#222c34;border-color:#374552}
+html.dark-theme pre.prettyprint,html.dark-theme code.prettyprint{background-color:#222c34 !important;color:#ebedef;border-color:#374552}
+html.dark-theme div.blockquote{border-color:#374552;background-color:#222c34;color:#acb3b9}
+html.dark-theme p.citation{border-color:#374552;background-color:#252f38;background-image:none;color:#c6ccd2;text-shadow:none}
+html.dark-theme blockquote.ipsBlockquote{border-color:#374552;border-top-color:#364450;background-color:#222c34;color:#acb3b9}
+html.dark-theme ._sharedMediaBbcode{background-color:#242e37;border-color:#3a4957;box-shadow:inset rgba(0,0,0,0.15) 0px 1px 4px;color:#c0c7cd}
+html.dark-theme .bbcode_mediaWrap .details{color:#c0c7cd}
+html.dark-theme .bbcode_mediaWrap .details a{color:#c0c7cd}
+html.dark-theme .bbcode_mediaWrap .details h5,html.dark-theme .bbcode_mediaWrap .details h5 a{color:#d7dce0}
+/* ipb_editor.css */
+html.dark-theme #ipboard_body .ips_editor .input_rte.unloaded_editor{color:#aeb4ba}
+html.dark-theme #ipboard_body .ips_editor{border-color:#384754}
+html.dark-theme #ipboard_body .ips_editor.with_sidebar .sidebar{border-color:#323f4b #384754 #384754 #323f4b}
+html.dark-theme #ipboard_body .ips_editor.with_sidebar .sidebar h4{background-color:#27323b;color:#86abd4}
+html.dark-theme #ipboard_body .show_all_emoticons{background-color:#27323b}
+html.dark-theme #ipboard_body .ips_editor .toolbar{background-color:#27323b;background-image:none;border-color:#323f4b #384754 #384754 #323f4b}
+html.dark-theme #ipboard_body .ips_editor .toolbar li.sep{border-right-color:#384754}
+html.dark-theme #ipboard_body .ips_editor ul.ipbmenu_content,html.dark-theme #ipboard_body .ips_editor ul.ipbmenu_content li{background-color:#222b32}
+html.dark-theme #ipboard_body .ips_editor .toolbar li .rte_control.rte_menu{border-color:#3f505f;background-color:#222b32}
+html.dark-theme #ipboard_body .rte_title{background-color:#2c3742;color:#86abd4}
+html.dark-theme #ipboard_body .ipb_palette{background-color:#252f37;border-color:#384754}
+html.dark-theme #ipboard_body .ipb_palette input[type="submit"],html.dark-theme #ipboard_body .input_submit.emoticons{background-color:#2c3742;border-color:#384754;color:#86abd4}
+html.dark-theme #ipboard_body .ipb_palette table.rte_colors{background-color:#222b32}
+html.dark-theme #ipboard_body table.rte_colors td{border-color:#4c6072}
+html.dark-theme #ipboard_body .rte_control{background-color:#29343e;border-color:#3d4d5b}
+html.dark-theme #ipboard_body .rte_hover{background-color:#2c3742}
+html.dark-theme #ipboard_body .rte_selected{background-color:#2e3a45;border-color:#3f505f}
+/* ipb_help.css */
+html.dark-theme .help_doc{border-color:#3c4c5a}
+html.dark-theme #help_topics .help_doc li{background-color:transparent}
+/* ipb_login_register.css */
+html.dark-theme .reg_msg{color:#ffffff}
+html.dark-theme .reg_msg.reg_error{background-color:#ad2930}
+html.dark-theme .reg_msg.reg_accept{background-color:#6f8f52}
+/* ipb_messenger.css */
+html.dark-theme #folder_list .total{background-color:#263039;background-image:none}
+html.dark-theme #participants #participants_list span.name.left_convo a{color:#adb7bf}
+html.dark-theme #participants #participants_list span.name.blocked a{color:#e07b80}
+html.dark-theme .edit_folders{background-color:#263039}
+html.dark-theme .f_delete{color:#ff5c5c}
+/* ipb_photo_editor.css */
+html.dark-theme #ips_photoWrap{border-color:#3a4957}
+html.dark-theme #ips_currentPhoto img{background-color:transparent}
+html.dark-theme li.ips_option{border-color:#3a4957}
+html.dark-theme .ips_photoPreview{border-color:#3a4957}
+html.dark-theme .ips_photoPreview label{background-color:#222b32}
+/* ipb_profile.css */
+html.dark-theme #change_photo{background-color:rgba(0,0,0,0.2);color:#ffffff}
+html.dark-theme .photo_holder:hover #change_photo{background-color:#2c3742}
+html.dark-theme #user_latest_status .status_arrow{border-color:#35434f}
+html.dark-theme #user_latest_status>div{background-color:#27323b;color:#d4d9dd;text-shadow:none}
+/* ipb_search.css */
+html.dark-theme .ipsFilterbar #search_sort .submenu_indicator{background-color:#244156}
+html.dark-theme .notify_info span{background-color:#27313a}
+html.dark-theme #main_search_form .search_app.active{background-color:transparent;background-color:rgba(0,0,0,0.4);box-shadow:inset rgba(0,0,0,0.5) 0px 1px 2px;text-shadow:rgba(0,0,0,0.3) 0px 1px 2px;color:#ffffff}
+html.dark-theme #main_search_form .search_msg{border-bottom-color:#34424e;color:#c2c9cf}
+html.dark-theme div#search_results div.result_info span.desc.breadcrumb a{color:#acb3b9}
+html.dark-theme div#search_results h3{background-color:transparent}
+html.dark-theme div#search_results li.liwrap{border-top-color:#313e49}
+html.dark-theme div#search_results p{color:#c0c7ce}
+html.dark-theme div#search_results .result_details{border-left-color:#3d4d5c}
+html.dark-theme div#search_results .gutter{background-color:#528f6c;color:#ffffff}
+html.dark-theme div#search_results .sub .gutter{background-color:#2b3640;color:#86abd4}
+html.dark-theme .search_filter_container ul.block_list li.active span{background-color:#af286d;color:#ffffff}
+/* ipb_styles.css */
+html.dark-theme body,html.dark-theme{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme body{color:#c3cad0}
+html.dark-theme a{color:#d4d9dd}
+html.dark-theme a:hover{color:#e3e7e9}
+html.dark-theme ::-moz-selection{color:#ffffff;background-color:#82b8e6}
+html.dark-theme ::selection{color:#ffffff;background-color:#82b8e6}
+html.dark-theme #ipbwrapper{background-image:none;box-shadow:0 1px 12px rgba(0,0,0,0.25)}
+html.dark-theme .nstatsNumber,html.dark-theme .nstatsText{color:#b6bec5}
+html.dark-theme .nstatsText{color:#ebedef;color:#b6bec5}
+html.dark-theme .ipsType_pagetitle,html.dark-theme .ipsType_subtitle{color:#d5d9de}
+html.dark-theme .ipsType_sectiontitle{color:#c3cad0}
+html.dark-theme .ipsType_pagedesc{color:#c0c8ce}
+html.dark-theme .row1,html.dark-theme .post_block.row1{background-color:#222b32}
+html.dark-theme .row2,html.dark-theme .post_block.row2{background-color:#222b32}
+html.dark-theme #recentajaxcontent li,html.dark-theme #idm_categories a,html.dark-theme #index_stats .status_list li,html.dark-theme #panel_files .file_listing li,html.dark-theme #panel_screenshots #ss_linked li,html.dark-theme .file_listing,html.dark-theme #cart_totals td,html.dark-theme div#member_filters li,html.dark-theme #files li,html.dark-theme .ipsType_sectiontitle,html.dark-theme #order_review td,html.dark-theme #package_details .package_info,html.dark-theme .block_list li,html.dark-theme .package_view_top,html.dark-theme .member_entry,html.dark-theme #help_topics li,html.dark-theme .ipsBox_container .ipsType_pagetitle,html.dark-theme .userpopup dl,html.dark-theme #announcements td,html.dark-theme .preview_info,html.dark-theme .sideVerticalList li,html.dark-theme fieldset.with_subhead ul,html.dark-theme .ipsList_data li,html.dark-theme .ipsList_withminiphoto li,html.dark-theme table.ipb_table td,html.dark-theme .store_categories li,html.dark-theme #mini_cart li,html.dark-theme #index_stats div[id*="statusReply"],html.dark-theme #ipg_category .ipg_category_row,html.dark-theme .block_inner .ipb_table td,html.dark-theme .gallery_pane h2,html.dark-theme .status_feedback li[id*="statusReply"],html.dark-theme .ipsSideMenu ul li,html.dark-theme #usercp_content .ipsType_subtitle,html.dark-theme .sb_login_row,html.dark-theme .articles .block-1,html.dark-theme .articles .type-1x2x2 .article_row,html.dark-theme #idm_category .idm_category_row,html.dark-theme #category_list li a,html.dark-theme .ipsComment{border-bottom-color:#33414d}
+html.dark-theme .ipsSideMenu ul,html.dark-theme #register_form hr,html.dark-theme #login_form hr,html.dark-theme .ipsSettings_section,html.dark-theme #index_stats div[id*="statusReply"]:first-child{border-top-color:#33414d}
+html.dark-theme .highlighted,html.dark-theme .highlighted .altrow{background-color:#252f38}
+html.dark-theme .border,html.dark-theme .statistics,html.dark-theme .post_block,html.dark-theme .ipsComment,html.dark-theme .popupInner,html.dark-theme .no_messages,html.dark-theme .poll_question ol,html.dark-theme .ipsBox_container,html.dark-theme .ipsFloatingAction,html.dark-theme .column_view .post_body{background-color:#222b32}
+html.dark-theme .ipsBox_container{border-color:#384754}
+html.dark-theme .ipsBox{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme .ipsBox_container.moderated{background-color:#252e37;border-color:#7d4f5c}
+html.dark-theme .ipsBox_notice,html.dark-theme .ipsBox_highlight{background-color:#232d35;border-bottom-color:#357c97}
+html.dark-theme span.bbc_hr{border-top-color:#4c6072}
+html.dark-theme .border{border-color:#3e4e5d;box-shadow:rgba(0,0,0,0.06) 0px 1px 3px}
+html.dark-theme .removeDefault .ipsBox,html.dark-theme .removeDefault.ipsBox{background-color:transparent}
+html.dark-theme .maintitle{color:#ffffff;color:rgba(255,255,255,0.8);box-shadow:0 -1px 2px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.005)}
+html.dark-theme .maintitle a{color:#ffffff}
+html.dark-theme .maintitle .toggle{background-color:transparent}
+html.dark-theme .header_left{background-color:transparent}
+html.dark-theme .header_right{background-color:transparent}
+html.dark-theme .maintitle_base{background-color:#2c3742}
+html.dark-theme .maintitle_base .maintitle{background-color:transparent}
+html.dark-theme a.ipsBadge:hover{color:#ffffff}
+html.dark-theme .ipsBadge_green{background-color:#7ba60d}
+html.dark-theme .ipsBadge_purple{background-color:#af286d}
+html.dark-theme .ipsBadge_grey{background-color:#5b5b5b}
+html.dark-theme .ipsBadge_lightgrey{background-color:#374652}
+html.dark-theme .ipsBadge_orange{background-color:#ED7710}
+html.dark-theme .ipsBadge_red{background-color:#bf1d00}
+html.dark-theme .header{color:#b8c0c7;text-shadow:none;background-color:#2c3742;background-image:none}
+html.dark-theme .header th{border-bottom-color:#3e4e5d}
+html.dark-theme body .ipb_table .header a,html.dark-theme body .topic_options a{color:#b8c0c7}
+html.dark-theme .bbc_url,html.dark-theme .bbc_email{color:#66acf4}
+html.dark-theme .date,html.dark-theme .poll_question .votes{color:#b7bfc6}
+html.dark-theme .tab_bar{background-color:#263038;color:#b1bac2}
+html.dark-theme .tab_bar li.active{background-color:#2c3742;color:#ffffff}
+html.dark-theme .tab_bar.no_title.mini{border-bottom-color:#454545}
+html.dark-theme .ipbmenu_content,html.dark-theme .ipb_autocomplete{background-color:#222b32;border-color:#3c4c5b;box-shadow:rgba(0,0,0,0.1) 0px 1px 5px}
+html.dark-theme .ipbmenu_content li,html.dark-theme .ipb_autocomplete li{border-bottom-color:#35434f}
+html.dark-theme .ipb_autocomplete li.active{background-color:#242e37}
+html.dark-theme .ipbmenu_content a:hover{background-color:#242e37}
+html.dark-theme .input_submit{background-color:#2c3742;background-image:none;border-color:#2b2b2b;color:#ffffff;text-shadow:#2b2b2b 0px -1px 0px;box-shadow:rgba(0,0,0,0.43) 0px 1px 3px}
+html.dark-theme .input_submit:hover{background-color:#2c3742;color:#ffffff}
+html.dark-theme .input_submit.alt{background-color:#646464;background-image:none;border-color:#585858;color:#ffffff;text-shadow:#474747 0px -1px 0px;box-shadow:rgba(0,0,0,0.43) 0px 1px 3px}
+html.dark-theme .input_submit.alt:hover{background-color:#6f6f6f;color:#ffffff}
+html.dark-theme .input_submit.delete{background-color:#ad2930;background-image:none;border-color:#863c39;color:#ffffff;text-shadow:#771c20 0px -1px 0px}
+html.dark-theme .input_submit.delete:hover{background-color:#bf3631;color:#ffffff}
+html.dark-theme .input_submit:active{box-shadow:inset rgba(0,0,0,0.8) 0px 1px 3px}
+html.dark-theme .input_submit.alt:active{box-shadow:inset rgba(0,0,0,0.5) 0px 1px 3px}
+html.dark-theme #vnc_filter_popup_close,html.dark-theme body#ipboard_body fieldset.submit,html.dark-theme body#ipboard_body p.submit,html.dark-theme .ipsForm_submit{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);border-top-color:#3b4b59}
+html.dark-theme .moderated,html.dark-theme body .moderated td,html.dark-theme .moderated td.altrow,html.dark-theme .post_block.moderated,html.dark-theme .post_block.moderated .post_body,html.dark-theme body td.moderated,html.dark-theme body td.moderated{background-color:#252e37}
+html.dark-theme .post_block.moderated{border-color:#384753}
+html.dark-theme .moderated .row2,html.dark-theme .moderated .post_controls{background-color:#28333c}
+html.dark-theme .moderated,html.dark-theme .moderated a{color:#ca919d}
+html.dark-theme .moderated h3,html.dark-theme .moderated h3 a{color:#ca919d !important}
+html.dark-theme #header_bar{background-color:#2c3742;background-image:none}
+html.dark-theme #admin_bar{background-color:#2c3742}
+html.dark-theme #admin_bar li.active a{color:#fd8b5e}
+html.dark-theme #admin_bar a{color:#adb7bf}
+html.dark-theme #admin_bar a:hover{color:#ffffff}
+html.dark-theme #user_navigation{color:#d4d9dd;text-shadow:none}
+html.dark-theme #user_navigation a{color:#dce0e3}
+html.dark-theme #user_navigation a:hover{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);background-color:rgba(255,255,255,0.024)}
+html.dark-theme #user_navigation .user_photo{box-shadow:rgba(0,0,0,0.1) 0px 1px 3px}
+html.dark-theme #user_link_dd,html.dark-theme .dropdownIndicator{background-color:transparent}
+html.dark-theme #user_navigation a#user_link.menu_active,html.dark-theme #user_navigation a#notify_link.menu_active,html.dark-theme #user_navigation a#inbox_link.menu_active{background-color:#222b32;color:#d5d9de}
+html.dark-theme #primary_nav{background-color:#284b72}
+html.dark-theme #community_app_menu>li>a{color:#bec3c8;color:rgba(255,255,255,0.6);background-color:transparent;text-shadow:0px 1px 1px rgba(0,0,0,0.5)}
+html.dark-theme #community_app_menu>li>a:hover,html.dark-theme #community_app_menu>li>a.menu_active{color:#ffffff;box-shadow:inset 0 1px 0px rgba(255,255,255,0.005)}
+html.dark-theme #community_app_menu>li>a:active{background-color:rgba(0,0,0,0.1);box-shadow:0 1px 0 rgba(255,255,255,0.01), inset 0 5px 15px rgba(0,0,0,0.4);color:#ffffff;text-shadow:-1px -1px -1px #000}
+html.dark-theme #community_app_menu>li.active>a{background-color:rgba(0,0,0,0.3);box-shadow:0 1px 0 rgba(255,255,255,0.01), inset 0 5px 15px rgba(0,0,0,0.4);color:#ffffff}
+html.dark-theme #more_apps_menucontent,html.dark-theme .submenu_container{background-color:#173455}
+html.dark-theme #more_apps_menucontent a,html.dark-theme .submenu_container a{color:#d0d4d7;text-shadow:0px -1px 0px rgba(0,0,0,0.5)}
+html.dark-theme #more_apps_menucontent a:hover,html.dark-theme .submenu_container a:hover{background-color:#1d3c5f;color:#ffffff}
+html.dark-theme #secondary_navigation a{color:#b7bfc6}
+html.dark-theme #secondary_navigation a:hover{color:#dce0e3}
+html.dark-theme #secondary_navigation #breadcrumb li a{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme #secondary_navigation #breadcrumb li.first a{background-color:transparent}
+html.dark-theme #secondary_navigation #breadcrumb li span{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme #secondary_navigation #breadcrumb li>span{background-color:transparent}
+html.dark-theme .breadcrumb{color:#b6bec5}
+html.dark-theme .breadcrumb a{color:#b6bec5}
+html.dark-theme .ipsHeaderMenu{background-color:#222b32}
+html.dark-theme .ipsHeaderMenu.boxShadow{box-shadow:rgba(0,0,0,0.4) 0px 0px 10px}
+html.dark-theme #main_search{background-color:transparent;color:#ffffff;text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
+html.dark-theme #main_search.inactive{color:#ffffff;color:rgba(255,255,255,0.6)}
+html.dark-theme #search_wrap{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme #adv_search{background-color:transparent}
+html.dark-theme #adv_search:hover{background-color:rgba(255,255,255,0.016)}
+html.dark-theme #search .submit_input{background-color:transparent}
+html.dark-theme #search .submit_input:hover{background-color:rgba(255,255,255,0.016)}
+html.dark-theme #search_options{color:#ffffff;color:rgba(255,255,255,0.6);border-right-color:rgba(255,255,255,0.01)}
+html.dark-theme #search_options_menucontent{background-color:#222b32;border-color:#3c4c5b}
+html.dark-theme #search_options_menucontent li{border-bottom-color:#35434f}
+html.dark-theme #search_options_menucontent label:hover{background-color:#242e37}
+html.dark-theme #backtotop,html.dark-theme #bottomScroll{background-color:#34424e;box-shadow:inset rgba(0,0,0,0.7) 0px 1px 3px}
+html.dark-theme #bottomScroll:hover,html.dark-theme #backtotop:hover{color:#ffffff}
+html.dark-theme #footer_utilities,html.dark-theme #footer_utilities a{color:#dce0e3;text-shadow:none}
+html.dark-theme #footer_utilities .ipbmenu_content a{color:#d4d9dd}
+html.dark-theme #footer_utilities a.menu_active{background-color:transparent;background-color:rgba(0,0,0,0.3);color:#ffffff;text-shadow:rgba(0,0,0,0.3) 0px -1px 0px;box-shadow:inset 0px 1px 3px rgba(0,0,0,0.5), rgba(255,255,255,0.008) 0px 1px 0px, rgba(255,255,255,0.0025) 0px 0px 0px 1px}
+html.dark-theme #ipsDebug_footer{color:#ced4d9}
+html.dark-theme #ipsDebug_footer a{color:#ced4d9}
+html.dark-theme #rss_menu{background-color:#53441d;border-color:#a46228}
+html.dark-theme #rss_menu li{border-bottom-color:#a98423}
+html.dark-theme #rss_menu a{color:#f5a966}
+html.dark-theme #rss_menu a:hover{background-color:#ed7710;color:#ffffff}
+html.dark-theme .ipsUserPhotoLink:hover .ipsUserPhoto{border-color:#455868;box-shadow:0px 2px 2px rgba(0,0,0,0.2)}
+html.dark-theme .general_box .none{color:#b7bcc1}
+html.dark-theme .ipsModMenu{background-color:transparent}
+html.dark-theme .ipsBadge{color:#ffffff;text-shadow:rgba(0,0,0,0.2) 0px -1px 0px;background-image:none}
+html.dark-theme #ajax_loading{background-color:#2c3742;color:#ffffff;box-shadow:0px 3px 5px rgba(0,0,0,0.2)}
+html.dark-theme .progress_bar{background-color:#222b32;border-color:#4a5d6f}
+html.dark-theme .progress_bar span{background-color:#445767;background-image:none;color:#ffffff}
+html.dark-theme .progress_bar.limit span{background-color:#b13c3c;background-image:none}
+html.dark-theme span.error{color:#e07b80}
+html.dark-theme .desc,html.dark-theme .desc.blend_links a,html.dark-theme p.posted_info{color:#b6bec5}
+html.dark-theme .desc.lighter,html.dark-theme .desc.lighter.blend_links a{color:#bbc3ca}
+html.dark-theme .cancel,html.dark-theme .cancel:hover{color:#e07b80}
+html.dark-theme .positive{color:#acc497}
+html.dark-theme .negative{color:#ee6d7b}
+html.dark-theme .searchlite{color:red}
+html.dark-theme .forum_data{color:#c2c9cf}
+html.dark-theme .desc_more{background-color:transparent}
+html.dark-theme table.ipb_table .subforums li{background-color:transparent}
+html.dark-theme table.ipb_table .expander.closed{background-color:transparent}
+html.dark-theme table.ipb_table .expander.open{background-color:transparent}
+html.dark-theme table.ipb_table .expander.loading{background-color:transparent}
+html.dark-theme table.ipb_table .preview td{box-shadow:0px 4px 5px rgba(0,0,0,0.15)}
+html.dark-theme .ipsForm_required{color:#e6758a}
+html.dark-theme .ipsTooltip_inner{background-color:#2c3742;border-color:#333;color:#ffffff;box-shadow:0px 2px 4px rgba(0,0,0,0.3), 0px 1px 0px rgba(255,255,255,0.005) inset}
+html.dark-theme .ipsTooltip_inner a{color:#ffffff}
+html.dark-theme .ipsTooltip_inner span{color:#ced2d6}
+html.dark-theme .ipsTooltip.top{background-color:transparent}
+html.dark-theme .ipsTooltip.bottom{background-color:transparent}
+html.dark-theme .ipsTooltip.left{background-color:transparent}
+html.dark-theme .ipsTooltip.right{background-color:transparent}
+html.dark-theme .ipsHasNotifications{background-color:#cf2020;color:#ffffff !important;box-shadow:0px 2px 4px rgba(0,0,0,0.3), 0px 1px 0px rgba(255,255,255,0.005) inset}
+html.dark-theme .ipsSideMenu h4{color:#d2d7dc}
+html.dark-theme .ipsSideMenu ul li a:hover{background-color:rgba(0,0,0,0.03)}
+html.dark-theme .ipsSideMenu ul li.active a{background-color:#6b6b6b;color:#ffffff}
+html.dark-theme .ipsSteps{background-color:#28323c}
+html.dark-theme .ipsSteps ul li{color:#d5d9de;text-shadow:none}
+html.dark-theme .ipsSteps .ipsSteps_active{color:#ffffff;text-shadow:0px -1px 0 rgba(0,0,0,0.8)}
+html.dark-theme .ipsSteps_active .ipsSteps_arrow{background-color:transparent}
+html.dark-theme .ipsVerticalTabbed_tabs>ul{border-top-color:#384754;border-left-color:#384754}
+html.dark-theme .ipsVerticalTabbed_tabs li{background-color:#242d35;color:#b2bbc2;border-bottom-color:#384754}
+html.dark-theme .ipsVerticalTabbed_tabs li a{color:#acb5be}
+html.dark-theme .ipsVerticalTabbed_tabs li a:hover{background-color:#252f38;color:#b2bbc2}
+html.dark-theme .ipsVerticalTabbed_tabs li.active a{background-color:#222b32;color:#d3d8dd}
+html.dark-theme .ipsLikeBar_info{background-color:#252f37}
+html.dark-theme .ipsLikeButton{text-shadow:rgba(0,0,0,0.2) 0px -1px 0px;color:#ffffff !important}
+html.dark-theme .ipsLikeButton:hover{color:#ffffff !important}
+html.dark-theme .ipsLikeButton.ipsLikeButton_enabled{background-color:#69af31;border-color:#608f3a}
+html.dark-theme .ipsLikeButton.ipsLikeButton_disabled{background-color:#364450;border-color:#435565}
+html.dark-theme .ipsTag{background-color:transparent;color:#ffffff !important;text-shadow:0 -1px 0 rgba(0,0,0,0.4)}
+html.dark-theme .ipsTagBox_hiddeninput{background-color:transparent}
+html.dark-theme .ipsTagBox_wrapper.with_prefixes li.ipsTagBox_tag:first-child{background-color:#1c4154;border-color:#1f7fad;color:#6bb5ef}
+html.dark-theme .ipsTagBox_tag{background-color:#252f37;border-color:#384754}
+html.dark-theme .ipsTagBox_tag:hover{border-color:#3e4f5d}
+html.dark-theme .ipsTagBox_tag.selected{background-color:#2a353f !important;border-color:#3e4e5c !important;color:#cdd3d8 !important}
+html.dark-theme .ipsTagBox_closetag{color:#c3c7cb}
+html.dark-theme .ipsTagBox_closetag:hover{color:#ccd2d7}
+html.dark-theme .ipsTagBox_tag.selected .ipsTagBox_closetag{color:#cdd3d8}
+html.dark-theme .ipsTagBox_tag.selected .ipsTagBox_closetag:hover{color:#d6dbdf}
+html.dark-theme .ipsTagBox_wrapper.with_prefixes li.ipsTagBox_tag:first-child .ipsTagBox_closetag{color:#89afd2}
+html.dark-theme .ipsTagBox_wrapper.with_prefixes li.ipsTagBox_tag:first-child .ipsTagBox_closetag:hover{color:#5cb1ff}
+html.dark-theme .ipsTagBox_dropdown{background-color:#222b32;border-color:#384754;box-shadow:0px 5px 10px rgba(0,0,0,0.2)}
+html.dark-theme .ipsTagBox_dropdown li:hover{background-color:#1c4154;color:#5cb1ff}
+html.dark-theme .ipsFilterbar li a{color:#ffffff;text-shadow:0px -1px 0px rgba(0,0,0,0.3)}
+html.dark-theme .ipsFilterbar.bar.altbar li a{color:#8cb3cf}
+html.dark-theme .ipsFilterbar li a:hover{color:#ffffff}
+html.dark-theme .ipsFilterbar li.active a,html.dark-theme .ipsFilterbar.bar.altbar li.active a{background-color:transparent;background-color:rgba(0,0,0,0.3);color:#ffffff;box-shadow:inset 0px 1px 3px rgba(0,0,0,0.5), rgba(255,255,255,0.008) 0px 1px 0px, rgba(255,255,255,0.0025) 0px 0px 0px 1px}
+html.dark-theme .ipsPostForm .ipsLayout_content{box-shadow:2px 0px 4px rgba(0,0,0,0.1)}
+html.dark-theme .ipsFloatingAction{border-color:#464646;border-color:rgba(255,255,255,0.6);box-shadow:0px 3px 6px rgba(0,0,0,0.4)}
+html.dark-theme .input_text,html.dark-theme .ipsTagBox_wrapper,html.dark-theme textarea{border-color:#3a4956;background-color:#222c34;color:#acb3b9;text-shadow:none;box-shadow:inset rgba(0,0,0,0.1) 0px 1px 3px}
+html.dark-theme textarea:focus,html.dark-theme .input_text:focus{background-color:#222b33;color:#c5ccd1;border-color:#445666}
+html.dark-theme input.inactive,html.dark-theme select.inactive,html.dark-theme textarea.inactive{color:#bfc4c9}
+html.dark-theme .input_text.error{background-color:#28333c;border-color:#824a4a;color:#e07b80}
+html.dark-theme .input_text.accept{background-color:#263038;border-color:#3b4b58;color:#addd7e}
+html.dark-theme input:-webkit-input-placeholder{color:#b6bbc0}
+html.dark-theme input:-moz-placeholder{color:#b6bbc0}
+html.dark-theme li.field.error{color:#e07b80}
+html.dark-theme .message{background-color:#3d4729;background-image:none;border-color:#708349;text-shadow:none;box-shadow:rgba(0,0,0,0.1) 0px 1px 3px}
+html.dark-theme .message,html.dark-theme .message a,html.dark-theme .message h3{color:#c8ff5c}
+html.dark-theme .message.error{background-color:#27323b;border-color:#903c4f}
+html.dark-theme .message.error,html.dark-theme .message.error a,html.dark-theme .message.error h3{color:#ff5c80}
+html.dark-theme .message.unspecific{background-color:#252f38;border-color:#3a4956;color:#c7cdd3}
+html.dark-theme .message.unspecific,html.dark-theme .message.unspecific a,html.dark-theme .message.unspecific h3{color:#c7cdd3}
+html.dark-theme .popupWrapper{background-color:transparent;background-color:rgba(0,0,0,0.6);box-shadow:rgba(0,0,0,0.5) 0px 10px 20px}
+html.dark-theme .popupInner{box-shadow:0px 0px 3px rgba(0,0,0,0.4)}
+html.dark-theme .popupInner.black_mode{background-color:#2c3742;color:#edeeef;border-color:#506679}
+html.dark-theme .popupInner.warning_mode{border-color:#6e2a2a}
+html.dark-theme .popupInner h3{border-bottom-color:#394855;text-shadow:none;background-color:#26313a;background-image:none}
+html.dark-theme .popupInner h3 a{color:#b8c0c7}
+html.dark-theme .popupInner.black_mode h3{background-color:#2c3742;color:#dadde0}
+html.dark-theme .popupInner.warning_mode h3{background-color:#7D1B1B;color:#ffffff}
+html.dark-theme .popupClose.light_close_button{background-color:transparent}
+html.dark-theme .modal{background-color:#2c3742}
+html.dark-theme .topic_buttons li.important a,html.dark-theme .topic_buttons li.important span,html.dark-theme .ipsButton .important,html.dark-theme .topic_buttons li a,html.dark-theme .topic_buttons li span,html.dark-theme .ipsButton{background-color:#2c3742;background-image:none;box-shadow:0px 1px 3px rgba(0,0,0,0.2);color:#ffffff;text-shadow:0 -1px 0 rgba(0,0,0,0.3)}
+html.dark-theme .topic_buttons li.important a,html.dark-theme .topic_buttons li.important span,html.dark-theme .ipsButton .important,html.dark-theme .ipsButton.important{background-color:#8b1515 !important;background-image:none !important;border-color:#691f1f}
+html.dark-theme .topic_buttons li a:hover,html.dark-theme .ipsButton:hover{color:#ffffff}
+html.dark-theme .topic_buttons li a:active,html.dark-theme .ipsButton:active{box-shadow:inset rgba(0,0,0,0.3) 0px 1px 2px}
+html.dark-theme .topic_buttons li.non_button a{background-color:transparent !important;background-color:transparent !important;color:#b6bec5}
+html.dark-theme .topic_buttons li.disabled a,html.dark-theme .topic_buttons li.disabled span{background-color:#27323b;color:#b2bbc3}
+html.dark-theme .ipsButton_secondary,html.dark-theme .bbc_spoiler_show,html.dark-theme .user_controls li a{background-color:#27313a;background-image:none;border-color:#3e4e5c;box-shadow:0px 1px 2px rgba(0,0,0,0.1), inset rgba(255,255,255,0.035) 0px 1px 0px;color:#c0c7cd;text-shadow:none}
+html.dark-theme .ipsButton_secondary a{color:#c0c7cd}
+html.dark-theme .ipsButton_secondary:hover,html.dark-theme .bbc_spoiler_show:hover,html.dark-theme .user_controls li a:hover{color:#c9cfd5;background-color:#242d35}
+html.dark-theme .ipsButton_secondary.important{background-color:#ae3232;background-image:none;border-color:#8f3d3d;color:#f7f8f8;text-shadow:rgba(0,0,0,0.2) 0px -1px 0px}
+html.dark-theme .ipsButton_secondary.important a{color:#f7f8f8}
+html.dark-theme .ipsButton_secondary.important a:hover,html.dark-theme a.ipsButton_secondary.important:hover{color:#ffffff;background-color:#bb3c3c}
+html.dark-theme .ipsButton_secondary:active{box-shadow:inset rgba(0,0,0,0.15) 0px 1px 2px, rgba(255,255,255,0.025) 0px 1px 0px}
+html.dark-theme .ipsButton_extra{color:#c2c9cf}
+html.dark-theme ul.post_controls{background-color:#232c34;background-image:none;background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);border-top-color:#384754;border-top-color:rgba(255,255,255,0.08)}
+html.dark-theme ul.post_controls a{color:#eff0f1;text-shadow:rgba(0,0,0,0.5) 0px -1px 0px;background-color:#2c3742;background-image:none}
+html.dark-theme ul.post_controls a:hover{color:#ffffff}
+html.dark-theme ul.post_controls li.multiquote.selected a{background-color:#2c3742 !important;background-image:none !important;color:#ffffff}
+html.dark-theme .post_block:hover .signature a.hide_signature,html.dark-theme .sigIconStay{background-color:transparent}
+html.dark-theme .pagination a{color:#b7bfc6}
+html.dark-theme .pagination .page a,html.dark-theme .pagination .back a,html.dark-theme .pagination .forward a{background-color:#2c3742;background-image:none;background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);color:#ffffff;text-shadow:rgba(0,0,0,0.2) 0px -1px 0px;box-shadow:rgba(0,0,0,0.05) 0px 1px 2px}
+html.dark-theme .pagination .page a:hover,html.dark-theme .pagination .back a:hover,html.dark-theme .pagination .forward a:hover{color:#ffffff}
+html.dark-theme .pagination .pages li.active{background-color:#5c5c5c;color:#ffffff;box-shadow:inset rgba(0,0,0,0.7) 0px 1px 3px, rgba(255,255,255,0.05) 0px 1px 0px}
+html.dark-theme .pagination.no_pages span{color:#bdc5cb}
+html.dark-theme ul.mini_pagination li a{background-color:#5f5f5f;color:#ffffff}
+html.dark-theme .column_view .post_wrap{background-color:#232c34;background-image:none;background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme .author_info .group_title{color:#c3cad0}
+html.dark-theme .custom_fields{color:#b1bac2}
+html.dark-theme .custom_fields .ft{color:#c7ced3}
+html.dark-theme #toggle_sidebar{background-color:#2c3742;color:#ffffff}
+html.dark-theme .ipsSideBlock,html.dark-theme .general_box{background-color:#222b32;border-color:#3e4e5d;box-shadow:rgba(0,0,0,0.06) 0px 1px 3px}
+html.dark-theme .bar,html.dark-theme .ipsSideBlock h3,html.dark-theme .general_box h3{border-bottom-color:#3e4e5d;border-bottom-color:rgba(255,255,255,0.12);text-shadow:none;background-color:#2c3742;background-image:none;box-shadow:rgba(255,255,255,0.03) 0px 1px 0px inset}
+html.dark-theme .bar{border-top-color:#3e4e5d}
+html.dark-theme .ipsSideBlock h3,html.dark-theme .ipsSideBlock h3 a,html.dark-theme .general_box h3,html.dark-theme .general_box h3 a,html.dark-theme .bar,html.dark-theme .bar a{color:#b8c0c7}
+html.dark-theme .ipsSideBlock h3 .mod_links{color:#ffffff;background-color:transparent;background-color:rgba(0,0,0,0.4);box-shadow:inset rgba(0,0,0,0.6) 0px 1px 2px}
+html.dark-theme #board_stats .value{background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);color:#ffffff;text-shadow:rgba(0,0,0,0.3) 0px 0px 0px;box-shadow:inset rgba(0,0,0,0.3) 0px 1px 2px, rgba(255,255,255,0.05) 0px 0px 0px}
+html.dark-theme .statistics{border-color:#3e4e5d;box-shadow:rgba(0,0,0,0.06) 0px 1px 3px}
+html.dark-theme .statistics_head{border-top-color:#3e4e5d;border-bottom-color:#3e4e5d;border-top-color:rgba(255,255,255,0.12);border-bottom-color:rgba(255,255,255,0.12);text-shadow:none;background-color:#2c3742;background-image:none;box-shadow:rgba(255,255,255,0.03) 0px 1px 0px inset}
+html.dark-theme .statistics_head,html.dark-theme .statistics_head a{color:#b8c0c7}
+html.dark-theme #more_topics{background-color:transparent;background-color:rgba(0,0,0,0.05);background-image:none}
+html.dark-theme #more_topics,html.dark-theme .dynamic_update{border-top-color:#405160}
+html.dark-theme #postShareUrl{color:#acb3b9}
+html.dark-theme .signature{color:#bbc3ca;border-top-color:#34424e}
+html.dark-theme .post_block.solved h3,html.dark-theme .answerBadgeInPost{background-color:#2b3640;text-shadow:none;border-color:#658448}
+html.dark-theme .post_block.solved h3,html.dark-theme .post_block.solved h3 *,html.dark-theme .answerBadgeInPost{color:#c8ff5c !important}
+html.dark-theme .post_block.solved h3{box-shadow:inset rgba(255,255,255,0.0175) 0px 1px 0px}
+html.dark-theme .post_block.feature_box{background-color:#2b3640;box-shadow:rgba(0,0,0,0.1) 0px 1px 5px;border-color:#658448}
+html.dark-theme .post_block.feature_box,html.dark-theme .post_block.feature_box *{color:#a6e378 !important}
+html.dark-theme .post_block.feature_box .ipsType_sectiontitle{border-color:#658448}
+html.dark-theme .post_block.feature_box .ipsBadge_green,html.dark-theme .post_block.feature_box .ipsBadge_lightgrey{background-color:#9ac472;box-shadow:inset rgba(0,0,0,0.2) 0px 1px 3px, rgba(255,255,255,0.035) 0px 1px 0px;text-shadow:none;color:#ffffff !important;text-shadow:rgba(0,0,0,0.2) 0px -1px 0px}
+html.dark-theme .post_block.feature_box .ipsBadge_lightgrey:hover{background-color:#7eb54b}
+html.dark-theme .post_block.feature_box .ipsUserPhoto{border-color:#658448 !important}
+html.dark-theme .post_block h3{border-top-color:#435565;border-bottom-color:#435565;border-top-color:rgba(255,255,255,0.08);border-bottom-color:rgba(255,255,255,0.08);text-shadow:none;background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05);background-color:transparent;background-image:none;background-color:rgba(255,255,255,0.05)}
+html.dark-theme .post_block h3,html.dark-theme .post_block h3 a{color:#cdd2d7}
+html.dark-theme .post_date{color:#cdd2d7}
+html.dark-theme .post_body .post{color:#80808}
+html.dark-theme .posted_info strong.event{color:#d8dde1}
+html.dark-theme .post_ignore{background-color:#242d35;color:#b6bec5}
+html.dark-theme p.rep_highlight{background-color:#2b3741;color:#86abd4}
+html.dark-theme .edit{background-color:#54401c;border-color:#9c7730;color:#e0a87b;text-shadow:none}
+html.dark-theme .poll_question h4{background-color:#27323b}
+html.dark-theme #toggle_post_options{background-color:transparent}
+html.dark-theme #attachments li{background-color:#263038;text-shadow:none;border-color:#384754;box-shadow:inset rgba(0,0,0,0.1) 0px 1px 4px}
+html.dark-theme #attachments li.error{background-color:#2c3842;border-color:#834949}
+html.dark-theme #attachments li.error .info{color:#d88383}
+html.dark-theme .attach_controls{background-color:transparent}
+html.dark-theme .reputation{text-shadow:rgba(0,0,0,0.3) 0px -1px 0px}
+html.dark-theme .reputation.positive,html.dark-theme .members li.positive{background-color:#8db13e;background-image:none}
+html.dark-theme .reputation.negative,html.dark-theme .members li.negative{background-color:#b82929;background-image:none}
+html.dark-theme .reputation.positive,html.dark-theme .reputation.negative{color:#ffffff}
+html.dark-theme .reputation.zero{background-color:#6a6a6a;background-image:none;color:#ffffff}
+html.dark-theme .status_mini_wrap{background-color:rgba(0,0,0,0.04)}
+html.dark-theme .status_update{background-color:#425464;background-image:none;color:#ffffff;text-shadow:rgba(0,0,0,0.3) 0px -1px 0px}
+html.dark-theme .status_update .input_text{background-color:#2a3640;color:#d3d8dc;text-shadow:none;border-color:#51677a;box-shadow:rgba(0,0,0,0.1) 0px 1px 3px}
+html.dark-theme .ips_like{background-color:#242e36;color:#afb8c0}
+html.dark-theme .ips_like a{color:#afb8c0}
+html.dark-theme .ips_like a.ftoggle{background-color:#435565;border-color:#4d6173;color:#ffffff;text-shadow:rgba(0,0,0,0.2) 0px -1px 0px}
+html.dark-theme .ips_like a.ftoggle.on{background-color:#2c3742;border-color:#474747}
+html.dark-theme .ips_like a:hover.ftoggle.on,html.dark-theme .ips_like a:hover.ftoggle{background-color:#2c3742}
+html.dark-theme .boxShadow{box-shadow:rgba(0,0,0,0.1) 0px 1px 5px}
+html.dark-theme #ips_NotificationCloseButton{background-color:transparent}
+html.dark-theme #mymedia_inserted{background-color:#2c3742;color:#ffffff}
+html.dark-theme #mymedia_toolbar{background-color:#2b3741;background-image:none}
+html.dark-theme .media_results li:hover{background-color:#232d35}
+html.dark-theme .media_results li:active{background-color:#27313a}
+html.dark-theme .media_image{background-color:#222b32;border-color:#394956;box-shadow:0px 2px 2px rgba(0,0,0,0.1)}
+html.dark-theme .templateError{background-color:#222b32 !important;color:#ebedef !important;border-color:black !important}
+html.dark-theme #bbcode-description{color:#bdc5cb !important}
+html.dark-theme .skin_link,html.dark-theme .skin_link a{color:#bdc5cb !important}
+html.dark-theme .idx_album_thumb img,html.dark-theme .inlineimage img,html.dark-theme #appGallLatestHook img{box-shadow:rgba(0,0,0,0.2) 0px 1px 2px}
+html.dark-theme .sb_login h4{background-color:rgba(0,0,0,0.05);background-image:none;border-bottom-color:#3b4b59}
+html.dark-theme .sb_titlebox{text-shadow:none}
+html.dark-theme .content_border{border-color:#384754;box-shadow:rgba(0,0,0,0.1) 0px 1px 4px}
+html.dark-theme .col_c_stats ul{border-right-color:rgba(255,255,255,0.08)}
+html.dark-theme #search #adv_search{color:#c9cdd1}
+html.dark-theme blockquote.ipsBlockquote.built{color:#bbc3ca}
+html.dark-theme .post_id a{color:#c5ccd1}
+html.dark-theme #main_search.inactive{color:#c9cdd1}
+html.dark-theme #main_search::placeholder{color:#c9cdd1}
+html.dark-theme .input_text,html.dark-theme .ipsTagBox_wrapper,html.dark-theme textarea{border-color:#415261;color:#d4d9dd}
+html.dark-theme .input_text:focus,html.dark-theme textarea:focus{border-color:#51606f;color:#dce0e3}
+html.dark-theme .input_text::placeholder,html.dark-theme textarea::placeholder{color:#bbc3ca}
+html.dark-theme input.inactive,html.dark-theme select.inactive,html.dark-theme textarea.inactive{color:#bbc3ca}
+/* ipb_ucp.css */
+html.dark-theme .notify_icon{background-color:transparent}
+/* skinbox.css */
+html.dark-theme [data-dropdown] ul{background-color:#222b32;border-color:#425362;box-shadow:0 0 6px rgba(0,0,0,0.25)}
+html.dark-theme [data-dropdown] ul li{border-bottom-color:#384653}
+html.dark-theme [data-dropdown] ul li a{color:#c7ced3 !important}
+html.dark-theme [data-dropdown] ul li a:hover{background-color:#27313a !important;color:#ebedef !important}
+html.dark-theme .branding_skin a{color:#ebedef}
+html.dark-theme .branding_skin a:hover{color:#ebedef}
+html.dark-theme #nav_colorpicker input{box-shadow:inset 0 1px 1px rgba(0,0,0,0.6)}
+html.dark-theme #nav_colorpicker ul a{background-color:transparent !important}
+html.dark-theme .farbtastic .wheel{background-color:transparent}
+html.dark-theme .farbtastic .overlay{background-color:transparent}
+html.dark-theme .farbtastic .marker{background-color:transparent}

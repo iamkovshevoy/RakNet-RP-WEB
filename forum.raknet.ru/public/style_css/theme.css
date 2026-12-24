@@ -1,0 +1,66 @@
+/* Theme switch: the button and what the generated theme_dark.css does not cover */
+#theme-button
+{
+	display: inline-block;
+	line-height: 0;
+	vertical-align: middle;
+}
+html.dark-theme
+{
+	background: #14191e;
+	color-scheme: dark;
+}
+html.dark-theme body
+{
+	background-color: #14191e;
+	background-image: none;
+	color: #c9d1d9;
+}
+html.dark-theme #ipbwrapper
+{
+	background-color: #1c232a;
+}
+/* The colour picker changes only the light theme */
+html.dark-theme #nav_colorpicker
+{
+	display: none !important;
+}
+html.dark-theme #primary_nav
+{
+	background-color: #1a2127;
+}
+/* Dark one-colour icons */
+html.dark-theme #quickNavLaunch img,
+html.dark-theme .ipsButton_extra img,
+html.dark-theme .group_icon img,
+html.dark-theme img[src*="icon_share"],
+html.dark-theme img[src*="t_read"],
+html.dark-theme #user_link_dd
+{
+	filter: invert(1) brightness(1.4);
+}
+/* Editor */
+html.dark-theme .cke_skin_ips .cke_button .cke_icon,
+html.dark-theme .cke_skin_ips .cke_openbutton,
+html.dark-theme .cke_skin_ips .cke_toolbox_collapser
+{
+	filter: invert(1) hue-rotate(180deg);
+}
+html.dark-theme .cke_skin_ips .cke_button .cke_label,
+html.dark-theme .cke_skin_ips .cke_rcombo .cke_text
+{
+	color: #dfe5ea !important;
+}
+html.dark-theme .cke_skin_ips .cke_rcombo a,
+html.dark-theme .cke_skin_ips .cke_rcombo .cke_text
+{
+	background-color: #161c22 !important;
+	background-image: none !important;
+	border-color: #3a4753 !important;
+}
+html.dark-theme .cke_skin_ips .cke_contents,
+html.dark-theme .cke_skin_ips .cke_contents iframe
+{
+	background-color: #161c22 !important;
+	border-color: #3a4753 !important;
+}

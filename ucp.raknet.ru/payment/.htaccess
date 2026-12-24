@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+ 
+RewriteRule ^(.*)$ index.php?stage=$1 [L,QSA]
+
+# The payment log is written by result.php and must not be downloaded
+<Files "order.txt">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</Files>

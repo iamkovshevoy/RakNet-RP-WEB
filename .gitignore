@@ -1,0 +1,9 @@
+# payment log, forum logs, temporary files and uploads of users
+ucp.raknet.ru/payment/order.txt
+*.log
+forum.raknet.ru/cache/sql_error*
+forum.raknet.ru/cache/tmp/minify_*
+forum.raknet.ru/uploads/monthly_*/
+forum.raknet.ru/uploads/profile/
+forum.raknet.ru/uploads/bgimages/*
+!forum.raknet.ru/uploads/bgimages/index.html
