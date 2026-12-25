@@ -94,7 +94,7 @@ class User extends Param
 				}
 				else
 				{
-					$date = mktime( date("H" , $value['vDate'] ), date("i", $value['vDate']), 0, date("m" , $value['vDate'])  , date("d" , $value['vDate']), date("Y" , $value['vDate'] )-20 );
+					$date = $value['vDate'];
 					$vehicles .= "<td>
 									<p>
 										{$vehiclename[$value['Model']]}
@@ -369,7 +369,7 @@ class User extends Param
 					}
 					else
 					{
-						$date = mktime( date("H" , $value['vDate'] ), date("i", $value['vDate']), 0, date("m" , $value['vDate'])  , date("d" , $value['vDate']), date("Y" , $value['vDate'] )-20 );
+						$date = $value['vDate'];
 						$vehicles .= "<td>
 										<p>
 											{$vehiclename[$value['Model']]}

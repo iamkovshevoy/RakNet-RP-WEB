@@ -20,7 +20,7 @@ class Auction
 				$members = IPSMember::load($value['auc_member_id']);
 				$member = $members['name'] . " - " . number_format($value['auc_price']) . "<font color=\"green\">$</font> ";
 			}
-			$date = mktime( date("H" , $value['vDate'] ), date("i", $value['vDate']), 0, date("m" , $value['vDate'])  , date("d" , $value['vDate']), date("Y" , $value['vDate'] )-20 );
+			$date = $value['vDate'];
 			$i++;
 			$table .= "<tr>
 							<td>

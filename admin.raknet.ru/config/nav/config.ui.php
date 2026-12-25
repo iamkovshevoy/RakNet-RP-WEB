@@ -11,7 +11,7 @@ if($member['member_id'])
 			if($member['Admin'] >= 6)
 			{
 				$adminnav = "<li>
-								<a href=\"/param/del\"><i class=\"fa fa-edit\"></i> <span class=\"nav-label\">Удаление аккаунтов(в разработке)</span> </a>
+								<a href=\"/param/del\"><i class=\"fa fa-edit\"></i> <span class=\"nav-label\">Удаление аккаунтов</span> </a>
 							</li>";
 			}
 			$style->content("{nav}", "<li class=\"nav-header\">
