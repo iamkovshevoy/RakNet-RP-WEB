@@ -1,25 +1,28 @@
 <?php
 if(!defined('RUCP')) die("Hacking attempt!");
 
-$get = isset($_POST['name']) ? $_POST['name'] : "";
-$get = $db->escape($get);
+$get = trim(Input::post("name"));
 $style->content("{style}", "");
 $players = "";
 $style->content("{title}", "Поиск игроков");
-if($get == "")
+$rows = array();
+$hint = "";
+if(strlen($get) < 3) $hint = "<div class=\"alert alert-info\">Введите не меньше трёх букв ника.</div>";
+elseif(Attempts::blocked("search_ip", $_SERVER['REMOTE_ADDR'], 60, 60)) $hint = "<div class=\"alert alert-danger\">Слишком много запросов. Подождите минуту.</div>";
+else
 {
-	$get = "Sadler";
+	Attempts::add("search_ip", $_SERVER['REMOTE_ADDR']);
+	$rows = $db->rawQuery("SELECT `m`.`member_id`, `m`.`members_display_name`, `m`.`Level`, `m`.`Char`, `m`.`Job`, `m`.`Member`, `m`.`Rank`, `g`.`prefix`, `g`.`suffix`
+		FROM `members` `m` LEFT JOIN `groups` `g` ON `g`.`g_id` = `m`.`member_group_id` WHERE `m`.`members_l_display_name` LIKE ? ORDER BY `m`.`name` LIMIT 100", array(Input::mask(strtolower($get))));
 }
-$player = $db->rawQuery("SELECT `member_id`, `members_display_name`, `Level`, `Char`, `Job`, `Member`, `Rank` FROM `members` WHERE `members_display_name` LIKE '%{$get}%'");
-foreach($player as $key => $value)
+foreach($rows as $value)
 {
-	$prefix = IPSMember::load($value['member_id']);
 	$players .= "<tr>
 		<td>
 			<img src=\"{$url}/" . template . "img/avatars/{$value['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
 		</td>
 		<td>
-			<a href=\"{$url}/user/view/{$value['member_id']}\" target=\"_blank\">{$prefix['prefix']}{$value['members_display_name']}{$prefix['suffix']}</a>
+			<a href=\"{$url}/user/view/{$value['member_id']}\" target=\"_blank\">{$value['prefix']}{$value['members_display_name']}{$value['suffix']}</a>
 		</td>
 		<td>
 			" . Param::job($value['Job']) . "
@@ -37,7 +40,7 @@ foreach($player as $key => $value)
 }
 $style->content("{content}", "<div class=\"row\">
 					<div class=\"col-xs-12 col-sm-12 col-md-12 col-lg-12\">
-						<table id=\"dt_basic\" class=\"table table-striped table-bordered table-hover text-center\" width=\"100%\">
+						{$hint}<table id=\"dt_basic\" class=\"table table-striped table-bordered table-hover text-center\" width=\"100%\">
 							<thead>			                
 								<tr>
 									<th style=\"width: 3%\"></th>

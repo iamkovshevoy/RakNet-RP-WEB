@@ -3,200 +3,91 @@ if(!defined('RUCP')) die("Hacking attempt!");
 
 $style->content("{style}", "");
 
+// Shows the result and returns to the settings
+function settingsResult($type, $text)
+{
+	global $style, $url;
+	$style->content("{title}", "Настройки");
+	$style->content("{content}", Setting::alert($type, $text));
+	$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
+}
+
+function settingsPassword($member)
+{
+	// The forum cleans the password in the same way when the player signs in
+	$old = IPSText::parseCleanValue(Input::post("oldpassword"));
+	$new = Input::post("newpassword");
+	if($old == "" || $new == "" || Input::post("newpasswordtwo") == "") return settingsResult("danger", "Заполните все поля!");
+	if(Attempts::blocked("password", $member['member_id'])) return settingsResult("danger", "Слишком много неверных паролей. Повторите через 15 минут.");
+	if(!IPSMember::authenticateMember($member['member_id'], md5($old)))
+	{
+		Attempts::add("password", $member['member_id']);
+		return settingsResult("danger", "Неверно введён текущий пароль!");
+	}
+	if($old === $new) return settingsResult("danger", "Старый и новый пароль не должны совпадать!");
+	if($new !== Input::post("newpasswordtwo")) return settingsResult("danger", "Поле новый пароль и повтор не совпадают!");
+	if(!Param::isPasswordValid($new)) return settingsResult("danger", "Пароль должен быть от 6 до 24 символов: латинские буквы, цифры и знаки, кроме пробела и &amp; &lt; &gt; &quot; ' &#36; ! &#92;");
+
+	global $ipbMemberLoginApi;
+	IPSMember::updatePassword($member['member_id'], md5($new));
+	Setting::closeSessions($member['member_id']);
+	// This device stays signed in with the new password
+	$ipbMemberLoginApi->login($member['name'], $new, true);
+	Letter::send($member['email'], "Смена пароля", "Привет {$member['name']}.<br />Вы сменили пароль на нашем сервере. На других устройствах нужно войти заново.");
+	settingsResult("success", "Вы успешно сменили пароль!");
+}
+
+function settingsCodeOff($member)
+{
+	global $db, $url, $ipbMemberLoginApi;
+	if(!Attempts::blocked("code", $member['member_id']) && hash_equals((string)$member['code'], Input::post("offcode")))
+	{
+		$db->where("member_id", $member['member_id']);
+		$db->update("members", array("code" => ""));
+		unset($_SESSION['code']);
+		return settingsResult("success", "Код безопасности выключен");
+	}
+	Attempts::add("code", $member['member_id']);
+	$ipbMemberLoginApi->logout();
+	$_SESSION = array("login_error" => "Неверный код безопасности. Войдите ещё раз.");
+	session_regenerate_id(true);
+	header("Location: {$url}/login");
+	exit;
+}
+
+function settingsPrivacy($member)
+{
+	global $db;
+	$select = Input::post("select");
+	if($select != "1" && $select != "2") return settingsResult("danger", "Вы не выбрали параметр");
+	$db->where("member_id", $member['member_id']);
+	$db->update("members", array("profile_setup" => (int)$select));
+	settingsResult("success", $select == "1" ? "Вы разрешили просматривать ваш профиль другим пользователям." : "Вы запретили просматривать ваш профиль пользователям.");
+}
+
 if($member['Online'] == 0)
 {
-	if(isset($_POST['oldpassword']))
-	{
-		$opass = $db->escape($_POST['oldpassword']);
-		$npass = $db->escape($_POST['newpassword']);
-		$tpass = $db->escape($_POST['newpasswordtwo']);
-		if($opass == "" or $npass == "" or $tpass == "")
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Заполните все поля!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif(!IPSMember::authenticateMember($member['member_id'], md5($opass)))
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Неверно введён текущий пароль!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif($opass == $tpass)
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Старый и новый пароль не должны совпадать!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif($tpass != $npass)
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Поле новый пароль и повтор не совпадают!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif(!Param::isPasswordValid($tpass))
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Пароль должен быть от 6 до 24 символов: латинские буквы, цифры и знаки, кроме пробела и &amp; &lt; &gt; &quot; ' &#36; ! &#92;</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif($member['Online'] > 0)
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Ваш персонаж находится на сервере!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		else
-		{
-			IPSMember::updatePassword($member['member_id'], md5($tpass));
-			$message = "Привет {$member['name']}.<br />
-						Вы сменили пароль на нашем сервере<br />
-						Дата: " . date("d.m.Y в H:i", time()) . "<br />
-						IP: {$_SERVER['REMOTE_ADDR']}";
-			$headers  = "Content-type: text/html; charset=utf-8 \r\n";
-			$headers .= "MIME-Version: 1.0" . "\r\n";
-			$headers .= "From: RakNet Role Play <support@raknet.ru>" . "\r\n";
-			mail($member['email'], "Смена пароля", $message, $headers);
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-success\">Вы успешно сменили пароль!</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-	}
-	elseif(isset($_POST['offcode']))
-	{
-		$offcode = (int)$_POST['offcode'];
-		if($offcode == $member['code'])
-		{
-			if($member['Online'] > 0)
-			{
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-danger\">Ваш персонаж находится на сервере!</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-			else
-			{
-				$data = array('code' => '');
-				$db->where('member_id', $member['member_id']);
-				$db->update('members', $data);
-				$_SESSION['code'] = false;
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-success\">Всё прошло успешно</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-		}
-		else
-		{
-			session_destroy();
-			$k = md5( $member['email'].'&'.$member['member_login_key'].'&'.$member['joined'] );
-			$style->content("{title}", "Авторизация");
-			$style->content("{content}", "");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='http://forum.raknet.ru/index.php?app=core&module=global&section=login&do=logout&k={$k}'\", 2000);</script>");			
-		}
-	}
+	$generate = "";
+	if($_SERVER['REQUEST_METHOD'] == "POST" && !Token::check()) settingsResult("danger", "Страница устарела. Повторите действие.");
+	elseif(isset($_POST['oldpassword'])) settingsPassword($member);
+	elseif(isset($_POST['offcode'])) settingsCodeOff($member);
 	elseif(isset($_POST['generate']))
 	{
-		$gener = (int)$_POST['generate'];
-		if($gener != 1)
-		{
-			session_destroy();
-			$k = md5( $member['email'].'&'.$member['member_login_key'].'&'.$member['joined'] );
-			$style->content("{title}", "Авторизация");
-			$style->content("{content}", "");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='http://forum.raknet.ru/index.php?app=core&module=global&section=login&do=logout&k={$k}'\", 2000);</script>");			
-		}
+		// The code that is already on can only be switched off by entering it
+		if((string)$member['code'] !== "") settingsResult("danger", "Код безопасности уже включён.");
 		else
 		{
-			if($member['Online'] > 0)
-			{
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-danger\">Ваш персонаж находится на сервере!</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-			else
-			{
-				$rgLetters = array('2','1','3','4','5','6','7','8','9');
-				shuffle($rgLetters);
-				$code = join('',array_slice($rgLetters, 0, mt_rand(5, 10)));
-				$data = array('code' => $code);
-				$db->where('member_id', $member['member_id']);
-				$db->update('members', $data);
-
-				$messages .= "Привет {$member['name']}.<br />
-							Вы установили код безопасности:<br />
-							Код безопасности: {$code}<br />
-							<br />
-							Дата: " . date ( "d.m.Y в H:i" ) . "
-							<br />
-							IP: {$_SERVER['REMOTE_ADDR']}";
-				$headers  = "Content-type: text/html; charset=utf-8 \r\n";
-				$headers .= "MIME-Version: 1.0" . "\r\n";
-				$headers .= "From: RakNet Role Play <support@raknet.ru>" . "\r\n";
-				mail($member["email"], "Смена кода безопасности", $messages, $headers);
-				SecurityCode::confirm($member['member_id'], $code);
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-success\">На ваш электронный адрес отправлено сообщение с кодом безопасности.</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
+			SecurityCode::confirm($member['member_id'], Setting::newCode($member, "Вы установили код безопасности"));
+			settingsResult("success", "На ваш электронный адрес отправлено сообщение с кодом безопасности.");
 		}
 	}
-	elseif(isset($_POST['select']))
-	{
-		$select = (int)$_POST['select'];
-		if($select == 0)
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Вы не выбрали параметр</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-		elseif($select == 1)
-		{
-			if($member['Online'] > 0)
-			{
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-danger\">Ваш персонаж находится на сервере!</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-			else
-			{
-				$data = array('profile_setup' => 1);
-				$db->where('member_id', $member['member_id']);
-				$db->update('members', $data);
-				$style->content("{title}", "Настройки");
-				$style->content("{content}", "<div class=\"alert alert-success\">Вы разрешили просматривать ваш профиль другим пользователям.</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-		}
-		elseif($select == 2)
-		{
-			if($member['Online'] > 0)
-			{
-				$style->content("{title}", "Авторизация");
-				$style->content("{content}", "<div class=\"alert alert-danger\">Ваш персонаж находится на сервере!</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-			else
-			{
-				$data = array('profile_setup' => 2);
-				$db->where('member_id', $member['member_id']);
-				$db->update('members', $data);
-				$style->content("{title}", "Настройки");
-				$style->content("{content}", "<div class=\"alert alert-success\">Вы запретили просматривать ваш профиль пользователям.</div>");
-				$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-			}
-		}
-		else
-		{
-			$style->content("{title}", "Настройки");
-			$style->content("{content}", "<div class=\"alert alert-danger\">Вы не выбрали параметр</div>");
-			$style->content("{script}", "<script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/settings'\", 2000);</script>");
-		}
-	}
+	elseif(isset($_POST['select'])) settingsPrivacy($member);
 	else
 	{
 		if($member['code'] != "")
 		{
 			$generate .= "<div class=\"col-xs-12 col-sm-12 col-md-12 col-lg-12\">
-								<form action=\"\" method=\"POST\" class=\"smart-form\">
+								<form action=\"\" method=\"POST\" class=\"smart-form\">" . Token::field() . "
 									<fieldset>
 										<div class=\"row\">
 											<div class=\"alert alert-info\">Код безопасности</div>
@@ -239,7 +130,7 @@ if($member['Online'] == 0)
 		else
 		{
 			$generate .= "<div class=\"col-xs-12 col-sm-12 col-md-12 col-lg-12\">
-								<form action=\"\" method=\"POST\" class=\"smart-form\">
+								<form action=\"\" method=\"POST\" class=\"smart-form\">" . Token::field() . "
 									<fieldset>
 										<div class=\"row\">
 											<div class=\"alert alert-info\">Код безопасности</div>
@@ -257,7 +148,7 @@ if($member['Online'] == 0)
 		$style->content("{title}", "Настройки");
 		$style->content("{content}", "<div class=\"row\">
 										<div class=\"col-xs-12 col-sm-12 col-md-4 col-lg-4\">
-											<form action=\"\" method=\"POST\" class=\"smart-form\">
+											<form action=\"\" method=\"POST\" class=\"smart-form\">" . Token::field() . "
 												<fieldset>
 													<div class=\"row\">
 														<div class=\"alert alert-info\">Смена пароля</div>
@@ -289,7 +180,7 @@ if($member['Online'] == 0)
 											{$generate}
 										</div>
 										<div class=\"col-xs-12 col-sm-12 col-md-4 col-lg-4\">
-											<form action=\"\" method=\"POST\" class=\"smart-form\">
+											<form action=\"\" method=\"POST\" class=\"smart-form\">" . Token::field() . "
 												<fieldset>
 													<div class=\"row\">
 														<div class=\"alert alert-info\">Настройки приватности</div>

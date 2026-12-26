@@ -1,105 +1,29 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// param: 0 - activate the code, 1 - give it to a friend
+function donateCode($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	require(ROOT_DIR . "/system/models/OtherModels.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-	$dcode = isset($_POST['dcode']) ? $_POST['dcode'] : "";
-	$param = isset($_POST['param']) ? $_POST['param'] : "";
-	$friend = isset($_POST['friend']) ? $_POST['friend'] : "";
-	
-	if($param == 0)
+	global $url;
+	$code = Input::post("dcode");
+	$gift = Input::post("param") == "1";
+	if($code == "") return "<div class=\"alert alert-danger\">Выберите донат код.</div>";
+
+	$id = $member['member_id'];
+	if(Attempts::blocked("dcode", $id) || Attempts::blocked("dcode_ip", $_SERVER['REMOTE_ADDR'], 20)) return "<div class=\"alert alert-danger\">Слишком много неверных кодов. Повторите через 15 минут.</div>";
+
+	$get = $gift ? DonateCode::give($id, $code, (int)Input::post("friend")) : DonateCode::activate($id, $code);
+	if(!is_array($get))
 	{
-		$get = $db->where('code', $dcode);
-		$get = $db->getOne('dcode');
-		if(!$get)
+		// Only a code that is not in the list of the player counts as picking
+		if(!DonateCode::isListed($id, $code))
 		{
-			echo "<div class=\"alert alert-danger\">Такого кода не существует.</div>";
+			Attempts::add("dcode", $id);
+			Attempts::add("dcode_ip", $_SERVER['REMOTE_ADDR']);
 		}
-		else
-		{
-			if($member['Online'] > 0)
-			{
-				echo "<div class=\"alert alert-info\">Ваш персонаж находится в игре.</div>";
-			}
-			else
-			{
-				if($get['member'] != $member['member_id'] && $get['give'] == 0)
-				{
-					echo "<div class=\"alert alert-info\">Вы не можете активировать данный донат код.</div>";
-				}
-				else
-				{
-					if($get['member'] == $member['member_id'] && $get['give'] == 1)
-					{
-						echo "<div class=\"alert alert-info\">Вы не можете активировать данный донат код.</div>";
-					}
-					else
-					{
-						$rank = max((int)$member['DonateRank'], Param::vipRank($member['DonateMOther']+$get['money']));
-						$data = array(
-							'DonateMREAL' => $member['DonateMREAL']+$get['money'],
-							'DonateMOther' => $member['DonateMOther']+$get['money'],
-							'DonateRank' => $rank
-						);
-						$player = $db->where('member_id', $member['member_id']);
-						$player = $db->update('members', $data);
-						
-						
-						$delete = $db->where('code', $dcode);
-						$delete = $db->delete('dcode');
-						echo "<div class=\"alert alert-success\">Вы успешно активировали донат код на сумму {$get['money']} руб.</div><script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/pay'\", 2000);</script>";
-					}
-				}	
-			}
-		}
+		return "<div class=\"alert alert-danger\">{$get}</div>";
 	}
-	else
-	{
-		if($dcode == "")
-		{
-			echo "<div class=\"alert alert-danger\">Выберите донат код.</div>";
-		}
-		else
-		{
-			$get = $db->where('code', $dcode);
-			$get = $db->getOne('dcode');
-			if(!$get)
-			{
-				echo "<div class=\"alert alert-danger\">Такого кода не существует.</div>";
-			}
-			else
-			{
-				if($get['give'] == 1)
-				{
-					echo "<div class=\"alert alert-danger\">Вы не можете подарить данный донат код.</div>";
-				}
-				else
-				{
-					$data = array(
-						'to_id' => $friend,
-						'give' => 1
-					);
-					$player = $db->where('code', $dcode);
-					$player = $db->update('dcode', $data);
-					echo "<div class=\"alert alert-success\">Вы успешно подарили донат код на сумму {$get['money']} руб.</div><script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/pay'\", 2000);</script>";
-				}
-			}
-		}
-	}
+	return "<div class=\"alert alert-success\">Вы успешно " . ($gift ? "подарили" : "активировали") . " донат код на сумму {$get['money']} руб.</div><script type=\"text/javascript\">setTimeout(\"document.location.href='{$url}/pay'\", 2000);</script>";
 }
+
+echo donateCode($member);

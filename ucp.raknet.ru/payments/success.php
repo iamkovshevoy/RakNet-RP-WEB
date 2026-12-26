@@ -1,22 +1,11 @@
 <?php
-session_start();
-error_reporting ( -1 );
-ini_set( 'display_errors', -1 );
-define('FORUM_PATH', '/home/webuser/domains/forum.raknet.ru/');
-
-define('IPS_ENFORCE_ACCESS', true);
-define("paymentdir", dirname(__FILE__));
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-require("../system/mysql/mysql.php");
-$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-$paymentId = isset($_GET['paymentId']) ? $_GET['paymentId'] : "";
-$members = isset($_GET['account']) ? $_GET['account'] : "";
-
-$get = $db->where('unitpayId', $paymentId);
-$get = $db->getOne("unitpay_payments");
+// Only shows the payment of the player: the code is given out by the notification
+require(dirname(__DIR__) . "/system/start.php");
+$paymentId = Input::get("paymentId");
+$rows = $member['member_id'] ? $db->rawQuery("SELECT * FROM `unitpay_payments` WHERE `unitpayId` = ? AND `account` = ? LIMIT 1", array($paymentId, (string)$member['member_id'])) : array();
+if(!$rows) exit("Платёж не найден. Войдите в личный кабинет и откройте страницу «Донат».");
+$get = $rows[0];
+$paymentId = Input::html($paymentId);
 
 echo '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 		<html xmlns="http://www.w3.org/1999/xhtml">
@@ -302,7 +291,7 @@ echo '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www
 											<table width="100%" cellpadding="0" cellspacing="0">
 												<tr>
 													<td class="content-block">
-														<h2>Спасибо за использование платёжной системы ROBOKASSA</h2>
+														<h2>Спасибо за использование платёжной системы UNITPAY</h2>
 													</td>
 												</tr>
 												<tr>

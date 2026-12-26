@@ -10,10 +10,10 @@ class App
 		require("system/code.php");
 		require("system/models/OtherModels.php");
 		require("system/models/UserModels.php");
-		require("system/models/VKModels.php");
 		require("system/models/BiographyModels.php");
 		require("system/models/SettingModels.php");
 		require("system/models/MapModels.php");
+		require("system/models/PlayerModels.php");
 		require("system/models/AuctionModels.php");
 	}
 	

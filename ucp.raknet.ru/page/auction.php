@@ -2,15 +2,15 @@
 if(!defined('RUCP')) die("Hacking attempt!");
 
 $style->content("{style}", "");
-if($page[1] == "my")
+$section = isset($page[1]) ? $page[1] : "";
+if($section == "my")
 {
 	$style->content("{title}", "Мои лоты");
 	$vehicle = "";
 	require('config/vehicle.php');
-	$query = $db->rawQuery("SELECT * FROM `veh_auction` WHERE `Owned` = ?", array($member['member_id']));
+	$query = $db->rawQuery("SELECT `a`.`ID`, `a`.`Model`, `a`.`auc_start`, `a`.`auc_price`, `b`.`name` FROM `veh_auction` `a` LEFT JOIN `members` `b` ON `b`.`member_id` = `a`.`auc_member_id` WHERE `a`.`Owned` = ?", array($member['member_id']));
 	foreach($query as $key => $value)
 	{
-		$load = IPSMember::load($value['auc_member_id']);
 		$vehicle .= "<tr>
 						<td>
 							{$vehiclename[$value['Model']]}
@@ -22,7 +22,7 @@ if($page[1] == "my")
 							{$value['auc_price']} $
 						</td>
 						<td>
-							{$load['name']}
+							{$value['name']}
 						</td>
 						<td>
 							<input name=\"radio\" type=\"radio\" id=\"radio\" value=\"{$value['ID']}\">
@@ -102,7 +102,7 @@ if($page[1] == "my")
 		});
 	</script>");
 }
-elseif($page[1] == "auto")
+elseif($section == "auto")
 {
 	$style->content("{title}", "Аукцион транспорта");
 	$vehicle = "";

@@ -1,9 +1,9 @@
 <?php
 if(!defined('RUCP')) die("Hacking attempt!");
 
-define("monitori", "/home/webuser/monitori.txt");
+define("monitori", DATA_PATH . "monitori.txt");
 define("VK_GROUP", "50017713");
-define("FORUM_LINK", "http://forum.raknet.ru/");
+define("FORUM_LINK", FORUM_URL . "/");
 define("TOPICS_COUNT", 8);
 
 // Topics of the forums that a guest can open

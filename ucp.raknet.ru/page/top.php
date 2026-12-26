@@ -2,7 +2,8 @@
 if(!defined('RUCP')) die("Hacking attempt!");
 
 $style->content("{style}", "");
-if($page[1] == "rich")
+$section = isset($page[1]) ? $page[1] : "";
+if($section == "rich")
 {
 	$style->content("{title}", "ТОП 20 Богачей");
 	$topcash = "";
@@ -48,16 +49,13 @@ if($page[1] == "rich")
 									</div>
 								</div>");
 }
-elseif($page[1] == "level")
+elseif($section == "level")
 {
 	$style->content("{title}", "ТОП 20 Уровень");
 	$toplevel = "";
-	$query = $db->rawQuery("SELECT `member_id`, `name`, `Char`, `Online`, `Level` FROM `members` WHERE `Level` > '0' AND `Admin` = '0'  ORDER BY `Level` DESC LIMIT 20");
+	$query = $db->rawQuery("SELECT `member_id`, `name`, `Char`, `Online`, `Level`, (SELECT MAX(`time`) FROM `smember_log` WHERE `userid` = `member_id`) AS `last` FROM `members` WHERE `Level` > '0' AND `Admin` = '0'  ORDER BY `Level` DESC LIMIT 20");
 	foreach($query as $key => $value)
 	{
-		$date = $db->where('userid', $value['member_id']);
-		$date = $db->orderby('id', 'desc');
-		$date = $db->getOne('smember_log');
 		$toplevel .= "<tr>
 						<td>
 							<img src=\"{$url}/" . template . "img/avatars/{$value['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
@@ -72,7 +70,7 @@ elseif($page[1] == "level")
 							" . Param::online($value['Online']) . "
 						</td>
 						<td>
-							" . date("d.m.Y в H:i", $date['time']) . "
+							" . ($value['last'] ? date("d.m.Y в H:i", $value['last']) : "-") . "
 						</td>
 					</tr>";
 	}

@@ -3,19 +3,16 @@ if(!defined('RUCP')) die("Hacking attempt!");
 
 $players = "";
 $style->content("{style}", "");
-define("hjson", "/home/webuser/house.json");
-define("bjson", "/home/webuser/biz.json");
-define("ason", "/home/webuser/fillbiz.json");
-define("online", "/home/webuser/online.json");
-if($page[1] == "online")
+$section = isset($page[1]) ? $page[1] : "";
+define("online", DATA_PATH . "online.json");
+if($section == "online")
 {
 	$style->content("{title}", "Подробный мониторинг");
 
-	$online = json_decode(file_get_contents(online), true);
+	$online = json_decode((string)@file_get_contents(online), true);
 	$online = (array)$online;
 	for($i = 0; $i < count($online); $i++)
 	{
-		$prefix = IPSMember::load($online[$i]['member_id']);
 		$players .= "<tr>
 			<td>
 				<img src=\"{$url}/" . template . "img/avatars/{$online[$i]['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
@@ -98,7 +95,7 @@ if($page[1] == "online")
 		});
 		</script>");
 }
-elseif($page[1] == "bussines")
+elseif($section == "bussines")
 {
 	$style->content("{title}", "Карта бизнесов");
 	$style->content("{content}", "<div class=\"row\">
@@ -110,7 +107,7 @@ elseif($page[1] == "bussines")
 								</div>");
 	$style->content("{script}", "");
 }
-elseif($page[1] == "house")
+elseif($section == "house")
 {
 	$style->content("{title}", "Карта домов");
 	$style->content("{content}", "<div class=\"row\">
@@ -122,7 +119,7 @@ elseif($page[1] == "house")
 								</div>");
 	$style->content("{script}", "");
 }
-elseif($page[1] == "fuel")
+elseif($section == "fuel")
 {
 	$style->content("{title}", "Карта АЗС");
 	$style->content("{content}", "<div class=\"row\">

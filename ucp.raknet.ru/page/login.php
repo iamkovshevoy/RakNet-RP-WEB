@@ -35,7 +35,7 @@ if(isset($_POST['login_key']))
 		}
 	}
 }
-$_SESSION['login_key'] = bin2hex(openssl_random_pseudo_bytes(16));
+$_SESSION['login_key'] = bin2hex(random_bytes(16));
 
 // Braces are encoded so that the template does not take the entered text for its own tags
 $login = str_replace(array("{", "}"), array("&#123;", "&#125;"), htmlspecialchars($login, ENT_QUOTES, "UTF-8"));
@@ -65,7 +65,7 @@ $style->content("{content}", "<div class=\"row\">
 															<i class=\"icon-append fa fa-lock\"></i>
 															<input type=\"password\" name=\"password\" id=\"password\" autocomplete=\"current-password\" required>
 														</label>
-														<div class=\"note\"><a href=\"http://forum.raknet.ru/index.php?app=core&amp;module=global&amp;section=lostpass\">Забыли пароль?</a></div>
+														<div class=\"note\"><a href=\"" . FORUM_URL . "/index.php?app=core&amp;module=global&amp;section=lostpass\">Забыли пароль?</a></div>
 													</section>
 													<section>
 														<label class=\"checkbox\"><input type=\"checkbox\" name=\"remember\" value=\"1\" checked><i></i>Запомнить меня</label>

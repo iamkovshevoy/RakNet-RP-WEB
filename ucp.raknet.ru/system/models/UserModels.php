@@ -7,49 +7,29 @@ class User extends Param
 		$member = $ipbMemberLoginApi->getMember();
 		$query = "";
 		$alert = "";
+		$aboutme = "";
 		if($param <= false) $param = $member['member_id'];
 		elseif($param == "") $param = $member['member_id'];
 		$load = IPSMember::load($param, "all");
-		if($load['pp_moderators_confirm'] == 0) $aboutme .= (($load["pp_about_me"] > "") ? "<div class=\"col-xs-12 col-sm-12 col-md-12 col-lg-12 table-responsive\"><h4>Биография персонажа {$load['name']}</h4>{$load['pp_about_me']}</div>" : "");
-		else $aboutme .= "";
-		if(!$load['member_id'])
+		if(empty($load['member_id']))
 		{
 			$style->content("{title}", "Пользователь с таким идентификатором не найден");
 			return "Пользователь с таким идентификатором не найден";
 		}
+		if($load['pp_moderators_confirm'] == 0) $aboutme = (($load["pp_about_me"] > "") ? "<div class=\"col-xs-12 col-sm-12 col-md-12 col-lg-12 table-responsive\"><h4>Биография персонажа {$load['name']}</h4>{$load['pp_about_me']}</div>" : "");
  		if($load['member_id'] == $member['member_id'])
 		{
-			if($load['pp_moderators_confirm'] == 3  && $load['pp_check_reason'] == 1)
+			if(($load['pp_moderators_confirm'] == 3 || $load['pp_moderators_confirm'] == 2) && $load['pp_check_reason'] == 1)
 			{
-				$upreason = array(
-					'pp_check_reason' => 0
-				);
-				$db->update('profile_portal', $upreason);
+				$db->where('pp_member_id', $load['member_id']);
+				$db->update('profile_portal', array('pp_check_reason' => 0));
+				$reason = "Ваша биография была отклонена" . ($load['pp_moderators_confirm'] == 3 ? " на изменение" : "") . " модератором по причине: " . Input::html($load['pp_mod_reason']) . ".";
 				$alert .= "<script type=\"text/javascript\">
-							$(document).ready(function() 
+							$(document).ready(function()
 							{
 								$.smallBox({
 									title : \"Внимание!\",
-									content : \"Ваша биография была отклонена на изменение модератором по причине: {$load['pp_mod_reason']}.\",
-									color : \"#C26565\",
-									icon : \"fa fa-warning\",
-									timeout : 6000
-								});
-							});
-							</script>";
-			}
-			elseif($load['pp_moderators_confirm'] == 2  && $load['pp_check_reason'] == 1)
-			{
-				$upreason = array(
-					'pp_check_reason' => 0
-				);
-				$db->update('profile_portal', $upreason);
-				$alert .= "<script type=\"text/javascript\">
-							$(document).ready(function() 
-							{
-								$.smallBox({
-									title : \"Внимание!\",
-									content : \"Ваша биография была отклонена модератором по причине: {$load['pp_mod_reason']}.\",
+									content : " . json_encode($reason, JSON_HEX_TAG | JSON_HEX_AMP) . ",
 									color : \"#C26565\",
 									icon : \"fa fa-warning\",
 									timeout : 6000
@@ -64,9 +44,11 @@ class User extends Param
 			$pinventory = "";
 			$vehicles = "";
 			$hcash = "";
-			for($i = 0; $i < 48; $i++) $pinventory .= self::objecuser($load["P{$i}"], $load["V{$i}"], $i, "user");
+			$items = self::items($load);
+			for($i = 0; $i < 48; $i++) $pinventory .= self::objecuser(isset($items[$load["P{$i}"]]) ? $items[$load["P{$i}"]] : null, $load["V{$i}"], $i);
 			
 			$memberid = array($load['member_id']);
+			$vehicles = "";
 			$car = $db->rawQuery("SELECT * FROM `vehicles_player` WHERE `Owned` = ?", $memberid);
 			$house = $db->where("Owned", $load['member_id']);
 			$house = $db->getOne("house");
@@ -126,7 +108,7 @@ class User extends Param
 													<div class=\"carousel-caption\"></div>
 												</div>
 												" . ($load['pp_main_photo'] ? "<div class=\"item\">
-													<img src=\"http://forum.raknet.ru/uploads/{$load['pp_main_photo']}\" alt=\"\">
+													<img src=\"" . FORUM_URL . "/uploads/{$load['pp_main_photo']}\" alt=\"\">
 													<div class=\"carousel-caption\"></div>
 												</div>" : "") . "
 											</div>
@@ -359,6 +341,7 @@ class User extends Param
 			if($load['profile_setup'] <= 1)
 			{
 				$memberid = array($load['member_id']);
+				$vehicles = "";
 				$car = $db->rawQuery("SELECT * FROM `vehicles_player` WHERE `Owned` = ?", $memberid);
 				require('config/vehicle.php');
 				foreach($car as $key => $value)
@@ -403,7 +386,7 @@ class User extends Param
 														<div class=\"carousel-caption\"></div>
 													</div>
 													" . ($load['pp_main_photo'] ? "<div class=\"item\">
-														<img src=\"http://forum.raknet.ru/uploads/{$load['pp_main_photo']}\" alt=\"\" width=\"236\" height=\"236\">
+														<img src=\"" . FORUM_URL . "/uploads/{$load['pp_main_photo']}\" alt=\"\" width=\"236\" height=\"236\">
 														<div class=\"carousel-caption\"></div>
 													</div>" : "") . "
 												</div>
@@ -548,96 +531,68 @@ class User extends Param
 		return $query;
 	}
 	
-	static public function friend($param)
+	static public function friends($member_id)
 	{
-		global $db, $url;
-		$friends = "";
-		$param = array($param);
-		$friend = $db->rawQuery("SELECT `friends_friend_id` FROM `profile_friends` WHERE `friends_member_id` = ?",$param);
-		foreach($friend as $key => $value)
-		{
-			$name = $db->where("member_id", $value['friends_friend_id']);
-			$name = $db->getOne("members");
-			if(!$name['name']) $output = "";
-			else 
-			{
-				$output = "<tr>
-								<td>
-									<center>
-										<img src=\"{$url}/" . template . "img/avatars/{$name['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
-									</center>
-								</td>
-								<td>
-									<a href=\"{$url}/user/view/{$name['member_id']}\" target=\"_blank\">{$name['name']}</a>
-								</td>
-								<td>
-									<center>{$name['Pnumber']}</center>
-								</td>
-							</tr>";
-			}
-			$friends .= $output;
-		}
-		return $friends;
+		global $db;
+		return $db->rawQuery("SELECT `m`.`member_id`, `m`.`name`, `m`.`Char`, `m`.`Job`, `m`.`Member`, `m`.`Rank`, `m`.`Pnumber`, `m`.`Online`
+			FROM `profile_friends` `f` INNER JOIN `members` `m` ON `m`.`member_id` = `f`.`friends_friend_id` WHERE `f`.`friends_member_id` = ?", array((int)$member_id));
 	}
-	
-	static public function objecuser($object, $valve, $param, $params)
+
+	// All things of the inventory with one query: number => row of inventar
+	static public function items($load)
 	{
-		global $db, $url;
-		$query = $db->where("id", $object);
-		$query = $db->getOne("inventar");
-		if($params == "user")
-		{
-			$descriptor = str_replace("\n","<br />", $query['descriptionobjekt']);
-			if(!$query || $query['realobjekt'] == 19374) return "<button type=\"button\" class=\"thumbnail col-xs-2 col-md-2\"><img  src=\"{$url}/" . template . "img/shop/0.png\"></button>";
-			else 
-			{
-				$headers = get_headers("{$url}/" . template . "img/shop/{$query['realobjekt']}.png");
-				if($headers[0] == 'HTTP/1.1 404 Not Found') 
-				{
-					$img = "<img src=\"{$url}/" . template . "img/shop/0.png\">";
-				}
-				else
-				{
-					$img = "<img src=\"{$url}/" . template . "img/shop/{$query['realobjekt']}.png\">";
-				}
-				return "<button href=\"#\" data-toggle=\"modal\" data-target=\"#{$params}{$param}\" class=\"thumbnail col-xs-2 col-md-2\">{$img}</button>
-							<div class=\"modal\" id=\"{$params}{$param}\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\" aria-hidden=\"true\">
-								<div class=\"modal-dialog\">
-									<div class=\"modal-content\">
-										<div class=\"modal-header\" style=\"background: #fff; border-color: #fff;\">
-											<button type=\"button\" class=\"close\" data-dismiss=\"modal\"><span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">Close</span></button>
-										</div>
-										<div class=\"modal-body\" style=\"background: #fff; border-color: #fff;\">
-											<div class=\"table-responsive\" style=\"max-height: 400px;\">
-												<table class=\"table text-center\">
-													<tbody>
-														<tr>
-															<td>
-																{$img}
-															</td>
-															<td>
-																{$descriptor}
-																<br />
-																Остаток: {$valve} шт.
-															</td>
-														</tr>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>";
-			}
-		}
+		global $db;
+		$ids = array();
+		for($i = 0; $i < 48; $i++) $ids[] = (int)$load["P{$i}"];
+		$items = array();
+		foreach($db->rawQuery("SELECT `id`, `realobjekt`, `descriptionobjekt` FROM `inventar` WHERE `id` IN (" . implode(",", array_unique($ids)) . ")") as $value) $items[$value['id']] = $value;
+		return $items;
 	}
-	
+
+	static public function objecuser($query, $valve, $param)
+	{
+		global $url;
+		$empty = "{$url}/" . template . "img/shop/0.png";
+		if(!$query || $query['realobjekt'] == 19374) return "<button type=\"button\" class=\"thumbnail col-xs-2 col-md-2\"><img src=\"{$empty}\"></button>";
+
+		$descriptor = str_replace("\n", "<br />", $query['descriptionobjekt']);
+		$img = "<img src=\"{$url}/" . template . "img/shop/{$query['realobjekt']}.png\" onerror=\"this.onerror=null;this.src='{$empty}'\">";
+		return "<button href=\"#\" data-toggle=\"modal\" data-target=\"#user{$param}\" class=\"thumbnail col-xs-2 col-md-2\">{$img}</button>
+		<div class=\"modal\" id=\"user{$param}\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\" aria-hidden=\"true\">
+			<div class=\"modal-dialog\">
+				<div class=\"modal-content\">
+					<div class=\"modal-header\" style=\"background: #fff; border-color: #fff;\">
+						<button type=\"button\" class=\"close\" data-dismiss=\"modal\"><span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">Close</span></button>
+					</div>
+					<div class=\"modal-body\" style=\"background: #fff; border-color: #fff;\">
+						<div class=\"table-responsive\" style=\"max-height: 400px;\">
+							<table class=\"table text-center\">
+								<tbody>
+									<tr>
+										<td>
+											{$img}
+										</td>
+										<td>
+											{$descriptor}
+											<br />
+											Остаток: {$valve} шт.
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>";
+	}
+
 	static public function getip()
 	{
 		global $ipbMemberLoginApi, $db;
 		$member = $ipbMemberLoginApi->getMember();
 		$param = array($member['member_id']);
-		$data = $db->rawQuery("SELECT * FROM `smember_log` WHERE `userid` = ? ORDER BY `id` DESC", $param);
+		$data = $db->rawQuery("SELECT * FROM `smember_log` WHERE `userid` = ? ORDER BY `id` DESC LIMIT 200", $param);
 		$return = "";
 		foreach($data as $key => $value)
 		{
@@ -649,7 +604,7 @@ class User extends Param
 								<center>{$value['name']}</center>
 							</td>
 							<td>
-								<center>{$value['browser']}</center>
+								<center>" . Input::html($value['browser']) . "</center>
 							</td>
 							<td>
 								<center>{$value['ip']}</center>
@@ -684,7 +639,7 @@ class User extends Param
 						{$value['code']}
 					</td>
 					<td>
-						<input name=\"dcode\" type=\"radio\" value=\"{$value['code']}\" id=\"dcode\">
+						<input name=\"dcode\" type=\"radio\" value=\"{$value['code']}\">
 					</td>
 				</tr>";
 			}
@@ -698,11 +653,9 @@ class User extends Param
 		$member = $ipbMemberLoginApi->getMember();
 		$paramr = array($member['member_id']);
 		$r = "";
-		$getcode = $db->rawQuery("SELECT * FROM `dcode` WHERE `to_id` = ?", $paramr);
+		$getcode = $db->rawQuery("SELECT `d`.*, `m`.`name` FROM `dcode` `d` LEFT JOIN `members` `m` ON `m`.`member_id` = `d`.`member` WHERE `d`.`to_id` = ?", $paramr);
 		foreach($getcode as $key => $value)
 		{
-			$name = $db->where('member_id', $value['member']);
-			$name = $db->getOne('members');
 			if($value['give'] == 1)
 			{
 				$r .= "<tr class=\"success\">
@@ -710,10 +663,10 @@ class User extends Param
 								{$value['money']} руб.
 							</td>
 							<td>
-								Подарок от {$name['name']}
+								Подарок от {$value['name']}
 							</td>
 							<td>
-								<input name=\"dcode\"  type=\"radio\" value=\"{$value['code']}\" id=\"dcode\">
+								<input name=\"dcode\"  type=\"radio\" value=\"{$value['code']}\">
 							</td>
 						</tr>";
 			}

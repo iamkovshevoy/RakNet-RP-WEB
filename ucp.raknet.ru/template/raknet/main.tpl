@@ -14,9 +14,9 @@
 		<link rel="stylesheet" type="text/css" media="screen" href="{url}/{template}css/skins.min.css">
 		<link rel="stylesheet" type="text/css" media="screen" href="{url}/{template}css/theme.css?v=3">
 		<script type="text/javascript" src="{url}/{template}js/theme.js?v=2"></script>
-		<link rel="shortcut icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
-		<link rel="icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
-		<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,300,400,700">
+		<link rel="shortcut icon" href="{forum}/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="{forum}/favicon.ico" type="image/x-icon">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,300,400,700">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black">
 		<meta name="google-site-verification" content="x6TxU4jiHWGtgEWkh4WD1f_160CswGI7xSjmq7Ts7Bk">
@@ -72,7 +72,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="http://forum.raknet.ru/" target="_blank" title="Форум">
+						<a href="{forum}/" target="_blank" title="Форум">
 							<i class="fa fa-lg fa-fw fa-group"></i> 
 							<span class="menu-item-parent">Форум</span>
 						</a>
@@ -141,6 +141,18 @@
 		<script type="text/javascript" src="{url}/{template}js/app.config.js"></script>
 		<script src="{url}/{template}js/notification/SmartNotification.min.js"></script>
 		<script type="text/javascript" src="{url}/{template}js/bootstrap/bootstrap.min.js"></script>
+		<script type="text/javascript">
+			// The key of the session goes with every request to our own site
+			$.ajaxPrefilter(function(options, original, request)
+			{
+				if(!options.crossDomain) request.setRequestHeader("X-CSRF-Token", "{token}");
+			});
+			$(document).ajaxError(function(event, request)
+			{
+				if(request.status == 403) alert("Страница устарела. Обновите её и повторите.");
+				else if(request.status == 500) alert("Произошла ошибка. Попробуйте позже.");
+			});
+		</script>
 		<script type="text/javascript" src="{url}/{template}js/plugin/msie-fix/jquery.mb.browser.min.js"></script>
 		<!--[if IE 8]>
 		<h1>Your browser is out of date, please update your browser by going to www.microsoft.com/download</h1>

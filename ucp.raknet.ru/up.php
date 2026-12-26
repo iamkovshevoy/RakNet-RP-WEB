@@ -1,115 +1,35 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// Answers: 1 - no such lot, 2 - the lot of the player, 3 - the player is in the game, 4 - the last bid is already theirs,
+// 5 - not enough money, 6 - less than the last bid, 7 - equal to it, 8 - accepted
+function raiseBid($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-	
-	$radio = isset($_POST['radio']) ? $_POST['radio'] : false;
-	$radio = (int)$radio;
-	
-	$cost = isset($_POST['cost']) ? $_POST['cost'] : false;
-	$cost = (int)$cost;
-	
-	$query = $db->where('ID', $radio);
-	$query = $db->getOne('veh_auction');
-	if(!$query)
+	global $db;
+	$cost = (int)Input::post("cost");
+	$player = Player::begin($member['member_id']);
+	if(!$player) return "3";
+
+	$lot = AuctionLot::lot(Input::post("radio"));
+	$price = $lot ? ($lot['auc_member_id'] == 0 ? $lot['auc_start'] : $lot['auc_price']) : 0;
+	$error = "";
+	if(!$lot) $error = "1";
+	elseif($lot['Owned'] == $member['member_id']) $error = "2";
+	elseif($lot['auc_member_id'] == $member['member_id']) $error = "4";
+	elseif($player['Cash'] < $cost) $error = "5";
+	elseif($cost < $price) $error = "6";
+	elseif($cost == $price) $error = "7";
+	if($error != "")
 	{
-		echo "1";
+		$db->rollback();
+		return $error;
 	}
-	else
-	{
-		if($query['auc_member_id'] == 0)
-		{
-			$price = $query['auc_start'];
-		}
-		else
-		{
-			$price = $query['auc_price'];
-		}
-		
-		if($query['Owned'] == $member['member_id'])
-		{
-			echo "2";
-		}
-		else
-		{
-			if($member['Online'] > 0)
-			{
-				echo "3";
-			}
-			else
-			{
-				if($query['auc_member_id'] == $member['member_id'])
-				{
-					echo "4";
-				}
-				else
-				{
-					if($member['Cash'] < $cost)
-					{
-						echo "5";
-					}
-					else
-					{
-						if($cost < $price)
-						{
-							echo "6";
-						}
-						else
-						{
-							if($cost == $price)
-							{
-								echo "7";
-							}
-							else
-							{
-								// The balance and the lot are compared once more: another request could have changed them.
-								$db->where('member_id', $member['member_id']);
-								$db->where('Cash', $member['Cash']);
-								$db->where('Online', 0);
-								$db->update('members', array('Cash' => $member['Cash']-$cost));
-								if($db->count < 1) echo "3";
-								else
-								{
-									$db->where('ID', $query['ID']);
-									$db->where('auc_member_id', $query['auc_member_id']);
-									$db->where('auc_price', $query['auc_price']);
-									$db->update('veh_auction', array('auc_member_id' => $member['member_id'], 'auc_price' => $cost));
-									if($db->count < 1)
-									{
-										$db->insert('cash_back', array('c_member_id' => $member['member_id'], 'c_cash' => $cost));
-										echo "1";
-									}
-									else
-									{
-										if($query['auc_member_id'] != 0)
-										{
-											$db->insert('cash_back', array('c_member_id' => $query['auc_member_id'], 'c_cash' => $query['auc_price']));
-										}
-										echo "8";
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+
+	$db->rawQuery("UPDATE `members` SET `Cash` = `Cash` - ? WHERE `member_id` = ?", array($cost, $member['member_id']));
+	$db->rawQuery("UPDATE `veh_auction` SET `auc_member_id` = ?, `auc_price` = ? WHERE `ID` = ?", array($member['member_id'], $cost, $lot['ID']));
+	AuctionLot::giveBack($lot['auc_member_id'], $lot['auc_price']);
+	$db->commit();
+	return "8";
 }
+
+echo raiseBid($member);

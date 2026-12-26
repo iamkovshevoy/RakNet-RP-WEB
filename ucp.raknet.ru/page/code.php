@@ -1,28 +1,36 @@
 <?php
 if(!defined('RUCP')) die("Hacking attempt!");
 
+// Failed attempts of all sessions together: the code protects from those who know the password
 $error = "";
 if(isset($_POST['code']) || isset($_POST['leave']))
 {
-	$entered = isset($_POST['code']) && is_string($_POST['code']) ? $_POST['code'] : "";
-	if(isset($_POST['leave']) || ($entered !== "" && $entered !== (string)$member['code']))
+	$entered = Input::post("code");
+	$leave = isset($_POST['leave']);
+	$blocked = Attempts::blocked("code", $member['member_id']);
+	if(!Token::check()) $error = "Страница устарела. Введите код ещё раз.";
+	elseif(!$leave && $entered === "") $error = "Введите код безопасности.";
+	elseif(!$leave && !$blocked && hash_equals((string)$member['code'], $entered))
 	{
-		// One attempt per login, so that the code cannot be picked
-		$ipbMemberLoginApi->logout();
-		$_SESSION = array();
-		session_regenerate_id(true);
-		if(!isset($_POST['leave'])) $_SESSION['login_error'] = "Неверный код безопасности. Войдите ещё раз.";
-		header("Location: {$url}/login");
-		exit;
-	}
-	if($entered !== "")
-	{
+		Attempts::clear("code", $member['member_id']);
 		session_regenerate_id(true);
 		SecurityCode::confirm($member['member_id'], $member['code']);
+		AccountEmail::trust($member);
 		header("Location: {$url}{$_SERVER['REQUEST_URI']}");
 		exit;
 	}
-	$error = "<div class=\"alert alert-danger\">Введите код безопасности.</div>";
+	else
+	{
+		// One attempt per login
+		if(!$leave && !$blocked) Attempts::add("code", $member['member_id']);
+		$ipbMemberLoginApi->logout();
+		$_SESSION = array();
+		session_regenerate_id(true);
+		if(!$leave) $_SESSION['login_error'] = $blocked ? "Слишком много неверных кодов. Повторите через 15 минут." : "Неверный код безопасности. Войдите ещё раз.";
+		header("Location: {$url}/login");
+		exit;
+	}
+	$error = "<div class=\"alert alert-danger\">{$error}</div>";
 }
 
 $style->content("{style}", "");
@@ -31,7 +39,8 @@ $style->content("{content}", "<div class=\"row\">
 								<div class=\"col-xs-12 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4\">
 									<div class=\"well no-padding\">
 										<form action=\"\" method=\"POST\" class=\"smart-form client-form\">
-											<header>Код безопасности</header>
+											" . Token::field() . "
+															<header>Код безопасности</header>
 											<fieldset>
 												{$error}
 												<p>{$member['name']}, для вашего аккаунта включён код безопасности. Наберите его кнопками.</p>

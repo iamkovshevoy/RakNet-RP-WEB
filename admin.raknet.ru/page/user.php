@@ -4,7 +4,7 @@ if(!defined('RUCP')) die("Hacking attempt!");
 $get = isset($page[2]) ? $page[2] : "";
 $get = (int)$get;
 
-if($get == "")
+if($get <= 0)
 {
 		$style->content("{content}", "<div class=\"col-lg-12\">
 										<div class=\"ibox float-e-margins\">
@@ -43,6 +43,7 @@ if($get == "")
 }
 else
 {
+	AdminAuth::log($member, "panel_view", $member['name'] . " открыл профиль аккаунта № {$get}");
 	$style->content("{content}", "<div class=\"col-lg-12\">
 									<div class=\"ibox float-e-margins\">
 										<div class=\"ibox-content table-responsive\">

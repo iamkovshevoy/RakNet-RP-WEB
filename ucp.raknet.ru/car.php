@@ -1,95 +1,29 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-//define("auto", "/home/webuser/auto.json");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// Answers: 1 - no such car, 2 - not enough money, 3 - the player is in the game, 4 - bought, 5 - the price has changed
+function buyCar($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-	
-	$model = isset($_POST['model']) ? $_POST['model'] : null;
-	$model = $db->escape($model);
-	
-	$price = isset($_POST['price']) ? $_POST['price'] : null;
-	$price = $db->escape($price);
+	global $db;
+	$model = (int)Input::post("model");
+	$rows = $db->rawQuery("SELECT `model`, `price` FROM `" . (autox == 0 ? "veh_rub" : "veh_rubax") . "` WHERE `model` = ? LIMIT 1", array($model));
+	if(!$rows) return "1";
+	$price = (int)$rows[0]['price'];
+	if($price != (int)Input::post("price")) return "5";
 
-	require("x.php");
-	
-	if(autox == 0)
+	$player = Player::begin($member['member_id']);
+	if(!$player) return "3";
+	if(!Player::spend($member['member_id'], $price))
 	{
-		$query = $db->where('model', $model);
-		$query = $db->getOne('veh_rub');
+		$db->rollback();
+		return "2";
 	}
-	else
-	{
-		$query = $db->where('model', $model);
-		$query = $db->getOne('veh_rubax');
-	}
-	
-	if(!$query)
-	{
-		echo "1";
-	}
-	else
-	{
-		if($query['model'] == $model && $query['price'] == $price)
-		{
-			if($member['DonateMREAL'] < $price)
-			{
-				echo "2";
-			}
-			else
-			{
-				if($member['Online'] > 0)
-				{
-					echo "3";
-				}
-				else 
-				{
-					$insert = array(
-						"userid" => $member['member_id'],
-						"name" => $member['name'],
-						"time" => time(),
-						"item" => 8,
-						"value" => $model
-					);
-					$shop = $db->insert('rshop', $insert);
-					$data = array(
-						"Model" => $model,
-						"Owned" => $member['member_id'],
-						"vColor1" => 0,
-						"vColor2" => 0,
-						"Fuel" => 40,
-						"vehicleHealth" => 1000,
-						"vDate" => time()
-					);
-					
-					$db->insert('vehicles_player', $data);
-					$update = array(
-						"DonateMREAL" => $member['DonateMREAL']-$price
-					);
-					$db->where('member_id', $member['member_id']);
-					$db->update('members', $update);
-					echo "4";
-				}
-			}
-		}
-		else
-		{
-			echo "5";
-		}
-	}
+	Player::purchase($player, 8, $model);
+	$car = array("Model" => $model, "Owned" => $member['member_id'], "Fuel" => 40, "vehicleHealth" => 1000, "vDate" => time());
+	foreach(array("vColor1", "vColor2", "KeyBroken", "Locked", "Faction", "vInt", "vVirt", "CurrentPos1", "CurrentPos2", "CurrentPos3", "CurrentPos4", "Price", "auc_member_id", "auc_price", "auc_start") as $column) $car[$column] = 0;
+	$db->insert("vehicles_player", $car);
+	$db->commit();
+	return "4";
 }
+
+echo buyCar($member);

@@ -1,83 +1,32 @@
 <?php
 if(!defined('RUCP')) die("Hacking attempt!");
 
-$data = "";
-foreach($sacnr->get_query_by_id(1640197) as $key => $value)
+// The last login comes with the same query
+function staff($condition)
 {
-	$data .= "[{$value['Timestamp']}000, {$value['PlayersOnline']}],\n";
+	global $db;
+	return $db->rawQuery("SELECT `m`.`member_id`, `m`.`members_display_name`, `m`.`Admin`, `m`.`Leader`, `m`.`date`, `m`.`Online`, `g`.`prefix`, `g`.`suffix`,
+		(SELECT MAX(`time`) FROM `smember_log` WHERE `userid` = `m`.`member_id`) AS `last`
+		FROM `members` `m` LEFT JOIN `groups` `g` ON `g`.`g_id` = `m`.`member_group_id` WHERE " . $condition);
 }
-$query = $db->where ('Admin', 0, ">");
-$query = $db->orderBy("Admin","desc");
-$query = $db->get("members");
+
+function staffRow($value, $rank)
+{
+	return "<tr>
+				<td>{$value['member_id']}</td>
+				<td>{$value['prefix']}{$value['members_display_name']}{$value['suffix']}</td>
+				<td>{$rank}</td>
+				<td>" . floor($value['date'] / 3600) . " ч.</td>
+				<td>" . ($value['last'] ? date("d.m.Y в H:i", $value['last']) : "-") . "</td>
+				<td>" . ($value['Online'] == 1 ? "<span class=\"label label-success\">ONLINE</span>" : "<span class=\"label label-danger\">OFFLINE</span>") . "</td>
+			</tr>";
+}
+
 $admin = "";
-foreach($query as $key => $value)
-{
-	$set = $db->orderBy("id","desc");
-	$set = $db->where("userid", $value['member_id']);
-	$set = $db->getOne("smember_log");
-	
-	$get = IPSMember::load($value['member_id'], 'all');
-	$date = floor($get['date']/3600);
-	$offline = "" .(($get['Online'] == 1) ? "<span class=\"label label-success\">ONLINE</span>" : "<span class=\"label label-danger\">OFFLINE</span>")."";
-	$admin .= "<tr>
-					<td>
-						{$get['member_id']}
-					</td>
-					<td>
-						{$get['prefix']}{$get['members_display_name']}{$get['suffix']}
-					</td>
-					<td>
-						{$get['Admin']}
-					</td>
-					<td>
-						{$date} ч.
-					</td>
-					<td>
-						" . date("d.m.Y в H:i", $set['time']) . "
-					</td>
-					<td>
-						{$offline}
-					</td>
-				</tr>";
-}
-$leader = $db->where('Leader', 0, '>');
-$leader = $db->get('members');
+foreach(staff("`m`.`Admin` > 0 ORDER BY `m`.`Admin` DESC") as $value) $admin .= staffRow($value, $value['Admin']);
 $lead = "";
-foreach($leader as $key => $value)
-{
-	$date = floor($value['date']/3600);
-	$get = $db->orderBy("id","DESC");
-	$get = $db->where ("userid", $value['member_id']);
-	$get = $db->getOne ("smember_log");
-	$ips = IPSMember::load($value['member_id'], 'all');
-	if($ips['Admin'] > 0)
-	{
-		$lead .= "";
-	}
-	else
-	{
-		$lead .= "<tr>
-					<td>
-						{$value['member_id']}
-					</td>
-					<td>
-						{$ips['prefix']}{$value['members_display_name']}{$ips['suffix']}
-					</td>
-					<td>
-						" . Param::frac($value['Leader'], 1) . "
-					</td>
-					<td>
-						{$date} ч.
-					</td>
-					<td>
-						" . date("d.m.Y в H:i", $get['time']) . "
-					</td>
-					<td>
-						" .(($value['Online'] == 1) ? "<span class=\"label label-success\">ONLINE</span>" : "<span class=\"label label-danger\">OFFLINE</span>")."
-					</td>
-				</tr>";
-	}
-}
+foreach(staff("`m`.`Leader` > 0 AND `m`.`Admin` = 0") as $value) $lead .= staffRow($value, Param::frac($value['Leader'], 1));
+$online = $db->rawQuery("SELECT COUNT(*) AS `total` FROM `members` WHERE `Online` = 1");
 $style->content("{style}", "");
 $style->content("{title}", "Главная");
 $style->content("{content}", "<div class=\"col-lg-6\">
@@ -129,33 +78,7 @@ $style->content("{content}", "<div class=\"col-lg-6\">
 									</div>
 								</div>
 								<div class=\"col-lg-12\">
-									<div id=\"container\" style=\"height: 400px; min-width: 310px\"></div>	
+									<h3>Сейчас в игре: {$online[0]['total']}</h3>	
 								</div>
 								");
-$style->content("{script}", "<script src=\"http://code.highcharts.com/stock/highstock.js\"></script>
-<script src=\"http://code.highcharts.com/stock/modules/exporting.js\"></script>
-<script type=\"text/javascript\">
-$(function () 
-{
-	$('#container').highcharts('StockChart', 
-	{
-		rangeSelector : 
-		{
-			selected : 1
-		},
-		title : 
-		{
-			text : 'Статистика игроков Онлайн'
-		},
-		series : 
-		[{
-			name : 'Online',
-			data : [{$data}],
-			tooltip: 
-			{
-				valueDecimals: 2
-			}
-		}]
-	});
-});
-</script>");
+$style->content("{script}", "");

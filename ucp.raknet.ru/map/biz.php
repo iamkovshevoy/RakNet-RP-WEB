@@ -7,9 +7,11 @@ defined ( "APP_URL" ) ? null : define ( "APP_URL" , str_replace ( "/map" , "" , 
 $url = APP_URL;
 defined("template") ? null : define("template", "template/raknet/");
 
-define("bjson", "/home/webuser/biz.json");
+define("RUCP", true);
+define("ROOT_DIR", dirname(__DIR__));
+require(ROOT_DIR . "/system/config.php");
 $namebiz = "";
-$biz = json_decode(file_get_contents(bjson), true);
+$biz = json_decode((string)@file_get_contents(DATA_PATH . "biz.json"), true);
 $biz = (array)$biz;
 
 $paramaaa = 0;

@@ -2,23 +2,15 @@
 if(!defined('RUCP')) die("Hacking attempt!");
 
 require_once("system/models/DeleteModels.php");
-// The forum switches the time zone to UTC
-date_default_timezone_set("Europe/Moscow");
-
-// Braces are escaped too: the template engine would replace {title} inside of a nick
-function delText($text)
-{
-	return str_replace(array("{", "}"), array("&#123;", "&#125;"), htmlspecialchars((string)$text, ENT_QUOTES, "UTF-8"));
-}
 
 function delAlert($type, $text)
 {
-	return "<div class=\"alert alert-{$type}\">" . delText($text) . "</div>";
+	return "<div class=\"alert alert-{$type}\">" . Input::html($text) . "</div>";
 }
 
 function delRow($title, $value)
 {
-	return "<tr><td>{$title}</td><td>" . delText($value) . "</td></tr>";
+	return "<tr><td>{$title}</td><td>" . Input::html($value) . "</td></tr>";
 }
 
 function delVehicles($vehicles)
@@ -33,7 +25,7 @@ function delSearch($text)
 {
 	$return = "<form role=\"form\" class=\"form-inline\" action=\"/param/del\" method=\"POST\">
 					<div class=\"form-group\">
-						<input type=\"text\" class=\"form-control\" name=\"search\" maxlength=\"24\" placeholder=\"Ник или номер аккаунта\" value=\"" . delText($text) . "\" required>
+						<input type=\"text\" class=\"form-control\" name=\"search\" maxlength=\"24\" placeholder=\"Ник или номер аккаунта\" value=\"" . Input::html($text) . "\" required>
 					</div>
 					<button class=\"btn btn-white\" type=\"submit\">Искать</button>
 				</form>";
@@ -45,7 +37,7 @@ function delSearch($text)
 		$status = $value['Online'] != 0 ? "В игре" : "Не в игре";
 		if($value['Admin'] > 0) $status .= ", администратор {$value['Admin']} LVL";
 		$rows .= "<tr>
-					<td>" . delText($value['name']) . "</td>
+					<td>" . Input::html($value['name']) . "</td>
 					<td>{$value['member_id']}</td>
 					<td>{$value['Level']}</td>
 					<td>{$status}</td>
@@ -65,7 +57,7 @@ function delJournal()
 	$rows = "";
 	foreach(AccountDelete::journal() as $value)
 	{
-		$rows .= "<tr><td>" . date("d.m.Y H:i", $value['ctime']) . "</td><td>" . delText($value['note']) . "</td><td>" . delText($value['ip_address']) . "</td></tr>";
+		$rows .= "<tr><td>" . date("d.m.Y H:i", $value['ctime']) . "</td><td>" . Input::html($value['note']) . "</td><td>" . Input::html($value['ip_address']) . "</td></tr>";
 	}
 	if($rows == "") return "";
 	return "<hr>
@@ -85,7 +77,7 @@ function delCard($admin, $id, $error)
 	if(!$target) return $return . delAlert("danger", $refusal) . $back;
 
 	$property = AccountDelete::property($id);
-	$return .= "<h3>" . delText($target['name']) . " <small>№ {$target['member_id']}</small></h3>
+	$return .= "<h3>" . Input::html($target['name']) . " <small>№ {$target['member_id']}</small></h3>
 				<table class=\"table\">
 					" . delRow("Уровень", $target['Level']) . "
 					" . delRow("Регистрация", $target['joined'] ? date("d.m.Y", $target['joined']) : "неизвестно") . "
@@ -114,8 +106,12 @@ function delCard($admin, $id, $error)
 				<form role=\"form\" action=\"/param/del/{$target['member_id']}\" method=\"POST\" autocomplete=\"off\">
 					<input type=\"hidden\" name=\"key\" value=\"{$key}\">
 					<div class=\"form-group\">
-						<label for=\"confirm\">Для подтверждения введите ник: " . delText($target['name']) . "</label>
+						<label for=\"confirm\">Для подтверждения введите ник: " . Input::html($target['name']) . "</label>
 						<input type=\"text\" class=\"form-control\" id=\"confirm\" name=\"confirm\" maxlength=\"255\" required>
+					</div>
+					<div class=\"form-group\">
+						<label for=\"code\">Ваш код безопасности</label>
+						<input type=\"password\" class=\"form-control\" id=\"code\" name=\"code\" maxlength=\"10\" autocomplete=\"off\" required>
 					</div>
 					<button class=\"btn btn-danger\" type=\"submit\">Удалить навсегда</button>
 					{$back}
@@ -124,7 +120,7 @@ function delCard($admin, $id, $error)
 
 function delPage($admin, $id)
 {
-	if($admin['Admin'] < AccountDelete::ADMIN_LEVEL || empty($_SESSION['auth'])) return delAlert("danger", AccountDelete::refusal($admin, null));
+	if($admin['Admin'] < AccountDelete::ADMIN_LEVEL) return delAlert("danger", AccountDelete::refusal($admin, null));
 
 	$post = $_SERVER['REQUEST_METHOD'] == "POST";
 	if($id <= 0)
@@ -138,6 +134,13 @@ function delPage($admin, $id)
 	$target = AccountDelete::load($id);
 	$confirm = isset($_POST['confirm']) && is_string($_POST['confirm']) ? trim($_POST['confirm']) : "";
 	if($target && $confirm !== $target['name']) return delCard($admin, $id, "Ник введён неверно, аккаунт не удалён");
+
+	if(Attempts::blocked("admin", $admin['member_id'])) return delCard($admin, $id, "Слишком много неверных кодов. Повторите через 15 минут");
+	if((string)$admin['code'] === "" || !hash_equals((string)$admin['code'], Input::post("code")))
+	{
+		Attempts::add("admin", $admin['member_id']);
+		return delCard($admin, $id, "Код безопасности введён неверно, аккаунт не удалён");
+	}
 
 	$error = AccountDelete::remove($admin, $id);
 	if($error != "") return delCard($admin, $id, $error);

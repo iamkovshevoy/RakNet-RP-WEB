@@ -1,49 +1,23 @@
 <?php
-session_start();
-error_reporting(-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
-date_default_timezone_set('Europe/Moscow');
-
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define('FORUM_PATH', '/home/webuser/domains/forum.raknet.ru/');
-define('IPS_ENFORCE_ACCESS', true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-
+require(__DIR__ . "/system/start.php");
+require(ROOT_DIR . "/system/auth.php");
 require(ROOT_DIR . "/system/template.php");
-require(ROOT_DIR . "/system/mysql/mysql.php");
 
-$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-
-$member = $ipbMemberLoginApi->getMember();
-
-if($member['member_id'])
+if(!$member['member_id'] || $member['Admin'] <= 0)
 {
-	if($member['Admin'] > 0)
-	{
-		if($_SESSION['auth'] == true)
-		{
-			$templates .= "template/raknet/main.tpl";
-		}
-		else
-		{
-			$templates .= "template/raknet/lock.tpl";
-		}
-	}
+	http_response_code(404);
+	require("template/raknet/notfound.php");
+	exit;
 }
-else
-{
-	session_destroy();
-	$templates .= "template/raknet/notfound.php";
-}
-$style = new template($templates);
+$entered = AdminAuth::check($member);
+$style = new template($entered ? "template/raknet/main.tpl" : "template/raknet/lock.tpl");
+// The first of all: the keys of the template inside of the text of players must not turn into the token
+$style->content("{token}", Token::get());
 require(ROOT_DIR . "/system/app.php");
 new App;
-$sacnr = new SACNRMonitor;
 require(ROOT_DIR . "/config/init.php");
+$style->content("{url}", ADMIN_URL);
+$style->content("{forum}", FORUM_URL);
 $style->content("{template}", template);
 $style->content("{copyright}", "2012 - " . date("Y"));
 $style->content("{project}", project);

@@ -8,6 +8,8 @@ class AccountDelete
 	const ADMIN_LEVEL = 6;
 	const SEARCH_LIMIT = 50;
 	const LOG_LIMIT = 20;
+	// A stolen entrance to the panel must not be enough to delete everybody
+	const DAY_LIMIT = 10;
 	// The game keeps the owner in memory and frees the property of a missing account at the daily restart
 	const RESTART_TIME = "05:06";
 
@@ -90,13 +92,24 @@ class AccountDelete
 		$refusal = self::refusal($admin, $target);
 		if($refusal != "") return $refusal;
 
+		if(self::deletedToday($admin) >= self::DAY_LIMIT) return "За сутки можно удалить не больше " . self::DAY_LIMIT . " аккаунтов";
+
 		$property = self::property($id);
 		// The journal is written outside of the transaction: a trace stays even if the deletion breaks off
 		$log = self::logStart($admin, $target, $property);
+		if(!$log) return "Не удалось записать удаление в журнал, поэтому аккаунт не удалён";
+
 		$forum = ipsRegistry::DB();
-		$forum->query("START TRANSACTION");
+		// By default the forum shows its own page and stops the script on an error of the database
+		$die = $forum->return_die;
+		$forum->return_die = true;
+		$forum->error = "";
 		try
 		{
+			self::run($forum, "START TRANSACTION");
+			// The game sets the mark at the entrance: from here the player cannot get into the game unnoticed
+			$rows = self::run($forum, "SELECT `Online` FROM `members` WHERE `member_id` = " . $id . " FOR UPDATE", true);
+			if(!$rows || $rows[0]['Online'] != 0) throw new Exception("the player is in the game");
 			self::releaseProperty($forum, $id);
 			self::closeAuction($forum, $id);
 			$forum->delete('vehicles_player', "Owned=" . $id);
@@ -104,19 +117,50 @@ class AccountDelete
 			// A code given to a friend belongs to the friend
 			$forum->delete('dcode', "(member=" . $id . " AND give=0) OR (to_id=" . $id . " AND give=1)");
 			$forum->delete('confirm_link', "c_id=" . $id);
+			$forum->delete('site_emails', "member_id=" . $id);
 			$forum->delete('likes', "member_id=" . $id . " OR pp_member_id=" . $id);
+			self::check($forum);
 			// The members row goes here, so after an error above the deletion can be repeated
 			if(!IPSMember::remove($id)) throw new Exception("the forum has refused to delete the member");
-			$forum->query("COMMIT");
+			self::check($forum);
+			self::run($forum, "COMMIT");
 		}
 		catch(Throwable $error)
 		{
+			$forum->error = "";
 			$forum->query("ROLLBACK");
 			error_log("AccountDelete " . $id . ": " . $error->getMessage());
-			return self::load($id) ? "Удаление прервано из-за ошибки. Имущество могло быть уже освобождено, повторите удаление" : "Аккаунт удалён, но чистка форума завершилась с ошибкой. Подробности в журнале ошибок PHP";
+			return self::load($id) ? "Удаление прервано: игрок вошёл в игру или произошла ошибка. Подробности в журнале ошибок PHP" : "Аккаунт удалён, но чистка форума завершилась с ошибкой. Подробности в журнале ошибок PHP";
+		}
+		finally
+		{
+			$forum->return_die = $die;
 		}
 		self::logFinish($admin, $log, $target, $property);
+		if(OWNER_EMAIL != "") Letter::send(OWNER_EMAIL, "Удаление аккаунта", Input::html(self::logNote($admin['name'] . " удалил", $target, $property)));
 		return "";
+	}
+
+	static private function deletedToday($admin)
+	{
+		global $db;
+		$rows = $db->rawQuery("SELECT COUNT(*) AS `total` FROM `admin_logs` WHERE `do` = 'delete_account' AND `member_id` = ? AND `ctime` > ?", array($admin['member_id'], time() - 86400));
+		return $rows[0]['total'];
+	}
+
+	// An error of any query before this moment
+	static private function check($forum)
+	{
+		if($forum->error != "") throw new Exception($forum->error);
+	}
+
+	static private function run($forum, $query, $read = false)
+	{
+		$forum->query($query);
+		self::check($forum);
+		$rows = array();
+		while($read && $row = $forum->fetch()) $rows[] = $row;
+		return $rows;
 	}
 
 	// The same values as in the game: OnHouseOwnerChecked, BusinessRelease, GasStationRelease
@@ -131,13 +175,12 @@ class AccountDelete
 
 	static private function closeAuction($forum, $id)
 	{
-		global $db;
-		// The lot could get a new bid at this moment: it is deleted only with the bid that is given back
-		while($lots = $db->rawQuery("SELECT `ID`, `auc_member_id`, `auc_price` FROM `veh_auction` WHERE `Owned` = ? LIMIT 1", array($id)))
+		// The lots are read by the same connection that deletes them and stay locked until the end
+		$lots = self::run($forum, "SELECT `ID`, `auc_member_id`, `auc_price` FROM `veh_auction` WHERE `Owned` = " . $id . " FOR UPDATE", true);
+		foreach($lots as $lot)
 		{
-			$lot = $lots[0];
 			$forum->delete('veh_auction', "ID=" . (int)$lot['ID'] . " AND Owned=" . $id . " AND auc_member_id=" . (int)$lot['auc_member_id'] . " AND auc_price=" . (int)$lot['auc_price']);
-			if($forum->getAffectedRows() < 1) continue;
+			if($forum->getAffectedRows() < 1) throw new Exception("the lot " . (int)$lot['ID'] . " has changed");
 			if($lot['auc_member_id'] != 0) $forum->insert('cash_back', array('c_member_id' => (int)$lot['auc_member_id'], 'c_cash' => (int)$lot['auc_price']));
 		}
 		// The bids of the player: the lot starts again, the previous bid was given back when it was beaten

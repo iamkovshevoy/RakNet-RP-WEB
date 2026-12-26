@@ -12,3 +12,7 @@ Deny from all
 </FilesMatch>
 
 SetEnv TZ Europe/Moscow
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+</IfModule>

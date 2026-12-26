@@ -1,144 +1,38 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// param: 0 - take the lot back, 1 - sell it to the last bidder
+// Answers: 1 - the player is in the game, 2 - no such lot, 3 - it belongs to another player,
+// 4 - taken back or nobody to sell to, 5 - sold
+function closeLot($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
+	global $db;
+	$sell = Input::post("param") == "1";
+	if(!Player::begin($member['member_id'])) return "1";
 
-	$param = isset($_POST['param']) ? $_POST['param'] : false;
-	$param = (int)$param;
-	$model = isset($_POST['model']) ? $_POST['model'] : false;
-	$model = (int)$model;
-	
-	$query = $db->where('ID', $model);
-	$query = $db->getOne('veh_auction');
-	
-	if($param == 0)
+	$lot = AuctionLot::lot(Input::post("model"));
+	$error = "";
+	if(!$lot) $error = "2";
+	elseif($lot['Owned'] != $member['member_id']) $error = "3";
+	elseif($sell && $lot['auc_member_id'] == 0) $error = "4";
+	if($error != "")
 	{
-		if($member['Online'] > 0)
-		{
-			echo "1";
-		}
-		else
-		{
-			if(!$query)
-			{
-				echo "2";
-			}
-			else
-			{
-				if($query['Owned'] != $member['member_id'])
-				{
-					echo "3";
-				}
-				else
-				{
-					if($query['auc_member_id'] == 0)
-					{
-						$update = $db->where('ID', $model);
-						$udate = array(
-							'auc_price' => 0,
-							'auc_member_id' => 0
-						);
-						$update = $db->update('veh_auction', $udate);
-						
-						$querys = $db->rawQuery("INSERT `vehicles_player` SELECT * FROM `veh_auction` WHERE `ID` = '{$model}'");
-						$delete = $db->where('ID', $model);
-						$delete = $db->delete('veh_auction');
-					}
-					else
-					{
- 						$back = array(
-							'c_member_id' => $query['auc_member_id'],
-							'c_cash' => $query['auc_price']
-						);
-						$insert = $db->insert('cash_back', $back);
+		$db->rollback();
+		return $error;
+	}
 
-						$update = $db->where('ID', $model);
-						$udate = array(
-							'auc_price' => 0,
-							'auc_member_id' => 0
-						);
-						$update = $db->update('veh_auction', $udate);
-						
-						$querys = $db->rawQuery("INSERT `vehicles_player` SELECT * FROM `veh_auction` WHERE `ID` = '{$model}'");
-						$delete = $db->where('ID', $model);
-						$delete = $db->delete('veh_auction');
-					}
-					echo "4";
-				}
-			}
-		}
+	if($sell)
+	{
+		AuctionLot::close($lot, $lot['auc_member_id']);
+		$db->rawQuery("UPDATE `members` SET `Cash` = `Cash` + ? WHERE `member_id` = ?", array($lot['auc_price'], $member['member_id']));
 	}
 	else
 	{
-		//$load = IPSMember::load($query['auc_member_id']);
-		if($member['Online'] > 0)
-		{
-			echo "1";
-		}
-		else
-		{
-			if(!$query)
-			{
-				echo "2";
-			}
-			else
-			{
-				if($query['Owned'] != $member['member_id'])
-				{
-					echo "3";
-				}
-				else
-				{
-					if($query['auc_member_id'] == 0)
-					{
-						echo "4";
-					}
-					else
-					{
-						$data = array(
-							'Owned' => $query['auc_member_id']
-						);
-						$vehupdate = $db->where('ID', $model);
-						$vehupdate = $db->update('veh_auction', $data);
-						
-						$cash = array(
-							'Cash' => $member['Cash']+$query['auc_price']
-						);
-						$pupdate = $db->where('member_id', $member['member_id']);
-						$pupdate = $db->update('members', $cash);
-						
-						$update = $db->where('ID', $model);
-						$udate = array(
-							'auc_price' => 0,
-							'auc_member_id' => 0
-						);
-						$update = $db->update('veh_auction', $udate);
-						
-						$querys = $db->rawQuery("INSERT `vehicles_player` SELECT * FROM `veh_auction` WHERE `ID` = '{$model}'");
-						$delete = $db->where('ID', $model);
-						$delete = $db->delete('veh_auction');
-						
-						echo "5";
-					}
-				}
-			}
-		}
+		AuctionLot::close($lot, $member['member_id']);
+		AuctionLot::giveBack($lot['auc_member_id'], $lot['auc_price']);
 	}
+	$db->commit();
+	return $sell ? "5" : "4";
 }
+
+echo closeLot($member);

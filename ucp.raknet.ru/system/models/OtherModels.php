@@ -40,13 +40,18 @@ class Param
 		return preg_match('/^[\x21-\x7E]{6,24}$/D', $password) && !preg_match('/[&<>"\'$!\\\\]/', $password);
 	}
 	
-	static public function get_real_ip()
+	// Why the number cannot be bought: the answers of cnumber.php and buynumber.php. An empty string: it can.
+	static public function numberError($member, $number)
 	{
-		if ( isset( $_SERVER['HTTP_X_REAL_IP'] ) )
-		return $_SERVER['HTTP_X_REAL_IP'];
-		return $_SERVER['REMOTE_ADDR'];
+		global $db;
+		if($number == "") return "0";
+		if(!preg_match('/^[1-9]\d{3,7}$/D', $number)) return "1";
+		if($member['DonateMREAL'] < self::numberPrice($number)) return "2";
+		if($member['Online'] > 0) return "3";
+		if(self::isServiceNumber($number) || $db->rawQuery("SELECT `member_id` FROM `members` WHERE `Pnumber` = ? LIMIT 1", array((int)$number))) return "4";
+		return "";
 	}
-	
+
 	static public function Online($param)
 	{
 		switch($param)

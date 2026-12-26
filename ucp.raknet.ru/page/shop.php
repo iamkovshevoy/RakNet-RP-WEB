@@ -1,18 +1,8 @@
 <?php
 if(!defined('RUCP')) die("Hacking attempt!");
-if(autox == 0)
-{
-	define("auto", "/home/webuser/auto.json");
-}
-else
-{
-	define("auto", "/home/webuser/auto1.json");
-}
-
 require('config/vehicle.php');
 $veh = "";
-$v = json_decode(file_get_contents(auto), true);
-$v = (array)$v;
+$v = (array)json_decode((string)@file_get_contents(DATA_PATH . (autox == 0 ? "auto.json" : "auto1.json")), true);
 
 for($i = 0; $i < count($v); $i++)
 {

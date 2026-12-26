@@ -1,150 +1,48 @@
 <?php
-session_start();
-error_reporting(-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
+const NAME_PRICE = 30; // the first change is free
 
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// Answers: 1 - the player is in the game, 2 - empty fields, 3 - the same nick, 4 - wrong current nick, 5 - taken,
+// 6 - wrong length, 7 - wrong symbols, 8 - not enough money, 9 - changed
+function changeName($member)
 {
-	//require(ROOT_DIR . "/config/init.php");
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	require(ROOT_DIR . "/system/models/OtherModels.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-	$oname = isset($_POST['oname']) ? $_POST['oname'] : false;
-	$name = isset($_POST['name']) ? $_POST['name'] : false;
-	$query = $db->where('name', $name);
-	$query = $db->getOne('members');
-	if($member['Online'] > 0)
+	global $db;
+	$old = Input::post("oname");
+	$name = Input::post("name");
+	if($member['Online'] > 0) return "1";
+	if($old == "" || $name == "") return "2";
+	if($old === $name) return "3";
+	if($old !== $member['name']) return "4";
+	if(strlen($name) < 6 || strlen($name) > 24) return "6";
+	if(!preg_match("/^[a-z]+_[a-z]+$/iD", $name)) return "7";
+
+	// The sites do not see the difference between Ivan_Petrov and ivan_petrov, so both are the same nick
+	$lower = strtolower($name);
+	if(!Player::lock("name")) return "5";
+	if($db->rawQuery("SELECT `member_id` FROM `members` WHERE (`members_l_username` = ? OR `members_l_display_name` = ?) AND `member_id` != ? LIMIT 1", array($lower, $lower, $member['member_id']))) return "5";
+
+	$player = Player::begin($member['member_id']);
+	if(!$player) return "1";
+	if($player['cname'] == 1 && !Player::spend($member['member_id'], NAME_PRICE))
 	{
-		echo "1";
+		$db->rollback();
+		return "8";
 	}
-	else
-	{
-		if($oname == "" && $name == "")
-		{
-			echo "2";
-		}
-		elseif($oname == $name)
-		{
-			echo "3";
-		}
-		elseif($oname != $member['name'])
-		{
-			echo "4";
-		}
-		elseif($query['name'] == $name)
-		{
-			echo "5";
-		}
-		elseif(strlen($name) < 6 || strlen($name) > 24)
-		{
-			echo "6";
-		} 
-		elseif(!preg_match("/^[a-z]+_[a-z]+$/iD",$name))
-		{
-			echo "7";
-		}
-		else
-		{
-			if($member['cname'] == 1)
-			{
-				if($member['DonateMREAL'] < 30)
-				{
-					echo "8";
-				}
-				else
-				{
-					$cost = $member['DonateMREAL']-30;
-					$seoname = str_replace("_", "-", $name);
-					$seoname = strtolower($seoname);
-					$lname = strtolower($name);
-					$data = array(
-						'name' => $name,
-						'members_display_name' => $name,
-						'members_seo_name' => $seoname,
-						'members_l_display_name' => $lname,
-						'members_l_username' => $lname,
-						'DonateMREAL' => $cost
-					);
-					$update = $db->where('member_id', $member['member_id']);
-					$update = $db->update('members', $data);
-					$insert = array(
-						'userid' => $member['member_id'],
-						'Newname' => $name,
-						'Oldname' => $oname,
-						'Email' => $member['email'],
-						'vremya' => time()
-					);
-					$insert = $db->insert('name', $insert);
-					$message = "Привет {$name}.
-								<br />
-								Вы сменили игровое имя:
-								<br />
-								Старое имя: {$oname}
-								<br />
-								Новое имя: {$name}
-								<Br />
-								Дата: " . date("d.m.Y в H:i", time()) . "
-								<br />
-								IP: " . Param::get_real_ip();
-					$headers  = "Content-type: text/html; charset=utf-8 \r\n";
-					$headers .= "MIME-Version: 1.0" . "\r\n";
-					$headers .= "From: RakNet Role Play <support@raknet.ru>" . "\r\n";
-					mail($member['email'], "Смена игрового имени", $message, $headers);
-					echo "9";
-					
-				}
-			}
-			else
-			{
-				$seoname = str_replace("_", "-", $name);
-				$seoname = strtolower($seoname);
-				$lname = strtolower($name);
-				$data = array(
-					'name' => $name,
-					'members_display_name' => $name,
-					'members_seo_name' => $seoname,
-					'members_l_display_name' => $lname,
-					'members_l_username' => $lname,
-					'cname' => 1
-				);
-				$update = $db->where('member_id', $member['member_id']);
-				$update = $db->update('members', $data);
-				$insert = array(
-					'userid' => $member['member_id'],
-					'Newname' => $name,
-					'Oldname' => $oname,
-					'Email' => $member['email'],
-					'vremya' => time()
-				);
-				$insert = $db->insert('name', $insert);
-				$message = "Привет {$name}.
-							<br />
-							Вы сменили игровое имя:
-							<br />
-							Старое имя: {$oname}
-							<br />
-							Новое имя: {$name}
-							<Br />
-							Дата: " . date("d.m.Y в H:i", time()) . "
-							<br />
-							IP: " . Param::get_real_ip();
-				$headers  = "Content-type: text/html; charset=utf-8 \r\n";
-				$headers .= "MIME-Version: 1.0" . "\r\n";
-				$headers .= "From: RakNet Role Play <support@raknet.ru>" . "\r\n";
-				mail($member['email'], "Смена игрового имени", $message, $headers);
-				echo "9";
-			}
-		}
-	}
+	$db->where("member_id", $member['member_id']);
+	$db->update("members", array(
+		"name" => $name,
+		"members_display_name" => $name,
+		"members_seo_name" => str_replace("_", "-", $lower),
+		"members_l_display_name" => $lower,
+		"members_l_username" => $lower,
+		"cname" => 1
+	));
+	$db->insert("name", array("userid" => $member['member_id'], "Newname" => $name, "Oldname" => $old, "Email" => $member['email'], "vremya" => time()));
+	$db->commit();
+	Letter::send($member['email'], "Смена игрового имени", "Привет {$name}.<br />Вы сменили игровое имя:<br />Старое имя: {$old}<br />Новое имя: {$name}");
+	return "9";
 }
+
+echo changeName($member);
+Player::unlock("name");

@@ -6,11 +6,11 @@ $get = (int)$get;
 
 if($member['member_id'])
 {
-	if($get == "") $get = $member['member_id'];
+	if($get <= 0) $get = $member['member_id'];
 }
 else
 {
-	if($get == "") $get = 3;
+	if($get <= 0) $get = 3;
 }
 
 $style->content("{style}", "");

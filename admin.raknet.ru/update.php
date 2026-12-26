@@ -1,79 +1,32 @@
 <?php
-session_start();
-error_reporting(-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
-date_default_timezone_set('Europe/Moscow');
+// Decision about a biography: 0 - approved, 2 - declined, 3 - returned for a change
+require(__DIR__ . "/system/action.php");
+action_section("bio");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define('FORUM_PATH', '/home/webuser/domains/forum.raknet.ru/');
-define('IPS_ENFORCE_ACCESS', true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-require(ROOT_DIR . "/system/mysql/mysql.php");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-
-$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-
-$member = $ipbMemberLoginApi->getMember();
-
-if($member['member_id'] && $member['Admin'] > 0 && isset($_SESSION['auth']) && $_SESSION['auth'])
+function reviewBiography($member)
 {
-	if(isset($_POST))
-	{
-		$id = (int)$_POST['member_id'];
-		$msg = isset($_POST['reason']) ? $_POST['reason'] : "";
-		$msg = $db->escape($msg);
-		$value = $_POST[$id];
-		if($value == 0)
-		{
-			$data = array(
-				'pp_moderators_confirm' => $value,
-				'pp_moderators_id' => $member['member_id'],
-				'pp_check_reason' => 0
-			);
-			$db->where ('pp_member_id', $id);
-			$db->update ('profile_portal', $data);
-			echo "Заявка одобрена";
-		}
-		elseif($value == 3)
-		{
-			if($msg == "")
-			{
-				echo "Вы не заполнили поле причины отклонения";
-			}
-			else
-			{
-				$data = array(
-					'pp_moderators_confirm' => $value,
-					'pp_moderators_id' => $member['member_id'],
-					'pp_mod_reason' => $msg,
-					'pp_check_reason' => 1
-				);
-				$db->where ('pp_member_id', $id);
-				$db->update ('profile_portal', $data);
-				echo "Пользователю отправлено уведомление на изменение биографии";
-			}
-		}
-		else
-		{
-			if($msg == "")
-			{
-				echo "Вы не заполнили поле причины отклонения";
-			}
-			else
-			{
-				$data = array(
-					'pp_moderators_confirm' => $value,
-					'pp_moderators_id' => $member['member_id'],
-					'pp_mod_reason' => $msg,
-					'pp_check_reason' => 1
-				);
-				$db->where ('pp_member_id', $id);
-				$db->update ('profile_portal', $data);
-				echo "Заявка отклонена";
-			}
-		}
-	}
+	global $db;
+	$id = (int)Input::post("member_id");
+	$value = Input::post((string)$id);
+	$reason = trim(Input::post("reason"));
+	if(!in_array($value, array("0", "2", "3"), true)) return "Выберите действие";
+	if($value != "0" && $reason == "") return "Вы не заполнили поле причины отклонения";
+	if(mb_strlen($reason, "UTF-8") > 255) return "Причина слишком длинная";
+
+	// Only a new biography: the decision of another administrator is not changed
+	$db->where("pp_member_id", $id);
+	$db->where("pp_moderators_confirm", 1);
+	$db->update("profile_portal", array(
+		"pp_moderators_confirm" => (int)$value,
+		"pp_moderators_id" => $member['member_id'],
+		"pp_mod_reason" => $value == "0" ? "" : $reason,
+		"pp_check_reason" => $value == "0" ? 0 : 1
+	));
+	if($db->count < 1) return "Эту биографию уже проверили";
+
+	$results = array("0" => "Заявка одобрена", "2" => "Заявка отклонена", "3" => "Пользователю отправлено уведомление на изменение биографии");
+	AdminAuth::log($member, "panel_bio", $member['name'] . ": биография аккаунта № {$id}. " . $results[$value] . ($value == "0" ? "" : ". Причина: " . $reason));
+	return $results[$value];
 }
+
+echo reviewBiography($member);

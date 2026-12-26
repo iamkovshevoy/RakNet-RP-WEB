@@ -2,9 +2,16 @@
 if(!defined('RUCP')) die("Hacking attempt!");
 
 $style->content("{style}", "");
-if(isset($_POST['summ']))
+$friends = "";
+if($_SERVER['REQUEST_METHOD'] == "POST" && (!$member['member_id'] || !Token::check()))
 {
-	$sum = (int)$_POST['summ'];
+	$style->content("{title}", "Донат");
+	$style->content("{content}", "<div class=\"alert alert-danger\">" . ($member['member_id'] ? "Страница устарела. Откройте её заново и повторите." : "Чтобы пополнить счёт, войдите в личный кабинет.") . "</div>");
+	$style->content("{script}", "");
+}
+elseif(isset($_POST['summ']))
+{
+	$sum = (int)Input::post('summ');
 	if($sum == "")
 	{
 		$style->content("{title}", "Донат");
@@ -63,7 +70,7 @@ if(isset($_POST['summ']))
 }
 elseif(isset($_POST['money']))
 {
-	$money = (int)$_POST['money'];
+	$money = (int)Input::post('money');
 	if($money == "")
 	{
 		$style->content("{title}", "Донат");
@@ -149,23 +156,12 @@ elseif(isset($_POST['money']))
 else
 {
 	$style->content("{title}", "Донат");
-	$friend = $db->rawQuery("SELECT `friends_friend_id` FROM `profile_friends` WHERE `friends_member_id` = ?", array($member['member_id']));
-	foreach($friend as $key => $value)
-	{
-		$name = $db->where("member_id", $value['friends_friend_id']);
-		$name = $db->getOne("members");
-		if(!$name['name']) $output = "";
-		else 
-		{
-			$output = "<option value=\"{$value['friends_friend_id']}\">{$name['name']}</option>\n";
-		}
-		$friends .= $output;
-	}
+	foreach(User::friends($member['member_id']) as $value) $friends .= "<option value=\"{$value['member_id']}\">{$value['name']}</option>\n";
 	$per = Param::discount(isset($member['DonateMOther']) ? $member['DonateMOther'] : 0);
 	$style->content("{content}", "<div class=\"row\">
 									<div class=\"col-xs-12 col-sm-12 col-md-6 col-lg-6\">
 										<div class=\"thumbnail\">
-											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">
+											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">" . Token::field() . "
 												<header style=\"background: #fff; border-color: #fff;\">
 													<img src=\"https://unitpay.ru/images/f8ede98.png\" height=\"16\">
 												</header>
@@ -191,7 +187,7 @@ else
 									</div>
 									<div class=\"col-xs-12 col-sm-12 col-md-6 col-lg-6\">
 										<div class=\"thumbnail\">
-											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">
+											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">" . Token::field() . "
 												<header style=\"background: #fff; border-color: #fff;\">
 													<img src=\"https://partner.robokassa.ru/Content/images/robo_main_logo.png\">
 												</header>
@@ -219,7 +215,7 @@ else
 									</div>
 									<div class=\"col-xs-12 col-sm-12 col-md-6 col-lg-6\">
 										<div class=\"thumbnail\">
-											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">
+											<form action=\"\" id=\"login-form\" class=\"smart-form client-form\" method=\"POST\">" . Token::field() . "
 													<div class=\"alert alert-info\" align=\"center\">
 														Курс обмена игровой валюты
 													</div>
@@ -266,7 +262,7 @@ else
 											</table>
 											<form class=\"smart-form\">
 											<br />
-											<button type=\"button\" class=\"btn btn-sm btn-primary\" onClick=\"ActivationCode('/dcode.php', $('#dcode').val(), 0);\">Активировать</button>
+											<button type=\"button\" class=\"btn btn-sm btn-primary\" onClick=\"ActivationCode('/dcode.php', $('input[name=dcode]:checked').val(), 0);\">Активировать</button>
 											<br />
 											<br />
 											<label class=\"select col-xs-2 col-sm-2 col-md-2 col-lg-2\">
@@ -275,7 +271,7 @@ else
 													{$friends}
 												</select>
 											</label>
-											<button type=\"button\" class=\"btn btn-sm btn-success\" style=\"height: 32px;\" onclick=\"ActivationCode('/dcode.php', $('input[type=radio]:checked').val(), 1, $('#friend').val());\">Подарить другу</button>
+											<button type=\"button\" class=\"btn btn-sm btn-success\" style=\"height: 32px;\" onclick=\"ActivationCode('/dcode.php', $('input[name=dcode]:checked').val(), 1, $('#friend').val());\">Подарить другу</button>
 											</form>
 									</div>
 									<h4>История пополнений</h4>

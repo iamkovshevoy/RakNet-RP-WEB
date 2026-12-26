@@ -1,6 +1,6 @@
 $.root_ = $('body');	
 $.navAsAjax = false; 
-$.sound_path = "http://ucp.raknet.ru/sound/";
+$.sound_path = "/sound/";
 $.sound_on = true; 
 var root = this,	
 debugState = false,	

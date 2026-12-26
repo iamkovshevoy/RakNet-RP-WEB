@@ -1,47 +1,16 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+function likeBiography($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	require(ROOT_DIR . "/system/models/OtherModels.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
+	global $db;
+	$id = (int)Input::post("pp_member_id");
+	if(!$db->rawQuery("SELECT `pp_member_id` FROM `profile_portal` WHERE `pp_member_id` = ? AND `pp_about_me` > '' AND `pp_moderators_confirm` = 0", array($id))) return "";
 
-	$member_id = (int)$_POST['member_id'];
-	$pp_member_id = (int)$_POST['pp_member_id'];
-	
-	$member_id = isset($member_id) ? $member_id : false;
-	$pp_member_id = isset($pp_member_id) ? $pp_member_id : false;
-	
-	$query = $db->where("pp_member_id", $pp_member_id)->where('member_id', $member_id);
-	$query = $db->getOne("likes");
-	if($query['member_id'] == $member_id)
-	{
-		echo "<button href=\"javascript:void(0);\" class=\"btn btn-danger\">Вы уже ставили отметку мне нравится</button>";
-	}
-	else
-	{
-		$data = array(
-			'pp_member_id' => $pp_member_id,
-			'member_id' => $member_id
-		);
-		$db->insert('likes', $data);
-		
-		$stats = $db->where("pp_member_id", $pp_member_id);
-		$stats = $db->getOne ("likes", "count(*) as cnt");
-		echo "<button href=\"javascript:void(0);\" class=\"btn btn-primary\">Мне нравится {$stats['cnt']} <i class=\"fa fa-thumbs-up\"></i></button>";
-	}
+	$db->rawQuery("INSERT IGNORE INTO `likes` (`pp_member_id`, `member_id`) VALUES (?, ?)", array($id, $member['member_id']));
+	if($db->count < 1) return "<button type=\"button\" class=\"btn btn-danger\">Вы уже ставили отметку мне нравится</button>";
+	$stats = $db->rawQuery("SELECT COUNT(*) AS `total` FROM `likes` WHERE `pp_member_id` = ?", array($id));
+	return "<button type=\"button\" class=\"btn btn-primary\">Мне нравится {$stats[0]['total']} <i class=\"fa fa-thumbs-up\"></i></button>";
 }
+
+echo likeBiography($member);

@@ -12,7 +12,6 @@ class template
 		$this->file = $file;
 		if(empty($this->file) or !file_exists($this->file)) exit("Произошла ошибка при загрузке файла шаблона!");
 		$this->template = file_get_contents($this->file);
-		return true; 
 	}
 	
 	function content($key, $var) 

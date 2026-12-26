@@ -11,25 +11,22 @@ class Bio extends Param
 		if($param == 0)
 		{
 			$style->content("{title}", "Биографии игроков");
-			$db->where ('pp_about_me', "", ">")->where('pp_moderators_confirm', 0);
-			$query = $db->get("profile_portal");
+			$query = $db->rawQuery("SELECT `m`.`member_id`, `m`.`name`, `m`.`Char`, (SELECT COUNT(*) FROM `likes` `l` WHERE `l`.`pp_member_id` = `m`.`member_id`) AS `cnt`
+				FROM `profile_portal` `p` INNER JOIN `members` `m` ON `m`.`member_id` = `p`.`pp_member_id` WHERE `p`.`pp_about_me` > '' AND `p`.`pp_moderators_confirm` = 0 AND `m`.`profile_setup` != 2");
 			foreach($query as $key => $value)
 			{
-				$stat = $db->where("pp_member_id", $value['pp_member_id']);
-				$stat = $db->getOne ("likes", "count(*) as cnt");
-				$load = IPSMember::load($value['pp_member_id']);
 				$players .= "<tr>
 								<td>
-									<img src=\"{$url}/" . template . "img/avatars/{$load['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
+									<img src=\"{$url}/" . template . "img/avatars/{$value['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
 								</td>
 								<td>
-									<a href=\"{$url}/user/view/{$load['member_id']}\">{$load['name']}</a>
+									<a href=\"{$url}/user/view/{$value['member_id']}\">{$value['name']}</a>
 								</td>
 								<td>
-									<a href=\"{$url}/bio/view/{$value['pp_member_id']}\" target=\"_blank\">Прочесть</a>
+									<a href=\"{$url}/bio/view/{$value['member_id']}\" target=\"_blank\">Прочесть</a>
 								</td>
 								<td>
-									<button type=\"button\" class=\"btn btn-primary\"><i class=\"fa fa-thumbs-up\"></i> {$stat['cnt']}</button>
+									<button type=\"button\" class=\"btn btn-primary\"><i class=\"fa fa-thumbs-up\"></i> {$value['cnt']}</button>
 								</td>
 							</tr>";
 				
@@ -96,7 +93,9 @@ class Bio extends Param
 			$button = "";
 			$member = $ipbMemberLoginApi->getMember();
 			$about = IPSMember::load($param, "all");
-			if(!$about['member_id'])
+			// The biography that is not approved, or of a closed profile, is seen only by its author
+			$own = $about['member_id'] && $about['member_id'] == $member['member_id'];
+			if(!$about['member_id'] || (!$own && ($about['pp_moderators_confirm'] != 0 || $about['profile_setup'] == 2)))
 			{
 				$style->content("{title}", "Биография с таким идентификатором не найдена");
 				$style->content("{script}", "");
@@ -105,14 +104,14 @@ class Bio extends Param
 			$style->content("{title}", "Биография {$about['name']}");
 			$stats = $db->where("pp_member_id", $about['member_id']);
 			$stats = $db->getOne ("likes", "count(*) as cnt");
+			$aname = $about['pp_moderators_id'] ? IPSMember::load($about['pp_moderators_id']) : null;
+			$approved = $aname && $about['pp_moderators_confirm'] == 0 ? "<div class=\"pull-right\"><i>Одобрил: {$aname['prefix']}{$aname['name']}{$aname['suffix']}</i></div>" : "";
 			if($member['member_id'])
 			{
 				$query = $db->where("pp_member_id", $about['member_id'])->where('member_id', $member['member_id']);
 				$query = $db->getOne("likes");
 				
-				$aname = IPSMember::load($about['pp_moderators_id']);
-				
-				if($member['member_id'] == $query['member_id'])
+				if($query)
 				{
 					$style->content("{script}", "");
 					$button .= "<button type=\"button\" class=\"btn btn-primary\">Мне нравится {$stats['cnt']} <i class=\"fa fa-thumbs-up\"></i></button>";
@@ -130,7 +129,7 @@ class Bio extends Param
 				return "<h4>Биография: {$about['name']}</h4>
 						<br />
 						" . $about['pp_about_me'] . "
-						<div class=\"pull-right\"><i>Одобрил: {$aname['prefix']}{$aname['name']}{$aname['suffix']}</i></div>
+						{$approved}
 							{$button}
 						<br />
 						<br />";
@@ -141,7 +140,7 @@ class Bio extends Param
 				return "<h4>Биография: {$about['name']}</h4>
 						<br />
 						" . $about['pp_about_me'] . "
-						<div class=\"pull-right\"><i>Одобрил: {$aname['prefix']}{$aname['name']}{$aname['suffix']}</i></div>
+						{$approved}
 						<button type=\"button\" class=\"btn btn-primary\">Нравится {$stats['cnt']} <i class=\"fa fa-thumbs-up\"></i></button>
 						<br />
 						<br />";

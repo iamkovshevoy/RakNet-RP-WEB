@@ -1,50 +1,6 @@
 <?php
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/script.php");
 
-define("RUCP", true);
-define("MYSQL_PATH", "/home/webuser/domains/ucp.raknet.ru/");
-
-require(MYSQL_PATH . "system/mysql/mysql.php");
-$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-
-
-$job[] = array();
-
-$job[0] = $db->where("Job", 1);
-$job[0] = $db->where("Online", 1);
-$job[0] = $db->getOne ("members", "count(member_id) as c");
-
-$job[1] = $db->where("Job", 2);
-$job[1] = $db->where("Online", 1);
-$job[1] = $db->getOne ("members", "count(member_id) as c");
-
-$job[2] = $db->where("Job", 3);
-$job[2] = $db->where("Online", 1);
-$job[2] = $db->getOne ("members", "count(member_id) as c");
-
-$job[3] = $db->where("Job", 4);
-$job[3] = $db->where("Online", 1);
-$job[3] = $db->getOne ("members", "count(member_id) as c");
-
-$job[4] = $db->where("Job", 50, ">=");
-$job[4] = $db->where("Online", 1);
-$job[4] = $db->getOne ("members", "count(member_id) as c");
-
-$job[5] = $db->where("Online", 1);
-$job[5] = $db->getOne ("members", "count(member_id) as c");
-
-$f = fopen("monitori.txt", "w");
-fwrite($f, json_encode(
-				array(
-					$job[5]['c'],
-					$job[0]['c'],
-					$job[3]['c'],
-					$job[2]['c'],
-					$job[1]['c'],
-					$job[4]['c']
-				)
-			)
-		);
-fclose($f);
+// The order on the main page: all, the jobs 1, 4, 3, 2 and the jobs from 50
+$rows = $db->rawQuery("SELECT COUNT(*) AS `total`, SUM(`Job` = 1) AS `job1`, SUM(`Job` = 4) AS `job4`, SUM(`Job` = 3) AS `job3`, SUM(`Job` = 2) AS `job2`, SUM(`Job` >= 50) AS `other` FROM `members` WHERE `Online` = 1");
+save_file("monitori.txt", json_encode(array_map("intval", array_values($rows[0]))));

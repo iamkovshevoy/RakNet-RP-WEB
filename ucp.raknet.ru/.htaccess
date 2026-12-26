@@ -10,3 +10,7 @@ RewriteRule ^(.*)$ index.php?param=$1 [L,QSA]
 Order allow,deny
 Deny from all
 </FilesMatch>
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+</IfModule>

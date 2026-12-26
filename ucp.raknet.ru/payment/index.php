@@ -5,19 +5,7 @@ if($stage == 3)
 	require('result.php');
 	exit;
 }
-session_start();
-error_reporting ( -1 );
-ini_set( 'display_errors', -1 );
-define('FORUM_PATH', '/home/webuser/domains/forum.raknet.ru/');
-//define('MYSQL_PATH', '/home/webuser/domains/ucp.raknet.ru/');
-define('IPS_ENFORCE_ACCESS', true);
-define("paymentdir", dirname(__FILE__));
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
-require("../system/mysql/mysql.php");
-$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
+require(dirname(__DIR__) . "/system/start.php");
 if($stage == 1)
 {
 	// Only shows the state of the order: the code is given out in result.php.
@@ -324,7 +312,7 @@ if($stage == 1)
 																<td class="content-block">
 																	<table class="invoice">
 																		<tr>
-																			<td>' . $query['Name'] . '<br>Транзакция #' . $inv_id . '<br>'. date("d.m.Y H:i", time()) .'</td>
+																			<td>' . Input::html($query['Name']) . '<br>Транзакция #' . $inv_id . '<br>'. date("d.m.Y H:i", time()) .'</td>
 																		</tr>
 																		<tr>
 																			<td>

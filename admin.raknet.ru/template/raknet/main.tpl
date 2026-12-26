@@ -4,14 +4,14 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>{project} | Admin</title>
-		<base href="http://admin.raknet.ru">
+		<base href="{url}">
 		<link href="{template}css/bootstrap.min.css" rel="stylesheet">
 		<link href="{template}font-awesome/css/font-awesome.css" rel="stylesheet">
 		<link href="{template}css/animate.css" rel="stylesheet">
 		<link href="{template}css/style.css" rel="stylesheet">
 		{style}
-		<link rel="shortcut icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
-		<link rel="icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
+		<link rel="shortcut icon" href="{forum}/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="{forum}/favicon.ico" type="image/x-icon">
 	</head>
 	<body class="">
 		<div id="wrapper">
@@ -54,6 +54,17 @@
 		</div>
 		<!-- Mainly scripts -->
 		<script src="{template}js/jquery-2.1.1.js"></script>
+		<script type="text/javascript">
+			// The key of the session goes with every request to our own site
+			$.ajaxPrefilter(function(options, original, request)
+			{
+				if(!options.crossDomain) request.setRequestHeader("X-CSRF-Token", "{token}");
+			});
+			$(document).ajaxError(function(event, request)
+			{
+				if(request.status == 403) alert("Вход устарел. Обновите страницу.");
+			});
+		</script>
 		<script src="{template}js/bootstrap.min.js"></script>
 		<script src="{template}js/plugins/metisMenu/jquery.metisMenu.js"></script>
 		<script src="{template}js/plugins/slimscroll/jquery.slimscroll.min.js"></script>

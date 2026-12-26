@@ -24,6 +24,6 @@ class Robokassa
 		if(!preg_match('/^\d+(\.\d+)?$/D', $request['OutSum']) || !preg_match('/^\d+$/D', $request['InvId'])) return false;
 		
 		$signature = md5("{$request['OutSum']}:{$request['InvId']}:{$password}:Shp_item={$request['Shp_item']}");
-		return $signature === strtolower($request['SignatureValue']);
+		return hash_equals($signature, strtolower($request['SignatureValue']));
 	}
 }

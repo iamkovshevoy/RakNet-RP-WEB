@@ -9,8 +9,8 @@
 		<link href="{template}css/animate.css" rel="stylesheet">
 		<link href="{template}css/style.css" rel="stylesheet">
 
-		<link rel="shortcut icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
-		<link rel="icon" href="http://forum.raknet.ru/favicon.ico" type="image/x-icon">
+		<link rel="shortcut icon" href="{forum}/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="{forum}/favicon.ico" type="image/x-icon">
 	</head>
 	<body class="gray-bg">
 		{content}

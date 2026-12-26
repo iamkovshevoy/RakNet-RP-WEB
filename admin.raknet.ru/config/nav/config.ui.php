@@ -1,23 +1,15 @@
 <?php 
 if(!defined('RUCP')) die("Hacking attempt!");
 
-if($member['member_id'])
+if($entered)
 {
-	if($member['Admin'] > 0)
-	{
-		if($_SESSION['auth'] == 1)
-		{
-			setcookie("admins", 1, time()+3600, "/", "raknet.ru");
-			if($member['Admin'] >= 6)
-			{
-				$adminnav = "<li>
+	$adminnav = AdminAuth::allowed($member, "param") ? "<li>
 								<a href=\"/param/del\"><i class=\"fa fa-edit\"></i> <span class=\"nav-label\">Удаление аккаунтов</span> </a>
-							</li>";
-			}
-			$style->content("{nav}", "<li class=\"nav-header\">
+							</li>" : "";
+	$style->content("{nav}", "<li class=\"nav-header\">
 										<div class=\"dropdown profile-element\"> 
 											<span>
-												<img alt=\"image\" class=\"img-circle\" src=\"http://ucp.raknet.ru/template/raknet/img/avatars/{$member['Char']}.png\" onerror=\"this.onerror=null;this.src='http://ucp.raknet.ru/template/raknet/img/avatars/0.png'\" width=\"48\" height=\"48\"/>
+												<img alt=\"image\" class=\"img-circle\" src=\"" . UCP_URL . "/template/raknet/img/avatars/{$member['Char']}.png\" onerror=\"this.onerror=null;this.src='" . UCP_URL . "/template/raknet/img/avatars/0.png'\" width=\"48\" height=\"48\"/>
 											</span>
 											<a data-toggle=\"dropdown\" class=\"dropdown-toggle\" href=\"#\">
 												<span class=\"clear\"> 
@@ -62,26 +54,18 @@ if($member['member_id'])
 										</ul>
 									</li>
 									{$adminnav}");
-			switch($page[0])
-			{
-				case "getban": require_once("page/getban.php"); break;
-				case "getinfo": require_once("page/getinfo.php"); break;
-				case "user": require_once("page/user.php"); break;
-				case "param": require_once("page/del.php"); break;
-				case "bio": require_once("page/bio.php"); break;
-				case "": require_once("page/index.php"); break;
-				default: require_once("page/index.php");
-			}
-		}
-		else
-		{
-			$style->content("{nav}", "");
-			switch($page[0])
-			{
-				case "": require_once("page/auth.php"); break;
-				default: require_once("page/auth.php");
-			}
-		}
+	$section = $page[0] == "" || !isset(SECTION_LEVELS[$page[0]]) ? "index" : $page[0];
+	if(AdminAuth::allowed($member, $section)) require_once("page/" . ($section == "param" ? "del" : $section) . ".php");
+	else
+	{
+		$style->content("{title}", "Нет доступа");
+		$style->content("{style}", "");
+		$style->content("{script}", "");
+		$style->content("{content}", "<div class=\"alert alert-danger\">Этот раздел открыт с " . SECTION_LEVELS[$section] . " уровня администратора</div>");
 	}
 }
-//var_dump($member);
+else
+{
+	$style->content("{nav}", "");
+	require_once("page/auth.php");
+}

@@ -10,7 +10,7 @@ class User extends Param
 		elseif($param == "") $param = $member['member_id'];
 		$load = IPSMember::load($param, "all");
 
-		if(!$load['member_id'])
+		if(empty($load['member_id']))
 		{
 			return "Пользователь с таким идентификатором не найден";
 		}
@@ -19,8 +19,12 @@ class User extends Param
 			$time = $load['date']/3600;
 			$exp = $load['Level']+1;
 			$exp = $exp*4;
-			for($i = 0; $i < 48; $i++) $pinventory .= self::objecuser($load["P{$i}"], $load["V{$i}"], $i, "user");
+			$pinventory = "";
+			$hcash = "";
+			$items = self::items($load);
+			for($i = 0; $i < 48; $i++) $pinventory .= self::objecuser(isset($items[$load["P{$i}"]]) ? $items[$load["P{$i}"]] : null, $load["V{$i}"], $i);
 			
+			$vehicles = "";
 			$car = $db->rawQuery("SELECT * FROM `vehicles_player` WHERE `Owned` = ?", array($param));
 			
 			$house = $db->where("Owned", $load['member_id']);
@@ -55,7 +59,7 @@ class User extends Param
 									<p>
 										{$vehiclename[$value['Model']]}
 									</p>
-									<img src=\"http://ucp.raknet.ru/" . template . "img/cars/{$value['Model']}.png\">
+									<img src=\"" . UCP_URL . "/" . template . "img/cars/{$value['Model']}.png\">
 									<p>
 										Тип: {$vehicletype[$value['Model']]}
 									</p>
@@ -245,188 +249,83 @@ class User extends Param
 		return $query;
 	}
 	
-	static public function objecuser($object, $valve, $param, $params)
+	// All things of the inventory with one query: number => row of inventar
+	static public function items($load)
 	{
 		global $db;
-		$query = $db->where("id", $object);
-		$query = $db->getOne("inventar");
-		if($params == "user")
-		{
-			$descriptor = str_replace("\n","<br />", $query['descriptionobjekt']);
-			if(!$query || $query['realobjekt'] == 19374) return "<button type=\"button\" class=\"thumbnail col-xs-2 col-md-2\"><img  src=\"http://ucp.raknet.ru/" . template . "img/shop/0.png\"></button>";
-			else 
-			{
-				$headers = get_headers("http://ucp.raknet.ru/" . template . "img/shop/{$query['realobjekt']}.png");
-				if($headers[0] == 'HTTP/1.1 404 Not Found') 
-				{
-					$img = "<img src=\"http://ucp.raknet.ru/" . template . "img/shop/0.png\">";
-				}
-				else
-				{
-					$img = "<img src=\"http://ucp.raknet.ru/" . template . "img/shop/{$query['realobjekt']}.png\">";
-				}
-				return "<button href=\"#\" data-toggle=\"modal\" data-target=\"#{$params}{$param}\" class=\"thumbnail col-xs-2 col-md-2\">{$img}</button>
-							<div class=\"modal\" id=\"{$params}{$param}\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\" aria-hidden=\"true\">
-								<div class=\"modal-dialog\">
-									<div class=\"modal-content\">
-										<div class=\"modal-header\" style=\"background: #fff; border-color: #fff;\">
-											<button type=\"button\" class=\"close\" data-dismiss=\"modal\"><span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">Close</span></button>
-										</div>
-										<div class=\"modal-body\" style=\"background: #fff; border-color: #fff;\">
-											<div class=\"table-responsive\" style=\"max-height: 400px;\">
-												<table class=\"table text-center\">
-													<tbody>
-														<tr>
-															<td>
-																{$img}
-															</td>
-															<td>
-																{$descriptor}
-																<br />
-																Остаток: {$valve} шт.
-															</td>
-														</tr>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>";
-			}
-		}
+		$ids = array();
+		for($i = 0; $i < 48; $i++) $ids[] = (int)$load["P{$i}"];
+		$items = array();
+		foreach($db->rawQuery("SELECT `id`, `realobjekt`, `descriptionobjekt` FROM `inventar` WHERE `id` IN (" . implode(",", array_unique($ids)) . ")") as $value) $items[$value['id']] = $value;
+		return $items;
 	}
-	
+
+	static public function objecuser($query, $valve, $param)
+	{
+		$empty = "" . UCP_URL . "/" . template . "img/shop/0.png";
+		if(!$query || $query['realobjekt'] == 19374) return "<button type=\"button\" class=\"thumbnail col-xs-2 col-md-2\"><img src=\"{$empty}\"></button>";
+
+		$descriptor = str_replace("\n", "<br />", $query['descriptionobjekt']);
+		$img = "<img src=\"" . UCP_URL . "/" . template . "img/shop/{$query['realobjekt']}.png\" onerror=\"this.onerror=null;this.src='{$empty}'\">";
+		return "<button href=\"#\" data-toggle=\"modal\" data-target=\"#user{$param}\" class=\"thumbnail col-xs-2 col-md-2\">{$img}</button>
+		<div class=\"modal\" id=\"user{$param}\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\" aria-hidden=\"true\">
+			<div class=\"modal-dialog\">
+				<div class=\"modal-content\">
+					<div class=\"modal-header\" style=\"background: #fff; border-color: #fff;\">
+						<button type=\"button\" class=\"close\" data-dismiss=\"modal\"><span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">Close</span></button>
+					</div>
+					<div class=\"modal-body\" style=\"background: #fff; border-color: #fff;\">
+						<div class=\"table-responsive\" style=\"max-height: 400px;\">
+							<table class=\"table text-center\">
+								<tbody>
+									<tr>
+										<td>
+											{$img}
+										</td>
+										<td>
+											{$descriptor}
+											<br />
+											Остаток: {$valve} шт.
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>";
+	}
+
 	static public function checkbio()
 	{
-		global $ipbMemberLoginApi, $style, $db;
-		$member = $ipbMemberLoginApi->getMember();
+		global $db;
 		$bio = "";
-		$db->where ('pp_about_me', "", ">")->where('pp_moderators_confirm', 0, '>=');
-		$query = $db->get("profile_portal");
-		foreach($query as $key => $value)
+		$query = $db->rawQuery("SELECT `p`.`pp_member_id`, `p`.`pp_moderators_confirm`, `p`.`pp_mod_reason`, `m`.`name`, `a`.`name` AS `admin`, `g`.`prefix`, `g`.`suffix`
+			FROM `profile_portal` `p` LEFT JOIN `members` `m` ON `m`.`member_id` = `p`.`pp_member_id` LEFT JOIN `members` `a` ON `a`.`member_id` = `p`.`pp_moderators_id` LEFT JOIN `groups` `g` ON `g`.`g_id` = `a`.`member_group_id`
+			WHERE `p`.`pp_about_me` > '' AND `p`.`pp_moderators_confirm` >= 0");
+		$titles = array(0 => "Проверил", 1 => "Ждёт проверки", 2 => "Отклонил", 3 => "Отклонил на изменение");
+		foreach($query as $value)
 		{
-			$name = IPSMember::load($value['pp_member_id']);
-			$aname = IPSMember::load($value['pp_moderators_id']);
-			if($value['pp_moderators_confirm'] == 0)
-			{
-				$admin = "<i>Проверил: {$aname['prefix']}{$aname['name']}{$aname['suffix']}</i>";
-			}
-			elseif($value['pp_moderators_confirm'] == 3)
-			{
-				$admin = "<i>Отклонил на изменение: {$aname['prefix']}{$aname['name']}{$aname['suffix']} Причина: {$value['pp_mod_reason']}</i>";
-			}
-			elseif($value['pp_moderators_confirm'] == 2)
-			{
-				$admin = "<i>Отклонил: {$aname['prefix']}{$aname['name']}{$aname['suffix']} Причина: {$value['pp_mod_reason']}</i>";
-			}
-			$bio .= "<tr>
-						<td>
-							{$value['pp_member_id']}
-						</td>
-						<td>
-							{$name['name']}
-						</td>
-						<td>
-							{$admin}
-						</td>
-					</tr>";
+			$status = $titles[$value['pp_moderators_confirm']] ?? "";
+			if($value['pp_moderators_confirm'] != 1) $status .= ": {$value['prefix']}{$value['admin']}{$value['suffix']}";
+			if($value['pp_moderators_confirm'] > 1) $status .= " Причина: " . Input::html($value['pp_mod_reason']);
+			$bio .= "<tr><td>{$value['pp_member_id']}</td><td>{$value['name']}</td><td><i>{$status}</i></td></tr>";
 		}
-		return "<hr>
-				<table class=\"table table-striped table-bordered table-hover dataTables-example1\">
-					<thead>
-						<tr>
-							<th>
-								Номер аккаунта
-							</th>
-							<th>
-								Имя игрока
-							</th>
-							<th>
-								Статус
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{$bio}
-					</tbody>
-				</table>";
+		return "<hr>" . Table::show(array("Номер аккаунта", "Имя игрока", "Статус"), $bio);
 	}
+
 	static public function bio($param = false)
 	{
 		global $ipbMemberLoginApi, $style, $db;
 		$member = $ipbMemberLoginApi->getMember();
-		if($param == "" && $param == 0)
+		if($param <= 0)
 		{
 			$bio = "";
-			$db->where ('pp_about_me', "", ">")->where('pp_moderators_confirm', 1);
-			$query = $db->get("profile_portal");
-			foreach($query as $key => $value)
-			{
-				$name = IPSMember::load($value['pp_member_id']);
-				if($value['pp_moderators_confirm'] == 1)
-				{
-					$button = "<a href=\"/bio/edit/{$value['pp_member_id']}/0\" class=\"btn btn-warning\">Новая</a>";
-					
-				}
-				elseif($value['pp_moderators_confirm'] == 2)
-				{
-					$button = "<a href=\"/bio/edit/{$value['pp_member_id']}/0\" class=\"btn btn-danger\">Отклонена</a>";
-				}
-				$bio .= "<tr>
-							
-								<td>
-									{$value['pp_member_id']}
-								</td>
-								<td>
-									{$name['name']}
-								</td>
-								<td>
-									{$button}
-								</td>
-						</tr>";
-			}
-			$style->content("{script}", " 
-										<script src=\"" . template . "js/plugins/dataTables/jquery.dataTables.js\"></script>
-										<script src=\"" . template . "js/plugins/dataTables/dataTables.bootstrap.js\"></script>
-										<script src=\"" . template . "js/plugins/dataTables/dataTables.responsive.js\"></script>
-										<script src=\"" . template . "js/plugins/dataTables/dataTables.tableTools.min.js\"></script>
-										<script>
-											$(document).ready(function() {
-												$('.dataTables-example').dataTable({
-													responsive: true,
-													\"dom\": 'T<\"clear\">lfrtip',
-													\"tableTools\": {
-														\"sSwfPath\": \"" . template . "js/plugins/dataTables/swf/copy_csv_xls_pdf.swf\"
-													}
-												});
-												$('.dataTables-example1').dataTable({
-													responsive: true,
-													\"dom\": 'T<\"clear\">lfrtip',
-													\"tableTools\": {
-														\"sSwfPath\": \"" . template . "js/plugins/dataTables/swf/copy_csv_xls_pdf.swf\"
-													}
-												});
-											});
-										</script>");
-			return "<table class=\"table table-striped table-bordered table-hover dataTables-example\">
-						<thead>
-							<tr>
-								<th>
-									Номер аккаунта
-								</th>
-								<th>
-									Имя игрока
-								</th>
-								<th>
-									Статус
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{$bio}
-						</tbody>
-					</table>";
+			$query = $db->rawQuery("SELECT `p`.`pp_member_id`, `m`.`name` FROM `profile_portal` `p` LEFT JOIN `members` `m` ON `m`.`member_id` = `p`.`pp_member_id` WHERE `p`.`pp_about_me` > '' AND `p`.`pp_moderators_confirm` = 1");
+			foreach($query as $value) $bio .= "<tr><td>{$value['pp_member_id']}</td><td>{$value['name']}</td><td><a href=\"/bio/edit/{$value['pp_member_id']}/0\" class=\"btn btn-warning\">Новая</a></td></tr>";
+			$style->content("{script}", Table::script());
+			return Table::show(array("Номер аккаунта", "Имя игрока", "Статус"), $bio);
 		}
 		else
 		{
@@ -443,7 +342,7 @@ class User extends Param
 										{
 											$.ajax({
 												type: \"POST\",
-												url: \"update.php\",
+												url: \"/update.php\",
 												data: $(\"#updatebio\").serialize(),
 												success: function(data) 
 												{

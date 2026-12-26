@@ -4,16 +4,10 @@ if(!defined('RUCP')) die("Hacking attempt!");
 $style->content("{title}", "Друзья");
 $style->content("{style}", "");
 $friends = "";
-$friend = $db->rawQuery("SELECT `friends_friend_id` FROM `profile_friends` WHERE `friends_member_id` = ?", array($member['member_id']));
 $k = md5( $member['email'].'&'.$member['member_login_key'].'&'.$member['joined'] );
-foreach($friend as $key => $value)
+foreach(User::friends($member['member_id']) as $name)
 {
-	$name = $db->where("member_id", $value['friends_friend_id']);
-	$name = $db->getOne("members");
-	if(!$name['name']) $output = "";
-	else 
-	{
-		$output = "<tr>
+	$friends .= "<tr>
 						<td>
 							<img src=\"{$url}/" . template . "img/avatars/{$name['Char']}.png\" onerror=\"this.onerror=null;this.src='{$url}/" . template . "img/avatars/0.png'\" width=\"35\">
 						</td>
@@ -24,10 +18,10 @@ foreach($friend as $key => $value)
 							" . Param::job($name['Job']) . "
 						</td>
 						<td>
-							" . Param::frac($name['Member'], 1) . "
+							" . Param::frac($name['Member'], 0) . "
 						</td>
 						<td>
-							" . Param::rank($name['Member'], $name['Rank'], 0) . "
+							" . Param::rank($name['Member'], $name['Rank'], 1) . "
 						</td>
 						<td>
 							{$name['Pnumber']}
@@ -36,11 +30,9 @@ foreach($friend as $key => $value)
 							" . Param::Online($name['Online']) . "
 						</td>
 						<td>
-							<a class=\"btn btn-danger\" href=\"http://forum.raknet.ru/index.php?app=members&module=list&module=profile&section=friends&do=remove&member_id={$name['member_id']}&secure_key={$k}\" target=\"_blank\">Удалить</a>
+							<a class=\"btn btn-danger\" href=\"" . FORUM_URL . "/index.php?app=members&module=list&module=profile&section=friends&do=remove&member_id={$name['member_id']}&secure_key={$k}\" target=\"_blank\">Удалить</a>
 						</td>
 					</tr>";
-	}
-	$friends .= $output;
 }
 $style->content("{content}", "
 				<div class=\"row\">

@@ -4,57 +4,39 @@ if(!defined('RUCP')) die("Hacking attempt!");
 $style->content("{style}", "");
 $style->content("{title}", "Главная");
 
-if($_SESSION['ecode'] == 1)
+$text = "";
+if((string)$member['code'] === "") $text = "<div class=\"alert alert-danger\">Для входа нужен код безопасности. Включите его в настройках личного кабинета.</div>";
+elseif(isset($_POST['ecode']))
 {
-	if(isset($_POST['ecode']))
+	if(!Token::check() || Input::post("ecode") == "" || Input::post("code") == "") $text = "<div class=\"alert alert-danger\">Заполните все поля</div>";
+	elseif(Attempts::blocked("admin", $member['member_id'])) $text = "<div class=\"alert alert-danger\">Слишком много неверных кодов. Повторите через 15 минут</div>";
+	elseif(AdminAuth::enter($member, Input::post("ecode"), Input::post("code")))
 	{
-		$ecode = (int)$_POST['ecode'];
-		$code = $db->escape($_POST['code']);
-		if($ecode == "" or $code == "") $text = "<div class=\"alert alert-danger\">Заполните все поля</div>";
-		elseif($_SESSION['authcode'] != $ecode) 
-		{
-			session_destroy();
-			$k = md5( $member['email'].'&'.$member['member_login_key'].'&'.$member['joined'] );
-			$text = "<div class=\"alert alert-danger\">Неверно введён код с почты</div><script type=\"text/javascript\">setTimeout(\"document.location.href='http://forum.raknet.ru/index.php?app=core&module=global&section=login&do=logout&k={$k}'\", 2000);</script>";
-		}
-		elseif($code != $member['code'])
-		{
-			session_destroy();
-			$k = md5( $member['email'].'&'.$member['member_login_key'].'&'.$member['joined'] );
-			$text = "<div class=\"alert alert-danger\">Неверно введён код безопасности</div><script type=\"text/javascript\">setTimeout(\"document.location.href='http://forum.raknet.ru/index.php?app=core&module=global&section=login&do=logout&k={$k}'\", 2000);</script>";
-		}
-		else
-		{
-			$_SESSION['auth'] = true;
-			$_SESSION["admins"] = 1;
-			setcookie("admins", 1, time()+3600, "/", "raknet.ru");
-			$text = "<div class=\"alert alert-success\">Успешная авторизация</div><script type=\"text/javascript\">setTimeout(\"document.location.href='http://admin.raknet.ru'\", 2000);</script>";
-		}
+		header("Location: " . ADMIN_URL);
+		exit;
+	}
+	else
+	{
+		// One attempt per login
+		$ipbMemberLoginApi->logout();
+		$_SESSION = array();
+		session_regenerate_id(true);
+		$text = "<div class=\"alert alert-danger\">Неверный код с почты или код безопасности. Войдите на форум и повторите</div><script type=\"text/javascript\">setTimeout(\"document.location.href='" . FORUM_URL . "'\", 3000);</script>";
 	}
 }
-else
+elseif(!AdminAuth::hasLetter($member))
 {
-	$rgLetters = array('2','1','3','4','5','6','7','8','9');
-	shuffle($rgLetters);
-	$code = join('',array_slice($rgLetters, 0, mt_rand(5, 10)));
-	$message = "Код доступа: {$code}<br />
-				Дата: " . date("d.m.Y в H:i", time()) . "<br />
-				IP: {$_SERVER['REMOTE_ADDR']}";
-	$headers  = "Content-type: text/html; charset=utf-8 \r\n";
-	$headers .= "MIME-Version: 1.0" . "\r\n";
-	$headers .= "From: " . project . " <" . from . ">" . "\r\n";
-	mail($member['email'], "Auth Admin", $message, $headers);
-	$_SESSION['authcode'] = $code;
-	$_SESSION['ecode'] = 1;
+	$error = AdminAuth::sendLetter($member);
+	$text = $error != "" ? "<div class=\"alert alert-warning\">{$error}</div>" : "<div class=\"alert alert-info\">Код отправлен на почту аккаунта</div>";
 }
 $style->content("{content}", "<div class=\"middle-box text-center loginscreen animated fadeInDown\">
 									<div>
 										<div class=\"m-b-md\">
-											<img alt=\"image\" class=\"img-circle circle-border\" src=\"http://ucp.raknet.ru/template/raknet/img/avatars/{$member['Char']}.png\" onerror=\"this.onerror=null;this.src='http://ucp.raknet.ru/template/raknet/img/avatars/0.png'\">
+											<img alt=\"image\" class=\"img-circle circle-border\" src=\"" . UCP_URL . "/template/raknet/img/avatars/{$member['Char']}.png\" onerror=\"this.onerror=null;this.src='" . UCP_URL . "/template/raknet/img/avatars/0.png'\">
 										</div>
 										<h3>{$member['name']}</h3>
 										<p>Для того чтобы попасть в админ панель необходимо авторизоваться.</p>
-										<form class=\"m-t\" role=\"form\" action=\"\" method=\"POST\">
+										<form class=\"m-t\" role=\"form\" action=\"\" method=\"POST\" autocomplete=\"off\">" . Token::field() . "
 											{$text}
 											<div class=\"form-group\">
 												<input type=\"text\" class=\"form-control\" placeholder=\"Введите код отправленный на почту\" name=\"ecode\" required=\"\" value=\"\">

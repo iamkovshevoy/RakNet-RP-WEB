@@ -1,76 +1,36 @@
 <?php
-session_start();
-error_reporting (-1);
-ini_set("display_errors", -1);
-header("Content-Type: text/html; charaset=UTF-8");
+require(__DIR__ . "/system/action.php");
 
-define("RUCP", true);
-define("ROOT_DIR", dirname(__FILE__));
-define("FORUM_PATH", "/home/webuser/domains/forum.raknet.ru/");
-define("IPS_ENFORCE_ACCESS", true);
-require(FORUM_PATH . "admin/api/member/api_member_login.php");
+const LOT_MIN = 1000;
+const LOT_MAX = 5000000;
 
-$ipbMemberLoginApi = new apiMemberLogin();
-$ipbMemberLoginApi->init();
-$member = $ipbMemberLoginApi->getMember();
-require(ROOT_DIR . "/system/code.php");
-
-if($member['member_id'] && SecurityCode::isConfirmed($member))
+// Answers: 1 - no such vehicle, 2 - it belongs to another player, 3 - wrong price, 4 - the player is in the game, 5 - the lot is open
+function openLot($member)
 {
-	require(ROOT_DIR . "/system/mysql/mysql.php");
-	$db = new MysqliDb('127.0.0.1', 'DB_USER', 'DB_PASSWORD', 'DB_NAME');
-	
-	$vehicle = isset($_POST['vehicle']) ? $_POST['vehicle'] : false;
-	$vehicle = (int)$vehicle;
-	
-	$summ = isset($_POST['summ']) ? $_POST['summ'] : false;
-	$summ = (int)$summ;
-	
-	$query = $db->where('ID', $vehicle);
-	$query = $db->getOne('vehicles_player');
-	if(!$query)
+	global $db;
+	$vehicle = (int)Input::post("vehicle");
+	$price = (int)Input::post("summ");
+	$rows = $db->rawQuery("SELECT `Owned` FROM `vehicles_player` WHERE `ID` = ?", array($vehicle));
+	if(!$rows) return "1";
+	if($rows[0]['Owned'] != $member['member_id']) return "2";
+	if($price < LOT_MIN || $price > LOT_MAX) return "3";
+
+	if(!Player::begin($member['member_id'])) return "4";
+	$db->rawQuery("INSERT INTO `veh_auction` SELECT * FROM `vehicles_player` WHERE `ID` = ? AND `Owned` = ?", array($vehicle, $member['member_id']));
+	if($db->count != 1)
 	{
-		echo "1";
+		$db->rollback();
+		return "1";
 	}
-	else
+	$db->rawQuery("UPDATE `veh_auction` SET `auc_start` = ?, `auc_price` = 0, `auc_member_id` = 0 WHERE `ID` = ?", array($price, $vehicle));
+	$db->rawQuery("DELETE FROM `vehicles_player` WHERE `ID` = ?", array($vehicle));
+	if($db->count != 1)
 	{
-		if($query['Owned'] != $member['member_id'])
-		{
-			echo "2";
-		}
-		else
-		{
-			if($summ < 1000 || $summ > 5000000)
-			{
-				echo "3";
-			}
-			else
-			{
-				if($member['Online'] > 0)
-				{
-					echo "4";
-				}
-				else
-				{
-					$lot = array(
-						'auc_start' => $summ,
-						'auc_price' => 0,
-						'auc_member_id' => 0
-					);
-					$db->rawQuery("INSERT INTO `veh_auction` SELECT * FROM `vehicles_player` WHERE `ID` = ? AND `Owned` = ?", array($vehicle, $member['member_id']));
-					$db->where('ID', $vehicle);
-					$db->where('Owned', $member['member_id']);
-					if(!$db->getOne('veh_auction')) echo "1";
-					else
-					{
-						$db->where('ID', $vehicle);
-						$db->update('veh_auction', $lot);
-						$db->where('ID', $vehicle);
-						$db->delete('vehicles_player');
-						echo "5";
-					}
-				}
-			}
-		}
+		$db->rollback();
+		return "1";
 	}
+	$db->commit();
+	return "5";
 }
+
+echo openLot($member);

@@ -19,6 +19,10 @@ class MysqliDb
      * @var MysqliDb
      */
     protected static $_instance;
+
+    const OPERATORS = array ('=', '!=', '<>', '<', '<=', '>', '>=', 'like', 'not like', 'in', 'not in', 'between', 'not between', 'exists', 'not exists');
+
+    protected $_transaction_in_progress = false;
     /**
      * Table prefix
      * 
@@ -107,7 +111,7 @@ class MysqliDb
      * @param string $db
      * @param int $port
      */
-    public function __construct($host = NULL, $username = NULL, $password = NULL, $db = NULL, $port = NULL, $charset = 'utf8')
+    public function __construct($host = NULL, $username = NULL, #[\SensitiveParameter] $password = NULL, $db = NULL, $port = NULL, $charset = 'utf8')
     {
         $isSubQuery = false;
 
@@ -153,8 +157,11 @@ class MysqliDb
         if (empty ($this->host))
             die ('Mysql host is not set');
 
-        $this->_mysqli = new mysqli ($this->host, $this->username, $this->password, $this->db, $this->port)
-            or die('There was a problem connecting to the database');
+        // The forum switches the exceptions of mysqli off, so the errors are checked by hand
+        mysqli_report (MYSQLI_REPORT_OFF);
+        $this->_mysqli = @new mysqli ($this->host, $this->username, $this->password, $this->db, $this->port);
+        if ($this->_mysqli->connect_errno)
+            throw new RuntimeException ('Database connection failed: ' . $this->_mysqli->connect_error);
 
         if ($this->charset)
             $this->_mysqli->set_charset ($this->charset);
@@ -209,12 +216,9 @@ class MysqliDb
      *
      * @return array Contains the returned rows from the query.
      */
-    public function rawQuery ($query, $bindParams = null, $sanitize = true)
+    public function rawQuery ($query, $bindParams = null)
     {
         $this->_query = $query;
-        if ($sanitize)
-            $this->_query = filter_var ($query, FILTER_SANITIZE_STRING,
-                                    FILTER_FLAG_NO_ENCODE_QUOTES);
         $stmt = $this->_prepareQuery();
 
         if (is_array($bindParams) === true) {
@@ -228,9 +232,10 @@ class MysqliDb
 
         }
 
-        $stmt->execute();
-        $this->_stmtError = $stmt->error;
+        $this->_execute ($stmt);
         $this->reset();
+
+        $this->count = $stmt->affected_rows;
 
         return $this->_dynamicBindResults($stmt);
     }
@@ -244,10 +249,9 @@ class MysqliDb
      */
     public function query($query, $numRows = null)
     {
-        $this->_query = filter_var($query, FILTER_SANITIZE_STRING);
+        $this->_query = $query;
         $stmt = $this->_buildQuery($numRows);
-        $stmt->execute();
-        $this->_stmtError = $stmt->error;
+        $this->_execute ($stmt);
         $this->reset();
 
         return $this->_dynamicBindResults($stmt);
@@ -273,8 +277,7 @@ class MysqliDb
         if ($this->isSubQuery)
             return $this;
 
-        $stmt->execute();
-        $this->_stmtError = $stmt->error;
+        $this->_execute ($stmt);
         $this->reset();
 
         return $this->_dynamicBindResults($stmt);
@@ -331,8 +334,7 @@ class MysqliDb
 
         $this->_query = "INSERT into " .self::$_prefix . $tableName;
         $stmt = $this->_buildQuery(null, $insertData);
-        $stmt->execute();
-        $this->_stmtError = $stmt->error;
+        $this->_execute ($stmt);
         $this->reset();
         $this->count = $stmt->affected_rows;
 
@@ -372,12 +374,15 @@ class MysqliDb
         if ($this->isSubQuery)
             return;
 
+        // Without a condition every row of the table would change
+        if (empty ($this->_where))
+            throw new LogicException ('UPDATE without a condition: ' . $tableName);
+
         $this->_query = "UPDATE " . self::$_prefix . $tableName ." SET ";
 
         $stmt = $this->_buildQuery (null, $tableData);
-        $status = $stmt->execute();
+        $status = $this->_execute ($stmt);
         $this->reset();
-        $this->_stmtError = $stmt->error;
         $this->count = $stmt->affected_rows;
 
         return $status;
@@ -396,11 +401,13 @@ class MysqliDb
         if ($this->isSubQuery)
             return;
 
+        if (empty ($this->_where))
+            throw new LogicException ('DELETE without a condition: ' . $tableName);
+
         $this->_query = "DELETE FROM " . self::$_prefix . $tableName;
 
         $stmt = $this->_buildQuery($numRows);
-        $stmt->execute();
-        $this->_stmtError = $stmt->error;
+        $this->_execute ($stmt);
         $this->reset();
 
         return ($stmt->affected_rows > 0);
@@ -463,7 +470,7 @@ class MysqliDb
             die ('Wrong JOIN type: '.$joinType);
 
         if (!is_object ($joinTable))
-            $joinTable = self::$_prefix . filter_var($joinTable, FILTER_SANITIZE_STRING);
+            $joinTable = self::$_prefix . $joinTable;
 
         $this->_join[] = Array ($joinType,  $joinTable, $joinCondition);
 
@@ -800,9 +807,8 @@ class MysqliDb
 
             $this->_query .= " " . $concat ." " . $wKey;
 
-            // Empty value (raw where condition in wKey)
             if ($wValue === null)
-                continue;
+                throw new LogicException ('No value in the condition for ' . $wKey);
 
             // Simple = comparison
             if (!is_array ($wValue))
@@ -810,10 +816,10 @@ class MysqliDb
 
             $key = key ($wValue);
             $val = $wValue[$key];
+            // The operator goes into the query as it is, so it can only be one of these
+            if (!in_array (strtolower ((string)$key), self::OPERATORS, true))
+                throw new LogicException ('Wrong operator in the condition for ' . $wKey);
             switch (strtolower ($key)) {
-                case '0':
-                    $this->_bindParams ($wValue);
-                    break;
                 case 'not in':
                 case 'in':
                     $comparison = ' ' . $key . ' (';
@@ -901,9 +907,22 @@ class MysqliDb
     protected function _prepareQuery()
     {
         if (!$stmt = $this->_mysqli->prepare($this->_query)) {
-            trigger_error("Problem preparing query ($this->_query) " . $this->_mysqli->error, E_USER_ERROR);
+            $query = $this->_query;
+            $this->reset();
+            throw new RuntimeException ("Query failed: " . $this->_mysqli->error . " (" . $query . ")");
         }
         return $stmt;
+    }
+
+    protected function _execute ($stmt)
+    {
+        if ($stmt->execute())
+            return true;
+
+        $query = $this->_query;
+        $this->_stmtError = $stmt->error;
+        $this->reset();
+        throw new RuntimeException ("Query failed: " . $stmt->error . " (" . $query . ")");
     }
 
     /**
@@ -1097,6 +1116,8 @@ class MysqliDb
      * @uses register_shutdown_function(array($this, "_transaction_shutdown_check"))
      */
     public function startTransaction () {
+        if ($this->_transaction_in_progress)
+            return;
         $this->_mysqli->autocommit (false);
         $this->_transaction_in_progress = true;
         register_shutdown_function (array ($this, "_transaction_status_check"));
