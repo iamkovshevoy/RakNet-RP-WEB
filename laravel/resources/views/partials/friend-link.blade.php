@@ -1,2 +1,0 @@
-{{-- The forum keeps the list of friends. The key works only for the player who is logged in there. --}}
-<a class="btn {{ $action === 'add' ? 'btn-success' : 'btn-danger' }}" target="_blank" rel="noopener" href="{{ config('raknet.forum_url') }}/index.php?app=members&amp;module=profile&amp;section=friends&amp;do={{ $action }}&amp;member_id={{ $member->member_id }}&amp;secure_key={{ $key }}">{{ $action === 'add' ? 'Добавить' : 'Удалить' }}</a>
