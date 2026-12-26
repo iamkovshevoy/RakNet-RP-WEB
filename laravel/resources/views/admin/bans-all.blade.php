@@ -1,7 +1,6 @@
 {{-- The history of all bans with the search by nick --}}
 @extends('layouts.main')
 @section('title', 'История блокировок')
-@section('style') @vite('resources/css/panel-tables.css') @endsection
 @section('content')
 	<x-box>
 		<form class="search-form" id="ban-search" data-url="{{ url('/getban/all') }}">
@@ -25,4 +24,3 @@
 		@if($older)<a class="btn btn-white" href="{{ route('bans.all', [$nick ?: '-', $older]) }}">Старее</a>@endif
 	</x-box>
 @endsection
-@section('script') @vite('resources/js/panel-tables.js') @endsection

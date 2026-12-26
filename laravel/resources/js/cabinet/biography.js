@@ -1,5 +1,5 @@
 // Biographies are HTML of players, so they are shown in frames, see partials/player/biography
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 // The frame takes the height of its text and the colours of the page
 $(".biography").each(function()

@@ -1,22 +1,8 @@
-/* Additions of the cabinet to the theme */
-#slides .item img { margin: 0 auto; width: 100%; max-width: 1100px; height: auto; }
-#photos img { margin: 0 auto; }
-.home-title { margin: 0 0 10px; }
-.home-buttons { margin-bottom: 15px; }
-.home-buttons .btn { margin-bottom: 10px; }
-.home-block { margin-bottom: 25px; }
-.home-topics td { word-break: break-word; }
-.home-topics .home-count, .home-topics .home-date { width: 1%; white-space: nowrap; word-break: normal; text-align: right; }
-.biography { display: block; width: 100%; height: 200px; margin-bottom: 15px; border: 0; }
-.search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
-.search-form .form-control { flex: 0 1 340px; width: auto; min-width: 0; }
-.header-exit { width: 30px; height: 30px; margin: 10px 0 0; padding: 2px; border: 0; background: none; color: #C5C6CA; font-size: 17px; line-height: 24px; }
-.header-exit:hover { color: #fff; }
-@media (max-width: 767px) { .header-exit { height: 39px; margin-top: 5px; line-height: 38px; } }
-span.btn { cursor: default; }
-@media (max-width: 479px) { .home-topics .home-date { display: none; } }
-.shop-car { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 15px; }
-.shop-car[hidden] { display: none; }
-.shop-car img { max-width: 100%; }
-/* A wide table is scrolled on a phone, not cut */
-.dataTables_wrapper { overflow-x: auto; }
+/* All styles of the cabinet in one file. The order matters: what stands lower changes what stands higher. */
+@import './shared/fonts.css';
+@import './cabinet/bootstrap.less';
+@import 'font-awesome/css/font-awesome.css';
+@import './cabinet/tables.css';
+@import './cabinet/template.css';
+@import './shared/dark.css';
+@import './cabinet/pages.css';

@@ -1,4 +1,0 @@
-/* Libraries of the cabinet. They go before the theme, public/template/cabinet/css/production.min.css: it changes them. */
-@import './fonts.css';
-@import './cabinet-bootstrap.less';
-@import 'font-awesome/css/font-awesome.css';

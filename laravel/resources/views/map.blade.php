@@ -7,7 +7,7 @@
 		<title>{{ $title }}</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		@include('partials.theme-start')
-		@vite(['resources/css/map.css', 'resources/css/theme.css', 'resources/js/theme.js', 'resources/js/map.js'])
+		@vite(['resources/css/map.css', 'resources/js/map.js'])
 	</head>
 	<body>
 		<div id="map" data-image="{{ $assets }}/map.jpg" data-icons="{{ $assets }}/icons"></div>

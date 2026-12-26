@@ -1,5 +1,5 @@
 // The VK group on the main page, in the colours of the chosen theme
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 const box = document.getElementById("vk_box");
 

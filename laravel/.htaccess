@@ -1,0 +1,20 @@
+# Only for a hosting where a domain cannot be pointed at the folder "public". All requests go into it,
+# so .env, storage, vendor and the other folders are not given out. See docs/hosting.md.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Files of the hosting that confirm the certificate of the domain
+    RewriteRule ^\.well-known/ - [L]
+
+    # Without the slash at the end. Inside of "public" the redirect would show the name of this folder in the address.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^.+/$ %1 [L,R=301]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Without this module the files would be open
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

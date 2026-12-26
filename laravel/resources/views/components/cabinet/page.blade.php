@@ -1,5 +1,5 @@
-{{-- The whole page of the cabinet: the head, the menu and the content. Every page of the cabinet starts with it. "tables": the page has tables with the search and pages. --}}
-@props(['title', 'tables' => false])
+{{-- The whole page of the cabinet: the head, the menu and the content. Every page of the cabinet starts with it. --}}
+@props(['title'])
 @php
 	$assets = asset('template/cabinet');
 	$menu = fn (string ...$names) => request()->routeIs(...array_map(fn ($name) => "cabinet.{$name}", $names)) ? 'active' : '';
@@ -12,13 +12,8 @@
 		<meta name="description" content="SAMP RAKNET RolePlay - популярный проект сетевой игры GTA San Andreas">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
-		@vite('resources/css/cabinet-libraries.css')
-		@if($tables) @vite('resources/css/cabinet-tables.css') @endif
-		<link rel="stylesheet" href="{{ $assets }}/css/production-plugins.min.css">
-		<link rel="stylesheet" href="{{ $assets }}/css/production.min.css">
-		<link rel="stylesheet" href="{{ $assets }}/css/skins.min.css">
 		@include('partials.theme-start')
-		@vite(['resources/css/theme.css', 'resources/css/cabinet.css', 'resources/js/theme.js'])
+		@vite(['resources/css/cabinet.css', 'resources/js/cabinet.js'])
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 	</head>
 	<body class="smart-style-2 container menu-on-top">
@@ -90,7 +85,6 @@
 					</li>
 				</ul>
 			</nav>
-			<span class="minifyme" data-action="minifyMenu"><i class="fa fa-arrow-circle-left hit"></i></span>
 		</aside>
 		<div id="main" role="main">
 			<div id="content">
@@ -104,11 +98,6 @@
 				<div class="col-xs-12 col-sm-6"><span class="txt-color-white">{{ config('raknet.project') }} &copy; {{ config('raknet.since') }} - {{ date('Y') }}</span></div>
 			</div>
 		</div>
-		{{-- Scripts with "defer" and scripts of Vite run in this order after the page is read: the theme needs the libraries --}}
-		@vite('resources/js/cabinet.js')
-		<script src="{{ $assets }}/js/app.config.js" defer></script>
-		<script src="{{ $assets }}/js/app.js" defer></script>
-		@if($tables) @vite('resources/js/cabinet-tables.js') @endif
 		{{-- Never on the pages with a password or a code: one of the counters records the actions --}}
 		@if(config('raknet.counters') && ! request()->routeIs('cabinet.login', 'cabinet.login.code', 'cabinet.settings', 'cabinet.forgot', 'cabinet.confirm'))
 			@include('partials.counters')

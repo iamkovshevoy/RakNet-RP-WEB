@@ -1,5 +1,5 @@
 // What forms and windows have in common
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 // A question before the form is sent
 $("[data-confirm]").on("click", function() { return confirm(this.dataset.confirm); });

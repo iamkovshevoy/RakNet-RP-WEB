@@ -6,10 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
 		<title>{{ config('raknet.project') }} | Admin</title>
-		@vite('resources/css/panel-libraries.css')
-		<link href="{{ asset('template/raknet/css/style.css') }}" rel="stylesheet">
-		@yield('style')
-		@vite('resources/css/panel.css')
+		@vite(['resources/css/panel.css', 'resources/js/panel.js'])
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 	</head>
 	<body>
@@ -50,9 +47,5 @@
 				</div>
 			</div>
 		</div>
-		{{-- Scripts with "defer" and scripts of Vite run in this order after the page is read: the theme needs the libraries --}}
-		@vite('resources/js/panel.js')
-		<script src="{{ asset('template/raknet/js/inspinia.js') }}" defer></script>
-		@yield('script')
 	</body>
 </html>

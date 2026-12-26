@@ -1,10 +1,13 @@
-// The start of every page of the cabinet. The theme, public/template/cabinet/js/app.js, runs after it and needs these libraries.
-// Every file of the folder "cabinet" looks for its own elements and does nothing on other pages.
-import './jquery.js';
+// All scripts of the cabinet in one file. The order matters: jQuery and Bootstrap come first.
+// Every file looks for its own elements and does nothing on other pages.
+import './shared/theme.js';
+import './shared/jquery.js';
 import 'bootstrap';
-import { startAjax } from './ajax.js';
-import './keypad.js';
+import { startAjax } from './shared/ajax.js';
+import './shared/keypad.js';
+import './cabinet/menu.js';
 import './cabinet/forms.js';
+import './cabinet/tables.js';
 import './cabinet/auction.js';
 import './cabinet/biography.js';
 import './cabinet/friends.js';

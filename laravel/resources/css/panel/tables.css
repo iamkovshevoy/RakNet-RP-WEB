@@ -1,0 +1,8 @@
+/* Tables of the panel: the libraries and their additions, for js/panel/tables.js */
+@import '../shared/tables.css';
+@import 'datatables.net-responsive-bs/css/responsive.bootstrap.css';
+@import 'datatables.net-buttons-bs/css/buttons.bootstrap.css';
+table.table.dataTable.table-hover > tbody > tr:hover { background-color: #f5f5f5; }
+/* The table and the row above it take the whole width of the block */
+div.dt-container div.dt-layout-row div.dt-layout-cell { padding: 0; }
+table.table.dataTable > thead > tr > th { background: none; }

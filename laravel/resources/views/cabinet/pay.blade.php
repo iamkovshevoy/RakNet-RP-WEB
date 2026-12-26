@@ -1,7 +1,7 @@
 {{-- Payments: the choice of the system and the history --}}
 @use('App\Services\Payments\Robokassa')
 @use('App\Services\Payments\UnitPay')
-<x-cabinet.page title="Донат" tables>
+<x-cabinet.page title="Донат">
 	@if($result)<x-alert :type="$result[0]">{{ $result[1] }}</x-alert>@endif
 	<p>На счёте: <b>{{ number_format($member->DonateMREAL) }} руб.</b> После оплаты вы получите донат-код на полную сумму, его можно активировать или подарить в разделе <a href="{{ route('cabinet.codes') }}">«Донат-коды»</a>.</p>
 	@if($discount)<p>Ваша скидка: <b>{{ $discount }}%</b></p>@endif

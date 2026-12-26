@@ -1,6 +1,6 @@
 {{-- The password, the security code, the privacy and the history of logins --}}
 @use('App\Models\Member')
-<x-cabinet.page title="Настройки" tables>
+<x-cabinet.page title="Настройки">
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<div class="row">
 		<div class="col-xs-12 col-md-4">

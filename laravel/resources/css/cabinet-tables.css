@@ -1,7 +1,0 @@
-/* Tables of the cabinet. For js/cabinet-tables.js. */
-@import './tables.css';
-table.table.dataTable.table-hover > tbody > tr:hover { background-color: #ecf3f8; }
-/* The picture and the field of the search stand together, the choice of the rows is at the edge */
-div.dt-container div.dt-search input { margin-left: 0; }
-div.dt-container div.dt-length select { width: 67px; margin-right: 0; }
-div.dt-container div.dt-search label { margin-bottom: 5px; }

@@ -1,5 +1,5 @@
 // The video is loaded when its window opens and stops when the window closes
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 const video = $("#guide-video");
 

@@ -1,5 +1,5 @@
 {{-- The list of approved biographies --}}
-<x-cabinet.page title="Биографии игроков" tables>
+<x-cabinet.page title="Биографии игроков">
 	<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Ссылка на биографию', 'Рейтинг']">
 		@foreach($biographies as $member)
 			<tr>

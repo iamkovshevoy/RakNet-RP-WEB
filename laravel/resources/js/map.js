@@ -1,5 +1,6 @@
 // The start of the map page, see views/map.blade.php. The page gives the marks as JSON, WorldMap draws them.
-import { WorldMap } from './worldmap.js';
+import './shared/theme.js';
+import { WorldMap } from './map/worldmap.js';
 
 const root = document.getElementById('map');
 const marks = JSON.parse(document.getElementById('map-marks').textContent);

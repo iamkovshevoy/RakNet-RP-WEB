@@ -1,5 +1,5 @@
 // What the player pays with the discount and how much money of the game it is. Only a hint: the server counts again.
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 $("#money").on("input", function()
 {

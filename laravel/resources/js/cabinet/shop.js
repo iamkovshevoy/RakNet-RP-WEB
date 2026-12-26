@@ -1,5 +1,5 @@
 // The window with cars shows the one that is chosen. Its picture is loaded only then.
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 $("#car").on("change", function()
 {

@@ -1,5 +1,5 @@
 {{-- Friends and the search of new ones --}}
-<x-cabinet.page title="Друзья" tables>
+<x-cabinet.page title="Друзья">
 	<ul class="nav nav-tabs bordered">
 		<li class="active"><a href="#book" data-toggle="tab">Телефонная книга</a></li>
 		<li><a href="#find" data-toggle="tab">Поиск друзей</a></li>

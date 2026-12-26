@@ -1,0 +1,6 @@
+/* How a page of the panel appears */
+.animated { animation-duration: 1s; animation-fill-mode: both; }
+.fadeInRight { animation-name: fadeInRight; }
+.fadeInDown { animation-name: fadeInDown; }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }

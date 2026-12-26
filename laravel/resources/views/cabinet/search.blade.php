@@ -1,5 +1,5 @@
 {{-- The search of players --}}
-<x-cabinet.page title="Поиск игроков" tables>
+<x-cabinet.page title="Поиск игроков">
 	@if($hint)<x-alert :type="$hint[0]">{{ $hint[1] }}</x-alert>@endif
 	<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Работа', 'Организация', 'Ранг', 'LVL']">
 		@foreach($members as $member)

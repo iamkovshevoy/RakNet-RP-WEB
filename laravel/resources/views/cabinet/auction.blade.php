@@ -1,7 +1,7 @@
 {{-- All the lots and the form for a new one --}}
 @use('App\Support\GameData')
 @use('App\Services\Auction')
-<x-cabinet.page title="Аукцион транспорта" tables>
+<x-cabinet.page title="Аукцион транспорта">
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<p>Наличные вашего персонажа: <b>{{ number_format($member->Cash) }}$</b>. Свои лоты можно снять или продать в разделе <a href="{{ route('cabinet.auction.own') }}">«Мои лоты»</a>.</p>
 	<h4>Выставить на продажу</h4>

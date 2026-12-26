@@ -1,5 +1,5 @@
 {{-- Players who are in the game now --}}
-<x-cabinet.page title="Подробный мониторинг" tables>
+<x-cabinet.page title="Подробный мониторинг">
 	<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Работа', 'Организация', 'Ранг', 'LVL']">
 		@foreach($members as $member)
 			<tr>

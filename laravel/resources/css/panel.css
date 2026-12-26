@@ -1,6 +1,8 @@
-/* Additions of the panel to the theme */
-.search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.search-form .form-control { flex: 0 1 340px; width: auto; min-width: 0; }
-.search-form .btn { margin: 0; }
-.dataTables_length select.form-control { display: inline-block; width: auto; margin: 0 4px; padding: 2px 8px; }
-.dataTables_filter input.form-control { margin-left: 6px; }
+/* All styles of the panel in one file. The order matters: what stands lower changes what stands higher. */
+@import './shared/fonts.css';
+@import 'bootstrap/dist/css/bootstrap.css';
+@import 'font-awesome/css/font-awesome.css';
+@import './panel/animation.css';
+@import './panel/template.css';
+@import './panel/tables.css';
+@import './panel/pages.css';

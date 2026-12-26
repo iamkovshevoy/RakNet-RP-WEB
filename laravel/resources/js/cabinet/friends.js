@@ -1,5 +1,5 @@
 // The search of new friends: the server answers with a ready table
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 $("#friend-search").on("submit", function()
 {

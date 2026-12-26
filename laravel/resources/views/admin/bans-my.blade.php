@@ -1,7 +1,6 @@
 {{-- Bans given by this administrator --}}
 @extends('layouts.main')
 @section('title', 'Мои блокировки')
-@section('style') @vite('resources/css/panel-tables.css') @endsection
 @section('content')
 	<x-box>
 		<x-data-table :titles="['Номер блокировки', 'Имя игрока - Номер аккаунта', 'Дата блокировки', 'Дата разблокировки', 'IP', 'Причина']">
@@ -18,4 +17,3 @@
 		</x-data-table>
 	</x-box>
 @endsection
-@section('script') @vite('resources/js/panel-tables.js') @endsection

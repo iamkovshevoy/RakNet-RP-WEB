@@ -25,4 +25,3 @@
 		<button class="btn btn-lg btn-primary" type="submit">Войти</button>
 	</form>
 @endsection
-@section('script') @vite('resources/js/keypad.js') @endsection

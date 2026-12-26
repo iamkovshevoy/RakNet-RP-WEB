@@ -1,4 +1,4 @@
-{{-- The security code is entered with buttons and not typed. The script is resources/js/keypad.js. --}}
+{{-- The security code is entered with buttons and not typed. The script is resources/js/shared/keypad.js. --}}
 <section>
 	<label class="input"><input type="password" name="{{ $name }}" id="code" value="" readonly maxlength="10" autocomplete="off" aria-label="Код безопасности"></label>
 </section>

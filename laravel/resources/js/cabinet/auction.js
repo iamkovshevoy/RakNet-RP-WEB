@@ -1,5 +1,5 @@
 // One window for bids on all lots: the button of a lot fills it in
-import $ from '../jquery.js';
+import $ from '../shared/jquery.js';
 
 $(document).on("click", ".bid", function()
 {
