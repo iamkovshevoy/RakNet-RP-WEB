@@ -1,3 +1,4 @@
+{{-- The menu of the panel. A section is shown only if the level of the administrator opens it. --}}
 @php
 	$items = [
 		['index', 'home', [], 'fa-home', 'Главная'],

@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\DB;
 /** The latest topics of the forums that a guest can read */
 class ForumTopics
 {
+    /** Group of the forum for visitors without an account */
     private const GUEST_GROUP = 2;
 
+    /** A protection from sections that are nested in a circle */
     private const DEPTH = 20;
 
     /** @return Collection<int, object> */
@@ -21,7 +23,11 @@ class ForumTopics
             ->orderByDesc('last_post')->limit($count)->get(['tid', 'title', 'posts', 'last_post']));
     }
 
-    /** @return array<int, int> */
+    /**
+     * Numbers of the forums where a guest sees and reads the topics
+     *
+     * @return array<int, int>
+     */
     private function open(): array
     {
         $masks = ['*', ...$this->list(DB::table('groups')->where('g_id', self::GUEST_GROUP)->value('g_perm_id'))];
@@ -49,7 +55,11 @@ class ForumTopics
         })->keys()->all();
     }
 
-    /** @return array<int, string> */
+    /**
+     * The forum keeps groups as text with commas
+     *
+     * @return array<int, string>
+     */
     private function list(?string $masks): array
     {
         return array_filter(explode(',', (string) $masks), 'strlen');

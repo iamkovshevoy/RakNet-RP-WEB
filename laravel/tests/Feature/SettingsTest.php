@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 use Tests\CabinetTestCase;
 
+/** Settings of the cabinet: the password, the security code and its reset, the login with the forum */
 class SettingsTest extends CabinetTestCase
 {
     private const NEW_PASSWORD = 'Another-1#';

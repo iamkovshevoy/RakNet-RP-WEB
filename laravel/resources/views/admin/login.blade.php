@@ -1,3 +1,4 @@
+{{-- Step 1 of the login: the nick and the password --}}
 @extends('layouts.lock')
 @section('content')
 	<h3>{{ config('raknet.project') }}</h3>

@@ -1,12 +1,12 @@
+{{-- The panel after the login: the menu on the left, the line on top and the page in the middle. Pages fill the sections "title" and "content". --}}
 <!DOCTYPE html>
 <html>
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="csrf-token" content="{{ csrf_token() }}">
 		<title>{{ config('raknet.project') }} | Admin</title>
-		<link href="{{ asset('template/raknet/css/bootstrap.min.css') }}" rel="stylesheet">
-		<link href="{{ asset('template/raknet/font-awesome/css/font-awesome.css') }}" rel="stylesheet">
-		<link href="{{ asset('template/raknet/css/animate.css') }}" rel="stylesheet">
+		@vite('resources/css/panel-libraries.css')
 		<link href="{{ asset('template/raknet/css/style.css') }}" rel="stylesheet">
 		@yield('style')
 		@vite('resources/css/panel.css')
@@ -50,24 +50,9 @@
 				</div>
 			</div>
 		</div>
-		<script src="{{ asset('template/raknet/js/jquery-2.1.1.js') }}"></script>
-		<script>
-			// The key of the session goes with every request to our own site
-			$.ajaxPrefilter(function(options, original, request)
-			{
-				if(!options.crossDomain) request.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
-			});
-			$(document).ajaxError(function(event, request)
-			{
-				if(request.status == 403 || request.status == 419) alert("Вход устарел. Обновите страницу.");
-				else alert("Произошла ошибка при обработке запроса");
-			});
-		</script>
-		<script src="{{ asset('template/raknet/js/bootstrap.min.js') }}"></script>
-		<script src="{{ asset('template/raknet/js/plugins/metisMenu/jquery.metisMenu.js') }}"></script>
-		<script src="{{ asset('template/raknet/js/plugins/slimscroll/jquery.slimscroll.min.js') }}"></script>
-		<script src="{{ asset('template/raknet/js/inspinia.js') }}"></script>
-		<script src="{{ asset('template/raknet/js/plugins/pace/pace.min.js') }}"></script>
+		{{-- Scripts with "defer" and scripts of Vite run in this order after the page is read: the theme needs the libraries --}}
+		@vite('resources/js/panel.js')
+		<script src="{{ asset('template/raknet/js/inspinia.js') }}" defer></script>
 		@yield('script')
 	</body>
 </html>

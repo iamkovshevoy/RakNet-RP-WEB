@@ -9,6 +9,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
+/** Every letter of the sites: a title, a few lines and, if needed, a link. The view adds the date and the IP. */
 class Letter extends Mailable
 {
     /** @param array<int, string> $lines */
@@ -32,11 +33,13 @@ class Letter extends Mailable
         return true;
     }
 
+    /** The sender is set in .env: MAIL_FROM_ADDRESS */
     public function envelope(): Envelope
     {
         return new Envelope(subject: $this->title);
     }
 
+    /** resources/views/mail/letter.blade.php */
     public function content(): Content
     {
         return new Content(view: 'mail.letter');

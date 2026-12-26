@@ -1,3 +1,4 @@
+{{-- The profile of another player --}}
 @php
 	use App\Support\GameData;
 @endphp
@@ -25,8 +26,4 @@
 		<h4>Биография персонажа {{ $member->name }}</h4>
 		@include('partials.player.biography', ['text' => $biography])
 	@endif
-	<x-slot:script>
-		<script>$("#photos").carousel({interval: 4000});</script>
-		@include('partials.biography-script')
-	</x-slot:script>
 </x-cabinet.page>

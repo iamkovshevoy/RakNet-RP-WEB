@@ -1,3 +1,4 @@
+{{-- The last deletions of accounts --}}
 @if($journal->isNotEmpty())
 	<hr>
 	<h4>Последние удаления</h4>

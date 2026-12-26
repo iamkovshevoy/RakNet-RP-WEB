@@ -11,10 +11,13 @@ use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** The search of players and the card of a player */
 class UserController
 {
+    /** The most rows that one search shows */
     private const SEARCH_LIMIT = 300;
 
+    /** An empty form, the results are loaded by a script */
     public function index(): View
     {
         return view('admin.users');
@@ -40,6 +43,7 @@ class UserController
         return view('admin.users-found', ['members' => $members]);
     }
 
+    /** The card shows private data, so every view is written to the journal */
     public function show(int $id, PanelAuth $auth, Journal $journal): View
     {
         $admin = $auth->admin();

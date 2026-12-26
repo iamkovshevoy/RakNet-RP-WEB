@@ -1,3 +1,4 @@
+{{-- Counters of visitors. Shown only if COUNTERS=true in .env. --}}
 		<!-- Yandex.Metrika counter -->
 		<script type="text/javascript">
 		(function (d, w, c) {

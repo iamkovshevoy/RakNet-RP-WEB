@@ -22,6 +22,7 @@ class History
         return $unitpay->concat($robokassa)->sortByDesc('date')->values();
     }
 
+    /** The same fields for both systems: what was paid and the value of the code */
     private function row(string $system, string $number, float|string $sum, int $money, ?Carbon $date): object
     {
         return (object) ['system' => $system, 'number' => $number, 'sum' => (float) $sum, 'money' => $money, 'date' => $date];

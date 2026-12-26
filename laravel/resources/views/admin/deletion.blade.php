@@ -1,3 +1,4 @@
+{{-- Deletion of accounts: the search --}}
 @extends('layouts.main')
 @section('title', 'Удаление аккаунтов')
 @section('content')

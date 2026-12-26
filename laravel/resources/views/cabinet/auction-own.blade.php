@@ -1,3 +1,4 @@
+{{-- Lots of the player --}}
 @use('App\Support\GameData')
 <x-cabinet.page title="Мои лоты">
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
@@ -26,10 +27,4 @@
 			@endforelse
 		</x-cabinet.table>
 	</div>
-	<x-slot:script>
-		<script>
-			$("[data-confirm]").click(function() { return confirm($(this).data("confirm")); });
-		</script>
-		@include('partials.once-script')
-	</x-slot:script>
 </x-cabinet.page>

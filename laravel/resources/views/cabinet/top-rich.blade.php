@@ -1,3 +1,4 @@
+{{-- The best players by cash --}}
 <x-cabinet.page title="ТОП 20 Богачей">
 	<x-cabinet.table :titles="['', 'Имя игрока', 'Сумма', 'Статус']">
 		@foreach($members as $member)

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
+/** The middleware "admin:section": only an administrator whose level opens this section, see config/raknet.php */
 class RequireAdmin
 {
     public function __construct(private PanelAuth $auth) {}

@@ -1,3 +1,4 @@
+{{-- The inventory of a player. A click on an item opens its description. --}}
 @php($images = asset('template/raknet/img'))
 @foreach($inventory as $slot => ['item' => $item, 'amount' => $amount])
 	@if(! $item || $item->realobjekt === 19374)

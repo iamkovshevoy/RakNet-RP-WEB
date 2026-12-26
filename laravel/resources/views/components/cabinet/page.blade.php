@@ -1,4 +1,5 @@
-@props(['title'])
+{{-- The whole page of the cabinet: the head, the menu and the content. Every page of the cabinet starts with it. "tables": the page has tables with the search and pages. --}}
+@props(['title', 'tables' => false])
 @php
 	$assets = asset('template/cabinet');
 	$menu = fn (string ...$names) => request()->routeIs(...array_map(fn ($name) => "cabinet.{$name}", $names)) ? 'active' : '';
@@ -11,15 +12,14 @@
 		<meta name="description" content="SAMP RAKNET RolePlay - популярный проект сетевой игры GTA San Andreas">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
-		<link rel="stylesheet" href="{{ $assets }}/css/bootstrap.min.css">
-		<link rel="stylesheet" href="{{ $assets }}/css/font-awesome.min.css">
+		@vite('resources/css/cabinet-libraries.css')
+		@if($tables) @vite('resources/css/cabinet-tables.css') @endif
 		<link rel="stylesheet" href="{{ $assets }}/css/production-plugins.min.css">
 		<link rel="stylesheet" href="{{ $assets }}/css/production.min.css">
 		<link rel="stylesheet" href="{{ $assets }}/css/skins.min.css">
 		@include('partials.theme-start')
 		@vite(['resources/css/theme.css', 'resources/css/cabinet.css', 'resources/js/theme.js'])
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,300,400,700">
 	</head>
 	<body class="smart-style-2 container menu-on-top">
 		<header id="header">
@@ -104,24 +104,11 @@
 				<div class="col-xs-12 col-sm-6"><span class="txt-color-white">{{ config('raknet.project') }} &copy; {{ config('raknet.since') }} - {{ date('Y') }}</span></div>
 			</div>
 		</div>
-		<script src="{{ $assets }}/js/jquery-2.1.1.min.js"></script>
-		<script src="{{ $assets }}/js/jquery-ui-1.10.4.min.js"></script>
-		<script src="{{ $assets }}/js/app.config.js"></script>
-		<script src="{{ $assets }}/js/bootstrap.min.js"></script>
-		<script src="{{ $assets }}/js/jquery.mb.browser.min.js"></script>
-		<script src="{{ $assets }}/js/app.js"></script>
-		<script>
-			$.ajaxPrefilter(function(options, original, request)
-			{
-				if(!options.crossDomain) request.setRequestHeader("X-CSRF-TOKEN", $("meta[name=csrf-token]").attr("content"));
-			});
-			$(document).ajaxError(function(event, request)
-			{
-				if(request.status == 403 || request.status == 419) alert("Страница устарела. Обновите её и повторите.");
-				else if(request.status >= 500) alert("Произошла ошибка. Попробуйте позже.");
-			});
-		</script>
-		{{ $script ?? '' }}
+		{{-- Scripts with "defer" and scripts of Vite run in this order after the page is read: the theme needs the libraries --}}
+		@vite('resources/js/cabinet.js')
+		<script src="{{ $assets }}/js/app.config.js" defer></script>
+		<script src="{{ $assets }}/js/app.js" defer></script>
+		@if($tables) @vite('resources/js/cabinet-tables.js') @endif
 		{{-- Never on the pages with a password or a code: one of the counters records the actions --}}
 		@if(config('raknet.counters') && ! request()->routeIs('cabinet.login', 'cabinet.login.code', 'cabinet.settings', 'cabinet.forgot', 'cabinet.confirm'))
 			@include('partials.counters')

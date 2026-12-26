@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
+/** Files of Vite: everything that pages take is built, and nothing extra is built */
 class AssetsTest extends TestCase
 {
     public function test_every_file_of_the_pages_is_built(): void

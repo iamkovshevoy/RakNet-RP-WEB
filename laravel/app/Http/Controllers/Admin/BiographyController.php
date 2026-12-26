@@ -8,14 +8,17 @@ use App\Services\PanelAuth;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** The check of biographies that players write about their characters */
 class BiographyController
 {
+    /** The answer for every decision, it also goes to the journal */
     private const RESULTS = [
         Profile::APPROVED => 'Заявка одобрена',
         Profile::DECLINED => 'Заявка отклонена',
         Profile::RETURNED => 'Пользователю отправлено уведомление на изменение биографии',
     ];
 
+    /** New biographies and those that are already checked */
     public function index(): View
     {
         $profiles = Profile::with(['member', 'moderator.group'])
@@ -25,6 +28,7 @@ class BiographyController
         return view('admin.bio-list', ['new' => $profiles->where('pp_moderators_confirm', Profile::NEW), 'profiles' => $profiles]);
     }
 
+    /** The form with one new biography */
     public function edit(int $id): View
     {
         return view('admin.bio-edit', ['profile' => Profile::with('member')->where('pp_moderators_confirm', Profile::NEW)->find($id)]);

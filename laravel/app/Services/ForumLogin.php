@@ -15,6 +15,7 @@ class ForumLogin
 {
     private const DAY = 86400;
 
+    /** Sets the cookies of the forum, if the sites have a common domain */
     public function enter(Member $member, bool $remember): void
     {
         if (! $this->isShared()) {
@@ -38,6 +39,7 @@ class ForumLogin
         $this->cookie('pass_hash', $key, $minutes);
     }
 
+    /** Closes the session of the forum and removes its cookies */
     public function leave(?Member $member): void
     {
         if (! $this->isShared()) {
@@ -50,11 +52,13 @@ class ForumLogin
         $this->cookie('pass_hash', '0', 0);
     }
 
+    /** Without a common domain the browser would not send our cookies to the forum */
     private function isShared(): bool
     {
         return (string) config('raknet.forum_cookie_domain') !== '';
     }
 
+    /** The forum reads the cookies as they are, so they are not encrypted */
     private function cookie(string $name, string $value, int $minutes): void
     {
         $name = $this->setting('cookie_id').$name;

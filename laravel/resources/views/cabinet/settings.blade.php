@@ -1,5 +1,6 @@
+{{-- The password, the security code, the privacy and the history of logins --}}
 @use('App\Models\Member')
-<x-cabinet.page title="Настройки">
+<x-cabinet.page title="Настройки" tables>
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<div class="row">
 		<div class="col-xs-12 col-md-4">
@@ -75,8 +76,4 @@
 			</tr>
 		@endforeach
 	</x-cabinet.table>
-	<x-slot:script>
-		@include('partials.keypad-script')
-		@include('partials.cabinet-table')
-	</x-slot:script>
 </x-cabinet.page>

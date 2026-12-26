@@ -8,10 +8,13 @@ use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** The search of players by a part of the nick, open for guests */
 class SearchController
 {
+    /** The most players that one search shows */
     private const LIMIT = 100;
 
+    /** Searches of one IP in a minute */
     private const PER_MINUTE = 60;
 
     public function __invoke(Request $request, Attempts $attempts): View

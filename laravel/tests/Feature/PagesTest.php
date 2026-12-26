@@ -6,6 +6,7 @@ use App\Models\Profile;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+/** Pages of the panel */
 class PagesTest extends TestCase
 {
     private const SCRIPT = '<script>alert(1)</script>{{ 7*7 }}';

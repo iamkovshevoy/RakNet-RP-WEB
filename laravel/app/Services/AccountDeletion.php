@@ -20,22 +20,27 @@ use Throwable;
 /**
  * Deleting an account for good: the member of the forum, the property in the game, the lots and the bids.
  * The history stays: bans, transfers, payments, purchases, logins, topics and posts of the forum.
- * The deletion itself is done by the code of the forum, see ForumProcess and forum/delete-member.php.
+ * The deletion itself is done by the code of the forum, see ForumProcess and forum-bridge/delete-member.php.
  */
 class AccountDeletion
 {
+    /** The lowest level that may delete accounts. The section "param" in config/raknet.php must not be lower. */
     public const ADMIN_LEVEL = 6;
 
     /** The game keeps the owner in memory and frees the property of a missing account at the daily restart */
     public const RESTART_TIME = '05:06';
 
     // A stolen entrance to the panel must not be enough to delete everybody
+    /** Deletions of one administrator in 24 hours */
     private const DAY_LIMIT = 10;
 
+    /** The most rows that one search shows */
     private const SEARCH_LIMIT = 50;
 
+    /** Records of the journal under the form */
     private const LOG_LIMIT = 20;
 
+    /** Name of the action in `admin_logs`, the old panel writes the same one */
     private const JOURNAL = 'delete_account';
 
     /** Without transactions a broken deletion would leave the account without its property */
@@ -57,6 +62,7 @@ class AccountDeletion
         };
     }
 
+    /** Only the columns that the card and the journal show */
     public function load(int $id): ?Member
     {
         return Member::with('group')->find($id, ['member_id', 'name', 'member_group_id', 'Admin', 'Online', 'Level', 'Cash', 'Bank', 'DonateMREAL', 'posts', 'joined']);
@@ -103,6 +109,7 @@ class AccountDeletion
         return $key;
     }
 
+    /** Takes the key out of the session, so the same form cannot be sent twice */
     public function useKey(int $id, mixed $key): bool
     {
         $saved = session()->pull("deletion.{$id}");
@@ -124,11 +131,13 @@ class AccountDeletion
         }
     }
 
+    /** The last deletions, shown under the form */
     public function journal(): Collection
     {
         return $this->journal->last(self::JOURNAL, self::LOG_LIMIT);
     }
 
+    /** All the checks once more, then the deletion. Runs under the lock of remove(). */
     private function removeLocked(Member $admin, int $id): ?string
     {
         $target = $this->load($id);
@@ -143,7 +152,7 @@ class AccountDeletion
             return 'Удаление не настроено: не указана папка форума';
         }
         if ($this->tablesWithoutTransactions() !== []) {
-            return 'Удаление выключено: база не подготовлена, нужна миграция 004_sites_audit.sql';
+            return 'Удаление выключено: таблицы игры должны быть InnoDB, как в database.sql';
         }
 
         // The journal is written before the deletion: a trace stays even if it breaks off
@@ -165,6 +174,7 @@ class AccountDeletion
         return null;
     }
 
+    /** The owner learns about every deletion. A letter that was not sent does not cancel it. */
     private function tellOwner(string $note): void
     {
         $email = (string) config('raknet.owner_email');
@@ -185,6 +195,7 @@ class AccountDeletion
             ->whereIn('TABLE_NAME', self::TRANSACTION_TABLES)->where('ENGINE', '<>', 'InnoDB')->pluck('TABLE_NAME')->all();
     }
 
+    /** One line of the journal: everything that would be needed to give the property back by hand */
     private function note(string $start, Member $target, array $property): string
     {
         return "{$start} аккаунт {$target->name} (№ {$target->member_id})."

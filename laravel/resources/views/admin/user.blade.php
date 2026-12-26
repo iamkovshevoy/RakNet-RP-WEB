@@ -1,3 +1,4 @@
+{{-- The card of a player --}}
 @extends('layouts.main')
 @section('title', 'Просмотр профиля')
 @section('content')

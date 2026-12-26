@@ -1,0 +1,5 @@
+/* Tables of both sites: the library, but with the rows coloured by Bootstrap and the themes, not by shadows */
+@import 'datatables.net-bs/css/dataTables.bootstrap.css';
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) { background-color: #f9f9f9; }
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) > *,
+table.table.dataTable.table-hover > tbody > tr:hover > * { box-shadow: none; }

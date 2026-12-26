@@ -8,6 +8,7 @@ use App\Services\ForumTopics;
 use Illuminate\Support\Facades\DB;
 use Tests\CabinetTestCase;
 
+/** Pages of the cabinet: the login, profiles, friends, lists and biographies */
 class CabinetTest extends CabinetTestCase
 {
     private const SCRIPT = '<script>alert(1)</script>{{ 7*7 }}';

@@ -1,3 +1,4 @@
+{{-- Donate codes: activate or give to a friend --}}
 <x-cabinet.page title="Донат-коды">
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<p>На счёте: <b>{{ number_format($member->DonateMREAL) }} руб.</b> Код появляется здесь после пополнения счёта в разделе <a href="{{ route('cabinet.pay') }}">«Донат»</a>.</p>
@@ -29,5 +30,4 @@
 			</div>
 		@endif
 	</form>
-	<x-slot:script>@include('partials.once-script')</x-slot:script>
 </x-cabinet.page>

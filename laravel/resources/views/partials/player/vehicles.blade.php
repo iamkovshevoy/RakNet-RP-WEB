@@ -1,3 +1,4 @@
+{{-- Vehicles of a player --}}
 @php($images = asset('template/raknet/img'))
 <h4>Персональные автомобили</h4>
 <div class="table-responsive">

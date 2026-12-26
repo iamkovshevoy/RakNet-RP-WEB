@@ -1,4 +1,5 @@
-<x-cabinet.page title="Друзья">
+{{-- Friends and the search of new ones --}}
+<x-cabinet.page title="Друзья" tables>
 	<ul class="nav nav-tabs bordered">
 		<li class="active"><a href="#book" data-toggle="tab">Телефонная книга</a></li>
 		<li><a href="#find" data-toggle="tab">Поиск друзей</a></li>
@@ -19,21 +20,11 @@
 			</x-cabinet.table>
 		</div>
 		<div class="tab-pane fade" id="find">
-			<form class="search-form" id="friend-search">
+			<form class="search-form" id="friend-search" data-url="{{ route('cabinet.friends.search') }}">
 				<input type="text" class="form-control" name="name" maxlength="24" placeholder="Введите имя друга">
 				<button type="submit" class="btn btn-success">Поиск</button>
 			</form>
 			<div id="result"></div>
 		</div>
 	</div>
-	<x-slot:script>
-		@include('partials.cabinet-table')
-		<script>
-			$("#friend-search").submit(function()
-			{
-				$.post("{{ route('cabinet.friends.search') }}", $(this).serialize(), function(rows) { $("#result").html(rows); });
-				return false;
-			});
-		</script>
-	</x-slot:script>
 </x-cabinet.page>

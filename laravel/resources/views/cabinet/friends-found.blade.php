@@ -1,3 +1,4 @@
+{{-- Results of the search in cabinet/friends. Only a part of the page. --}}
 <div class="table-responsive">
 	<x-cabinet.table :titles="['', 'Имя игрока', 'Работа', 'Организация', 'Ранг', 'Статус', 'Действие']">
 		@forelse($members as $member)

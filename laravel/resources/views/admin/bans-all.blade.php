@@ -1,9 +1,10 @@
+{{-- The history of all bans with the search by nick --}}
 @extends('layouts.main')
 @section('title', 'История блокировок')
-@section('style') @include('partials.table-style') @endsection
+@section('style') @vite('resources/css/panel-tables.css') @endsection
 @section('content')
 	<x-box>
-		<form class="search-form" onsubmit="document.location.href='{{ url('/getban/all') }}/' + encodeURIComponent($('#ban_nick').val() || '-'); return false;">
+		<form class="search-form" id="ban-search" data-url="{{ url('/getban/all') }}">
 			<input type="text" class="form-control" id="ban_nick" maxlength="24" placeholder="Ник или его часть, от 3 букв" value="{{ $nick }}">
 			<button class="btn btn-white" type="submit">Искать</button>
 		</form>
@@ -24,4 +25,4 @@
 		@if($older)<a class="btn btn-white" href="{{ route('bans.all', [$nick ?: '-', $older]) }}">Старее</a>@endif
 	</x-box>
 @endsection
-@section('script') @include('partials.table-script') @endsection
+@section('script') @vite('resources/js/panel-tables.js') @endsection

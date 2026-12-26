@@ -1,3 +1,4 @@
+{{-- There is no such page --}}
 @extends('layouts.lock')
 @section('content')
 	<h3>Страница не найдена</h3>

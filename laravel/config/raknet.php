@@ -1,6 +1,11 @@
 <?php
 
+/*
+ * Settings of the project. What differs between computers is taken from .env, the second value of env() is the default one.
+ * The code reads them only through config('raknet...'): after "php artisan config:cache" env() works in this folder alone.
+ */
 return [
+    // The name in titles of the pages and the first year in the footer
     'project' => 'RakNet Role Play',
     'since' => 2012,
 

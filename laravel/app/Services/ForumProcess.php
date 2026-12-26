@@ -13,8 +13,10 @@ use Throwable;
  */
 class ForumProcess
 {
+    /** The answer starts after this mark: the forum can print something of its own before it */
     private const RESULT = '@@RESULT@@';
 
+    /** Whether the folder of the forum is set in .env and really has the forum */
     public function ready(): bool
     {
         return config('raknet.forum_path') !== '' && is_file($this->path().'conf_global.php');
@@ -33,7 +35,7 @@ class ForumProcess
         ], JSON_THROW_ON_ERROR);
 
         try {
-            $result = Process::path(base_path('forum'))->timeout(120)->env($this->environment())->input($input)->run([$this->php(), base_path('forum/delete-member.php')]);
+            $result = Process::path(base_path('forum-bridge'))->timeout(120)->env($this->environment())->input($input)->run([$this->php(), base_path('forum-bridge/delete-member.php')]);
         } catch (Throwable $error) {
             return get_class($error).': '.$error->getMessage();
         }
@@ -59,11 +61,13 @@ class ForumProcess
         return $environment + ['APP_KEY' => false, 'DB_PASSWORD' => false, 'MAIL_PASSWORD' => false];
     }
 
+    /** The folder of the forum with one slash at the end */
     private function path(): string
     {
         return rtrim((string) config('raknet.forum_path'), '/\\').'/';
     }
 
+    /** The command line PHP: under a web server PHP_BINARY can be another program */
     private function php(): string
     {
         return config('raknet.php_binary') ?: ((new PhpExecutableFinder)->find(false) ?: 'php');

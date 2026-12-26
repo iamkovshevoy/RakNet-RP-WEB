@@ -1,3 +1,4 @@
+{{-- Step 2 of the login: the code from the letter and the security code --}}
 @extends('layouts.lock')
 @section('content')
 	<div class="m-b-md">@include('partials.avatar', ['class' => 'img-circle circle-border'])</div>
@@ -16,7 +17,7 @@
 			@foreach([['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['', '0', '']] as $row)
 				<tr>
 					@foreach($row as $digit)
-						<td>@if($digit !== '')<div class="btn btn-lg btn-primary" onclick="pinAppend('{{ $digit }}');">{{ $digit }}</div>@endif</td>
+						<td>@if($digit !== '')<div class="btn btn-lg btn-primary" data-digit="{{ $digit }}">{{ $digit }}</div>@endif</td>
 					@endforeach
 				</tr>
 			@endforeach
@@ -24,12 +25,4 @@
 		<button class="btn btn-lg btn-primary" type="submit">Войти</button>
 	</form>
 @endsection
-@section('script')
-	<script>
-		function pinAppend(value)
-		{
-			var code = document.getElementById("code");
-			code.value = (code.value + value).substring(0, 10);
-		}
-	</script>
-@endsection
+@section('script') @vite('resources/js/keypad.js') @endsection

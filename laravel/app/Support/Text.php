@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+/** Text from players and administrators: checks and masks for the search */
 class Text
 {
     /** The shortest part of a nick that is searched for */
@@ -19,7 +20,11 @@ class Text
         return '%'.addcslashes($text, '%_\\').'%';
     }
 
-    /** @param iterable<int|string> $numbers */
+    /**
+     * Numbers of the property in one line for the journal
+     *
+     * @param  iterable<int|string>  $numbers
+     */
     public static function numbers(iterable $numbers): string
     {
         $text = implode(', ', [...$numbers]);

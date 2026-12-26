@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
  */
 class AccountEmail
 {
+    /** Three days, in seconds */
     private const WAIT = 259200;
 
     /** The code proves the owner, so the present email is trusted from now on */
@@ -39,6 +40,7 @@ class AccountEmail
         return self::WAIT;
     }
 
+    /** Remembers the present email. Zero: trusted, a time: the moment when the change was noticed. */
     private function write(Member $member, int $since): void
     {
         DB::table('site_emails')->upsert(['member_id' => $member->member_id, 'email' => $member->email, 'since' => $since], ['member_id'], ['email', 'since']);

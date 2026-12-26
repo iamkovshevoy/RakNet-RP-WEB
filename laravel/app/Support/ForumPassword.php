@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
  */
 class ForumPassword
 {
+    /** Whether this is the password of the account */
     public static function verify(Member $member, string $password): bool
     {
         $compiled = self::compile($member->members_pass_salt, self::clean($password, self::stripsSpaces()));
@@ -43,6 +44,7 @@ class ForumPassword
         ];
     }
 
+    /** The text that is hashed with bcrypt. Old accounts keep it in members_pass_hash as it is. */
     public static function compile(string $salt, string $cleaned): string
     {
         return md5(md5($salt).md5($cleaned));
@@ -74,6 +76,7 @@ class ForumPassword
         return trim($text);
     }
 
+    /** A setting of the forum: whether special spaces are turned into usual ones */
     private static function stripsSpaces(): bool
     {
         $setting = DB::table('core_sys_conf_settings')->where('conf_key', 'strip_space_chr')->first(['conf_value', 'conf_default']);

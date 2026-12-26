@@ -7,6 +7,7 @@ use App\Services\OfflinePlayer;
 use Illuminate\Support\Facades\DB;
 use Tests\CabinetTestCase;
 
+/** The auction: bids, returned money and vehicles */
 class AuctionTest extends CabinetTestCase
 {
     private function vehicle(Member $owner, array $values = []): int

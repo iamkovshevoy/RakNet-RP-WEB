@@ -7,6 +7,7 @@ use App\Services\DonateCodes;
 use Illuminate\Support\Facades\DB;
 use Tests\CabinetTestCase;
 
+/** Payments: signatures, sums and one code for one payment */
 class PaymentTest extends CabinetTestCase
 {
     protected function setUp(): void

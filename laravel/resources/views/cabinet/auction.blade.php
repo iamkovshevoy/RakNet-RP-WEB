@@ -1,6 +1,7 @@
+{{-- All the lots and the form for a new one --}}
 @use('App\Support\GameData')
 @use('App\Services\Auction')
-<x-cabinet.page title="Аукцион транспорта">
+<x-cabinet.page title="Аукцион транспорта" tables>
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<p>Наличные вашего персонажа: <b>{{ number_format($member->Cash) }}$</b>. Свои лоты можно снять или продать в разделе <a href="{{ route('cabinet.auction.own') }}">«Мои лоты»</a>.</p>
 	<h4>Выставить на продажу</h4>
@@ -57,19 +58,4 @@
 			<button type="submit" class="btn btn-sm btn-primary">Повысить ставку</button>
 		</form>
 	</x-cabinet.modal>
-	<x-slot:script>
-		@include('partials.cabinet-table')
-		<script>
-			$(document).on("click", ".bid", function()
-			{
-				var lot = $(this).data();
-				$("#bid-lot").val(lot.lot);
-				$("#bid-name").text(lot.name + ", ваша ставка");
-				$("#bid-note").text("Больше " + lot.price + "$");
-				$("#bid-price").val("");
-				$("#auction-bid").modal("show");
-			});
-		</script>
-		@include('partials.once-script')
-	</x-slot:script>
 </x-cabinet.page>

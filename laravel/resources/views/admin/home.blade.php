@@ -1,3 +1,4 @@
+{{-- The main page: administrators and leaders --}}
 @extends('layouts.main')
 @section('title', 'Главная')
 @section('content')

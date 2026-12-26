@@ -1,3 +1,4 @@
+{{-- Languages of the character. One is known when its counter reaches 5000. --}}
 <h4>
 	<table class="table">
 		<tr><td>Владение языками</td><td></td></tr>

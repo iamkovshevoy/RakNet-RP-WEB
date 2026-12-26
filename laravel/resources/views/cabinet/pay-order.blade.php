@@ -1,3 +1,4 @@
+{{-- What will be paid. The button sends the form to the payment system. --}}
 <x-cabinet.page title="Донат">
 	<h4>Проверка данных</h4>
 	<br>

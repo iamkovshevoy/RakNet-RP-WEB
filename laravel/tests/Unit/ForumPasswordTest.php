@@ -6,6 +6,7 @@ use App\Support\ForumPassword;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/** Passwords are changed in the same way as in the forum */
 class ForumPasswordTest extends TestCase
 {
     /** The expected values are given by IPSText::parseCleanValue of the forum */

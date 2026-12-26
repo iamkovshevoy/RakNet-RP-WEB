@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
 
+/** Settings that work for every request and every command */
 class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void

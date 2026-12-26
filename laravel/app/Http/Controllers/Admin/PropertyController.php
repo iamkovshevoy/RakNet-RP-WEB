@@ -7,6 +7,7 @@ use App\Models\GasStation;
 use App\Models\House;
 use Illuminate\View\View;
 
+/** Lists of businesses, petrol stations and houses with their owners */
 class PropertyController
 {
     /** Section => model, title, titles of the table, whether it has a name */

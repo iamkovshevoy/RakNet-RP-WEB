@@ -1,4 +1,5 @@
-<x-cabinet.page title="Поиск игроков">
+{{-- The search of players --}}
+<x-cabinet.page title="Поиск игроков" tables>
 	@if($hint)<x-alert :type="$hint[0]">{{ $hint[1] }}</x-alert>@endif
 	<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Работа', 'Организация', 'Ранг', 'LVL']">
 		@foreach($members as $member)
@@ -10,5 +11,4 @@
 			</tr>
 		@endforeach
 	</x-cabinet.table>
-	<x-slot:script>@include('partials.cabinet-table')</x-slot:script>
 </x-cabinet.page>

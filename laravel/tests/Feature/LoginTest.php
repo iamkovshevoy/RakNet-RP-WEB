@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
+/** The login of the panel: passwords, codes, limits and the end of the login */
 class LoginTest extends TestCase
 {
     public function test_guest_sees_only_the_login(): void

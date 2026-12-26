@@ -7,6 +7,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/** The middleware "player": pages for those who are logged in. ReadPlayer has already found the player. */
 class RequirePlayer
 {
     public function __construct(private CabinetAuth $auth) {}

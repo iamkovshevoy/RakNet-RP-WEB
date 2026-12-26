@@ -11,10 +11,12 @@ use Illuminate\Support\Facades\Log;
 /** Payments through UnitPay: https://help.unitpay.ru/en/payments/payment-handler */
 class UnitPay
 {
+    /** The public key is added to this address */
     private const FORM = 'https://unitpay.ru/pay/';
 
     private const CURRENCY = 'RUB';
 
+    /** Stands between the values in the text that is signed */
     private const SEPARATOR = '{up}';
 
     public function __construct(private DonateCodes $codes) {}
@@ -25,6 +27,7 @@ class UnitPay
         return self::setting('public_key') !== '' && self::setting('secret_key') !== '';
     }
 
+    /** Address of the payment page */
     public static function form(): string
     {
         return self::FORM.self::setting('public_key');
@@ -71,7 +74,11 @@ class UnitPay
         return $answer;
     }
 
-    /** @param array<string, string> $params */
+    /**
+     * UnitPay asks whether the payment can be taken. Nothing is given out here.
+     *
+     * @param  array<string, string>  $params
+     */
     private function check(array $params): string
     {
         $this->open($params);
@@ -138,7 +145,11 @@ class UnitPay
         return $payment;
     }
 
-    /** @param array<mixed> $params */
+    /**
+     * The method, then the values sorted by their names, then the secret key
+     *
+     * @param  array<mixed>  $params
+     */
     private function isSigned(string $method, array $params): bool
     {
         if ($params !== array_filter($params, is_string(...)) || ! isset($params['signature'])) {
@@ -151,12 +162,17 @@ class UnitPay
         return hash_equals($this->hash([$method, ...array_values($params)]), $signature);
     }
 
-    /** @param array<string> $values */
+    /**
+     * SHA-256 of the values and the secret key
+     *
+     * @param  array<string>  $values
+     */
     private function hash(array $values): string
     {
         return hash('sha256', implode(self::SEPARATOR, [...array_values($values), self::setting('secret_key')]));
     }
 
+    /** A key from .env. An empty string if it is not set. */
     private static function setting(string $name): string
     {
         return (string) config("raknet.unitpay.{$name}");

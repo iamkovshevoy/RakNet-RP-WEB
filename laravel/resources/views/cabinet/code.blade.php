@@ -1,3 +1,4 @@
+{{-- Step 2 of the login: the security code --}}
 <x-cabinet.page title="Код безопасности">
 	<div class="row">
 		<div class="col-xs-12 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
@@ -18,7 +19,4 @@
 			</div>
 		</div>
 	</div>
-	<x-slot:script>
-		@include('partials.keypad-script')
-	</x-slot:script>
 </x-cabinet.page>

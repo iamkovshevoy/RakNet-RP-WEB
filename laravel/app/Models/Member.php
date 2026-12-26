@@ -10,8 +10,10 @@ use Illuminate\Support\HtmlString;
 /** An account of the game, the forum and the sites. The columns are read by the game: never rename them. */
 class Member extends Model
 {
+    /** Slots of the inventory: columns P0–P47 keep the item, V0–V47 the amount */
     public const INVENTORY_SIZE = 48;
 
+    /** `profile_setup`: whether others may see the profile */
     public const PROFILE_OPEN = 1;
 
     /** `profile_setup`: nobody else sees the profile */
@@ -25,6 +27,7 @@ class Member extends Model
 
     protected $hidden = ['members_pass_hash', 'members_pass_salt', 'members_pass_bcrypt', 'member_login_key', 'code', 'hash', 'uhash', 'email'];
 
+    /** The group of the forum */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'member_group_id', 'g_id')->select(['g_id', 'prefix', 'suffix', 'g_access_cp']);
@@ -42,12 +45,17 @@ class Member extends Model
         return md5($this->email.'&'.$this->member_login_key.'&'.$this->joined);
     }
 
+    /** Whether the account can open the panel of the forum */
     public function hasForumPanel(): bool
     {
         return (bool) $this->group?->g_access_cp;
     }
 
-    /** @return array<int, array{item: ?object, amount: int}> */
+    /**
+     * All the slots in their order. An unknown item is null.
+     *
+     * @return array<int, array{item: ?object, amount: int}>
+     */
     public function inventory(): array
     {
         $ids = array_map(fn (int $slot) => (int) $this->{"P{$slot}"}, range(0, self::INVENTORY_SIZE - 1));

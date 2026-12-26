@@ -1,3 +1,4 @@
+{{-- R-Shop: cars, phone numbers and the change of the nick --}}
 @use('App\Services\Shop')
 <x-cabinet.page title="R-Shop">
 	@if(session('result') && ! session()->has('number'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
@@ -37,7 +38,7 @@
 			<button type="submit" class="btn btn-sm btn-primary">Сменить</button>
 		</form>
 	</x-cabinet.modal>
-	<x-cabinet.modal id="shop-number" title="Покупка короткого номера">
+	<x-cabinet.modal id="shop-number" title="Покупка короткого номера" :open="session()->has('number')">
 		{{-- The answer of "Проверить": the window opens again --}}
 		@if(session()->has('number'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 		<form action="{{ route('cabinet.shop.number') }}" method="POST" class="smart-form purchase">
@@ -81,15 +82,4 @@
 			</form>
 		@endforeach
 	</x-cabinet.modal>
-	<x-slot:script>
-		<script>
-			$("#car").change(function()
-			{
-				var form = $(".shop-car").prop("hidden", true).filter("[data-model='" + this.value + "']").prop("hidden", false), image = form.find("img");
-				image.attr("src", image.data("src"));
-			});
-			@if(session()->has('number')) $("#shop-number").modal("show"); @endif
-		</script>
-		@include('partials.once-script')
-	</x-slot:script>
 </x-cabinet.page>

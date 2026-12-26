@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/** A vehicle on the auction. ID is the same as it had in `vehicles_player`. */
 class AuctionLot extends Model
 {
     protected $table = 'veh_auction';

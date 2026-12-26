@@ -9,14 +9,18 @@ use App\Support\Text;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** Friends of the player. The forum keeps the list, so it is changed there: the buttons are links to the forum. */
 class FriendController
 {
+    /** The most players that one search shows */
     private const SEARCH_LIMIT = 50;
 
+    /** Searches of one player in a minute */
     private const SEARCHES_PER_MINUTE = 30;
 
     public function __construct(private CabinetAuth $auth) {}
 
+    /** The list of friends */
     public function index(): View
     {
         $friends = Member::join('profile_friends as f', 'f.friends_friend_id', '=', 'members.member_id')

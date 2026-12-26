@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 /** Lists for guests: many visitors at once must not repeat the same heavy query */
 class Cached
 {
+    /** How long a list is kept, in seconds */
     private const SECONDS = 60;
 
     /** @return Collection<int, object> */

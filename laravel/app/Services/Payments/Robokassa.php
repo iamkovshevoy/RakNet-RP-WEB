@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 /** Payments through Robokassa. An order is written before the payment, and its code is given out by the notification only. */
 class Robokassa
 {
+    /** The page of Robokassa that takes the form */
     public const FORM = 'https://auth.robokassa.ru/Merchant/Index.aspx';
 
     public function __construct(private DonateCodes $codes) {}
@@ -113,6 +114,7 @@ class Robokassa
         return hash_equals($signature, strtolower($request['SignatureValue']));
     }
 
+    /** A key from .env. An empty string if it is not set. */
     private static function setting(string $name): string
     {
         return (string) config("raknet.robokassa.{$name}");

@@ -7,16 +7,20 @@ use App\Services\PanelAuth;
 use App\Support\Text;
 use Illuminate\View\View;
 
+/** The history of bans */
 class BanController
 {
     // The whole history does not fit into the memory of the browser, so it is given by parts
+    /** Rows on one page of the history */
     private const ON_PAGE = 500;
 
+    /** Bans that this administrator has given */
     public function my(PanelAuth $auth): View
     {
         return view('admin.bans-my', ['bans' => Ban::with('player')->where('aid', $auth->admin()->member_id)->orderByDesc('id')->get()]);
     }
 
+    /** All bans, or bans of the players whose nick has this part */
     public function all(string $nick = '', int $page = 1): View
     {
         if (! preg_match('/^[a-z0-9_]{3,24}$/iD', $nick)) {

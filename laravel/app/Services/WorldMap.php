@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 /** Marks on the maps of petrol stations, businesses and houses */
 class WorldMap
 {
+    /** Section in the address => title of the page */
     public const TITLES = ['azs' => 'Карта АЗС', 'biz' => 'Карта бизнесов', 'house' => 'Карта домов'];
 
     /** `bizzes`.`Klass` => name, icon */
@@ -26,12 +27,16 @@ class WorldMap
         10 => ['Ферма', 56],
     ];
 
+    /** From this class on a business is a farm: other names of the prices */
     private const FIRST_FARM = 5;
 
+    /** Cities by the number in `Gorod`. In `house` the numbers are bigger by one. */
     private const CITIES = ['Los Santos', 'San Fierro', 'Las Venturas'];
 
+    /** Classes of houses by the number in `Klass` */
     private const HOUSES = ['Эконом', 'Эконом +', 'Средний', 'Люкс', 'Де люкс'];
 
+    /** Pictures in public/template/cabinet/img/icons: the number is the name of the file */
     private const ICON_GAS_STATION = 47;
 
     private const ICON_FREE_HOUSE = 31;
@@ -48,6 +53,7 @@ class WorldMap
         });
     }
 
+    /** A free petrol station shows its price, an owned one shows the prices of fuel */
     private function gasStations(): Collection
     {
         return $this->withOwner('bizzes_zapravki', 'id', ['Message', 'Fill_X', 'Fill_Y', 'Cena', 'Cena_Fuell_1', 'Cenapokupki', 'b2ObKolicestvo', 'Gorod'])
@@ -62,6 +68,7 @@ class WorldMap
             ]));
     }
 
+    /** A free business shows its price, an owned one shows its prices and products */
     private function businesses(): Collection
     {
         return $this->withOwner('bizzes', 'ID', ['Message', 'EntranceX', 'EntranceY', 'BuyPrice', 'EntranceCost', 'EnterProdPrice', 'Products', 'MaxProducts', 'Klass', 'Gorod'])
@@ -82,6 +89,7 @@ class WorldMap
             })->values();
     }
 
+    /** Free and owned houses have different icons */
     private function houses(): Collection
     {
         return $this->withOwner('house', 'ID', ['Entrancex', 'Entrancey', 'Value', 'Klass', 'Comnat', 'Itajey', 'Gorod', 'Garaj'])
@@ -97,6 +105,7 @@ class WorldMap
             ]));
     }
 
+    /** Rows of the property. The owner is null for free property and for a deleted account. */
     private function withOwner(string $table, string $key, array $columns): Collection
     {
         return DB::table("{$table} as p")->leftJoin('members as m', 'm.member_id', '=', 'p.Owned')->orderBy("p.{$key}")

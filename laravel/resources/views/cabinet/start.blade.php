@@ -1,3 +1,4 @@
+{{-- How to start playing. The links are in config/raknet.php. --}}
 @php
 	$img = asset('template/cabinet/img/help');
 	$server = config('raknet.game_server');
@@ -66,11 +67,4 @@
 			</div>
 		</div>
 	@endforeach
-	<x-slot:script>
-		<script>
-			// The video is loaded when its window opens and stops when the window closes
-			$("#video1").on("show.bs.modal", function() { $("#guide-video").attr("src", $("#guide-video").data("src")); })
-				.on("hidden.bs.modal", function() { $("#guide-video").removeAttr("src"); });
-		</script>
-	</x-slot:script>
 </x-cabinet.page>

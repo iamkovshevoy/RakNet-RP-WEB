@@ -1,3 +1,4 @@
+{{-- Deletion of accounts: what the account has, and the form with the confirmation --}}
 @extends('layouts.main')
 @section('title', 'Удаление аккаунтов')
 @php

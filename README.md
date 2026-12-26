@@ -10,7 +10,7 @@
 
 | Папка или файл | Что это |
 |---|---|
-| `laravel` | личный кабинет, админ-панель и письма с кодом при регистрации в игре. Подробности в [laravel/README.md](laravel/README.md) |
+| `laravel` | личный кабинет, админ-панель и письма с кодом при регистрации в игре. Начните с [laravel/README.md](laravel/README.md), документация лежит в [laravel/docs](laravel/docs) |
 | `forum.raknet.ru` | форум на IP.Board 3.4.8 |
 | `database.sql` | готовая база для игры, форума и сайта |
 
@@ -56,7 +56,7 @@ npm install
 npm run build
 ```
 
-В `.env` укажите доступ к базе, домены, адрес отправителя писем и `LETTER_KEY`: он должен совпадать с `authkey` в моде, в `gamemodes/src/player/auth.inc`. Для удаления аккаунтов из панели впишите в `FORUM_PATH` полный путь к папке `forum.raknet.ru` с косой чертой в конце. Все строки описаны в [laravel/README.md](laravel/README.md).
+В `.env` укажите доступ к базе, домены, адрес отправителя писем и `LETTER_KEY`: он должен совпадать с `authkey` в моде, в `gamemodes/src/player/auth.inc`. Для удаления аккаунтов из панели впишите в `FORUM_PATH` полный путь к папке `forum.raknet.ru` с косой чертой в конце. Все строки описаны в [laravel/docs/settings.md](laravel/docs/settings.md).
 
 Для общего входа укажите в `FORUM_COOKIE_DOMAIN` тот же домен, что в настройке форума `cookie_domain`, например `.example.com`.
 

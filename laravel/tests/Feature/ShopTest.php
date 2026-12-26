@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Tests\CabinetTestCase;
 
+/** R-Shop and donate codes */
 class ShopTest extends CabinetTestCase
 {
     protected function setUp(): void

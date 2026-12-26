@@ -1,3 +1,4 @@
+{{-- One biography with the button "I like it" --}}
 <x-cabinet.page :title="'Биография '.$member->name">
 	<h4>Биография: {{ $member->name }}</h4>
 	<br>
@@ -6,18 +7,8 @@
 		<div class="pull-right"><i>Одобрил: {{ $profile->moderator->styled() }}</i></div>
 	@endif
 	@if($player && ! $liked)
-		<button type="button" class="btn btn-success" id="like">Нравится {{ $likes }} <i class="fa fa-thumbs-up"></i></button>
+		<button type="button" class="btn btn-success" id="like" data-url="{{ route('cabinet.bio.like', $member->member_id) }}">Нравится {{ $likes }} <i class="fa fa-thumbs-up"></i></button>
 	@else
 		<span class="btn btn-primary">{{ $liked ? 'Мне нравится' : 'Нравится' }} {{ $likes }} <i class="fa fa-thumbs-up"></i></span>
 	@endif
-	<x-slot:script>
-		@include('partials.biography-script')
-		<script>
-			$("#like").one("click", function()
-			{
-				var button = $(this);
-				$.post("{{ route('cabinet.bio.like', $member->member_id) }}", function(answer) { button.text(answer).removeClass("btn-success").addClass("btn-primary"); });
-			});
-		</script>
-	</x-slot:script>
 </x-cabinet.page>

@@ -1,6 +1,7 @@
+{{-- The main page: pictures, topics of the forum and who is in the game --}}
 @php($assets = asset('template/cabinet'))
 <x-cabinet.page title="Главная">
-	<div id="slides" class="carousel fade">
+	<div id="slides" class="carousel fade" data-ride="carousel" data-interval="3000">
 		<div class="carousel-inner">
 			@for($i = 1; $i <= 8; $i++)
 				<div class="item @if($i === 1) active @endif"><img src="{{ $assets }}/img/slide/{{ $i }}.webp" width="1100" height="500" alt=""></div>
@@ -45,25 +46,7 @@
 				</table>
 				<a href="{{ config('raknet.forum_url') }}/" class="btn btn-default">Перейти на форум</a>
 			</div>
-			<div class="home-block" id="vk_box"></div>
+			<div class="home-block" id="vk_box" data-group="{{ config('raknet.vk_group') }}"></div>
 		</div>
 	</div>
-	<x-slot:script>
-		<script>
-			$("#slides").carousel({interval: 3000});
-
-			// The VK group in the colours of the chosen theme
-			function showGroup()
-			{
-				var dark = $("html").hasClass("dark-theme");
-				$("#vk_box").html('<div id="vk_groups"></div>');
-				VK.Widgets.Group("vk_groups", {mode: 0, width: "auto", height: 300, color1: dark ? "232C35" : "FFFFFF", color2: dark ? "C9D1D9" : "4E4747", color3: "96BF48"}, {{ config('raknet.vk_group') }});
-			}
-			$.ajax({url: "https://vk.com/js/api/openapi.js", dataType: "script", cache: true}).done(function()
-			{
-				showGroup();
-				document.addEventListener("themechange", showGroup);
-			});
-		</script>
-	</x-slot:script>
 </x-cabinet.page>

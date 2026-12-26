@@ -1,6 +1,7 @@
+{{-- Businesses, petrol stations or houses: the map and the table --}}
 @extends('layouts.main')
 @section('title', $title)
-@section('style') @include('partials.table-style') @endsection
+@section('style') @vite('resources/css/panel-tables.css') @endsection
 @section('content')
 	<x-box>
 		<x-data-table :titles="$titles">
@@ -16,4 +17,4 @@
 		<iframe src="{{ route('map', $section) }}" frameborder="0" width="100%" height="1000"></iframe>
 	</x-box>
 @endsection
-@section('script') @include('partials.table-script') @endsection
+@section('script') @vite('resources/js/panel-tables.js') @endsection

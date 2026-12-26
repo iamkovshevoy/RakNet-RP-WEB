@@ -7,8 +7,10 @@ use App\Support\Cached;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/** The main page: the latest topics of the forum and who is in the game */
 class HomeController
 {
+    /** Topics of the forum on the main page */
     private const TOPICS = 8;
 
     /** Column of the query below => title */

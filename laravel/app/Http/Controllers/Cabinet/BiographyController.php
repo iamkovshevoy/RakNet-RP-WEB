@@ -10,10 +10,12 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/** Biographies that the administrators have approved */
 class BiographyController
 {
     public function __construct(private CabinetAuth $auth) {}
 
+    /** Biographies of all the players with open profiles */
     public function index(): View
     {
         return view('cabinet.bio-list', ['biographies' => Cached::rows('biographies', fn () => DB::table('profile_portal as p')->join('members as m', 'm.member_id', '=', 'p.pp_member_id')
@@ -22,6 +24,7 @@ class BiographyController
             ->selectSub(DB::table('likes')->selectRaw('COUNT(*)')->whereColumn('likes.pp_member_id', 'm.member_id'), 'likes')->get())]);
     }
 
+    /** One biography */
     public function show(int $id): View|Response
     {
         $viewer = $this->auth->player()?->member_id;
@@ -52,6 +55,7 @@ class BiographyController
         return response($added ? 'Мне нравится '.$this->likes($id) : 'Вы уже ставили отметку мне нравится');
     }
 
+    /** Number of the marks "I like it" */
     private function likes(int $id): int
     {
         return DB::table('likes')->where('pp_member_id', $id)->count();

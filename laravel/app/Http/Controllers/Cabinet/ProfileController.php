@@ -10,10 +10,12 @@ use App\Services\CabinetAuth;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
+/** Profiles of players */
 class ProfileController
 {
     public function __construct(private CabinetAuth $auth) {}
 
+    /** The own profile with the inventory, the house and the balance */
     public function own(): View
     {
         $member = $this->auth->player();
@@ -26,6 +28,7 @@ class ProfileController
         ]);
     }
 
+    /** A profile as others see it. A closed one is not shown. */
     public function show(int $id): View|Response
     {
         if ($this->auth->player()?->member_id === $id) {
@@ -42,6 +45,7 @@ class ProfileController
         return view('cabinet.profile-other', $this->shared($member, Profile::find($id)));
     }
 
+    /** The part that both profiles have */
     private function shared(Member $member, ?Profile $profile): array
     {
         return [

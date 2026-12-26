@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
-/** The code of the forum is replaced here: the real deletion is compared with the old panel by hand, see README.md */
+/** The code of the forum is replaced here: the real deletion is compared with the old panel by hand, see forum-bridge/README.md */
 class DeletionTest extends TestCase
 {
     private function forum(int $times, ?string $error = null, bool $deletes = true): void

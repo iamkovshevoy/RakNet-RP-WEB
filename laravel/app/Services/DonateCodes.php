@@ -20,6 +20,7 @@ class DonateCodes
     /** Money of the game for one rouble */
     public const CASH_RATE = 500;
 
+    /** Long enough not to be guessed: 32 letters in 12 places */
     private const LENGTH = 12;
 
     /** Without I, O, 0 and 1 */
@@ -83,6 +84,7 @@ class DonateCodes
         DB::table('dcode')->insert(['member' => $member, 'money' => $money, 'code' => $code, 'to_id' => 0, 'give' => 0]);
     }
 
+    /** Discount in percent for the sum of the previous payments */
     public static function discount(int $paid): int
     {
         return self::step(self::DISCOUNTS, $paid);
@@ -100,7 +102,11 @@ class DonateCodes
         return (int) floor(round($total * 100 / (100 - self::discount($member->DonateMOther)), 1));
     }
 
-    /** @param array<int, int> $steps */
+    /**
+     * The value of the highest step that is reached. The steps go from the highest one down.
+     *
+     * @param  array<int, int>  $steps
+     */
     private static function step(array $steps, int $paid): int
     {
         foreach ($steps as $sum => $value) {
@@ -112,6 +118,7 @@ class DonateCodes
         return 0;
     }
 
+    /** Codes that the player can activate: own ones that are not given away, and gifts */
     private function available(Member $member): Builder
     {
         return DB::table('dcode as d')->where(fn (Builder $query) => $query

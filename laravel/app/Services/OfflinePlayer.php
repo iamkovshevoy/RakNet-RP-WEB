@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
  */
 class OfflinePlayer
 {
+    /** The common answer to a player who is in the game */
     public const IN_GAME = 'Ваш персонаж находится на сервере.';
 
     /**

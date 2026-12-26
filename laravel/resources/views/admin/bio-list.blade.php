@@ -1,6 +1,7 @@
+{{-- New and checked biographies --}}
 @extends('layouts.main')
 @section('title', 'Проверка биографий')
-@section('style') @include('partials.table-style') @endsection
+@section('style') @vite('resources/css/panel-tables.css') @endsection
 @section('content')
 	<x-box>
 		<x-data-table :titles="['Номер аккаунта', 'Имя игрока', 'Статус']">
@@ -20,4 +21,4 @@
 		</x-data-table>
 	</x-box>
 @endsection
-@section('script') @include('partials.table-script') @endsection
+@section('script') @vite('resources/js/panel-tables.js') @endsection

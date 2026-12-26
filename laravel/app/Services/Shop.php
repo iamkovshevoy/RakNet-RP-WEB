@@ -23,6 +23,7 @@ class Shop
 
     private const NUMBER_PRICE = 40;
 
+    /** The addition for every repeat of one digit after the second one */
     private const REPEAT_PRICE = 10;
 
     /** Services of the game: a call to them never reaches a player */
@@ -32,6 +33,7 @@ class Shop
 
     private const NAME_TAKEN = 'Данное имя уже занято!';
 
+    /** Seconds to wait for another purchase of the same kind */
     private const LOCK_WAIT = 5;
 
     public function __construct(private OfflinePlayer $players) {}
@@ -87,6 +89,7 @@ class Shop
         };
     }
 
+    /** Buys a short phone number. All the checks are repeated under the lock. */
     public function buyNumber(Member $member, string $number): ?string
     {
         return $this->alone('number', self::NUMBER_TAKEN, fn () => $this->numberError($member, $number)
@@ -127,6 +130,7 @@ class Shop
         return $error;
     }
 
+    /** Writes the nick to all the columns that the game, the forum and the sites read */
     private function rename(Member $member, string $name, string $lower): void
     {
         if ($member->cname) {
@@ -143,6 +147,7 @@ class Shop
         DB::table('name')->insert(['userid' => $member->member_id, 'Newname' => $name, 'Oldname' => $member->name, 'Email' => $member->email, 'vremya' => time()]);
     }
 
+    /** The history of purchases */
     private function record(Member $member, int $item, int $value): void
     {
         DB::table('rshop')->insert(['userid' => $member->member_id, 'name' => $member->name, 'time' => time(), 'item' => $item, 'value' => $value]);

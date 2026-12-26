@@ -7,10 +7,12 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** The login of players. The security code is asked only if the player has turned it on. */
 class LoginController
 {
     public function __construct(private CabinetAuth $auth) {}
 
+    /** Step 1, the form */
     public function password(): View|RedirectResponse
     {
         if ($this->auth->player() !== null) {
@@ -20,6 +22,7 @@ class LoginController
         return $this->auth->pending() !== null ? redirect()->route('cabinet.login.code') : view('cabinet.login');
     }
 
+    /** Step 1, the check */
     public function checkPassword(Request $request): RedirectResponse
     {
         $nick = $request->input('login');
@@ -32,6 +35,7 @@ class LoginController
         return $error === null ? $this->next() : redirect()->route('cabinet.login')->with('error', $error)->withInput(['login' => $nick]);
     }
 
+    /** Step 2, the form of the security code */
     public function code(): View|RedirectResponse
     {
         $member = $this->auth->pending();
@@ -42,6 +46,7 @@ class LoginController
         return view('cabinet.code', ['name' => $member->name]);
     }
 
+    /** Step 2, the check. After a wrong code the login starts again. */
     public function checkCode(Request $request): RedirectResponse
     {
         $member = $this->auth->pending();
@@ -57,6 +62,7 @@ class LoginController
         return $error === null ? redirect()->route('cabinet.profile') : redirect()->route('cabinet.login')->with('error', $error);
     }
 
+    /** POST only: a link from another site must not log the player out */
     public function logout(): RedirectResponse
     {
         $this->auth->logout();

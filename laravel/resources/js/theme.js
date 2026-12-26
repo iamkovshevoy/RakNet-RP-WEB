@@ -10,6 +10,7 @@
 		return /^[\d.]+$/.test(host) || host.indexOf(".") < 0 ? "" : "; domain=." + host.split(".").slice(-2).join(".");
 	}
 
+	// The cookie comes first: the choice may have been made on the other site
 	function read()
 	{
 		var found = document.cookie.match(/(?:^|; )site_theme=(dark|light)/);
@@ -23,6 +24,7 @@
 		try { localStorage.setItem(KEY, value); } catch(e) {}
 	}
 
+	// The class on <html> switches the colours, see resources/css/theme.css
 	function apply(dark)
 	{
 		root.className = root.className.replace(/\s*\bdark-theme\b/g, "") + (dark ? " dark-theme" : "");

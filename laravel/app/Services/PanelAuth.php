@@ -14,12 +14,16 @@ use Throwable;
  */
 class PanelAuth
 {
+    /** Seconds without a request, after which the login ends */
     private const PAUSE = 1800;
 
+    /** Seconds from the login, after which it ends in any case */
     private const LONGEST = 28800;
 
+    /** Life of the code from the letter, in seconds */
     private const LETTER_TIME = 600;
 
+    /** How long the codes are waited for after the password, in seconds */
     private const PENDING_TIME = 900;
 
     public function __construct(private Request $request, private Attempts $attempts, private Credentials $credentials, private Journal $journal) {}
@@ -72,6 +76,7 @@ class PanelAuth
         return null;
     }
 
+    /** Whether the code from the letter can still be entered */
     public function hasLetter(Member $member): bool
     {
         $letter = $this->request->session()->get('panel.letter');
@@ -135,16 +140,19 @@ class PanelAuth
         return $admin;
     }
 
+    /** The administrator found by check(). The routes with the middleware "admin" always have one. */
     public function admin(): Member
     {
         return $this->request->attributes->get('admin') ?? abort(403);
     }
 
+    /** Ends the login of the panel in this browser */
     public function logout(): void
     {
         $this->request->session()->invalidate();
     }
 
+    /** A section that is not in config/raknet.php is closed for everybody */
     public static function allowed(Member $admin, string $section): bool
     {
         $level = config("raknet.sections.{$section}");
@@ -152,12 +160,17 @@ class PanelAuth
         return $level !== null && $admin->Admin >= $level;
     }
 
+    /** An empty security code never fits: without it there is no way into the panel */
     private function isCode(Member $member, string $code): bool
     {
         return (string) $member->code !== '' && hash_equals((string) $member->code, $code);
     }
 
-    /** @param array{id: int, mark: string} $saved */
+    /**
+     * The account, if it is still an administrator and its mark has not changed
+     *
+     * @param  array{id: int, mark: string}  $saved
+     */
     private function find(array $saved): ?Member
     {
         $member = Member::with('group')->find($saved['id']);
@@ -165,6 +178,7 @@ class PanelAuth
         return $member !== null && $member->Admin > 0 && hash_equals($this->mark($member), $saved['mark']) ? $member : null;
     }
 
+    /** Changes together with the password, the login key of the forum or the security code */
     private function mark(Member $member): string
     {
         return hash('sha256', implode(':', [$member->member_id, $member->code, $member->member_login_key, $member->members_pass_bcrypt]));

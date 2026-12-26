@@ -8,6 +8,7 @@ use Illuminate\Testing\TestResponse;
 use RuntimeException;
 use Tests\TestCase;
 
+/** Letters of the game: who may ask for them and how often */
 class EmailCodeTest extends TestCase
 {
     protected function setUp(): void

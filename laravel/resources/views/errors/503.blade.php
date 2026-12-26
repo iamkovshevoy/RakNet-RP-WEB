@@ -1,3 +1,4 @@
+{{-- The site is closed for works: php artisan down --}}
 @extends('layouts.lock')
 @section('content')
 	<h3>Панель временно закрыта</h3>

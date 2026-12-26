@@ -1,3 +1,4 @@
+{{-- The best players by level --}}
 <x-cabinet.page title="ТОП 20 Уровень">
 	<x-cabinet.table :titles="['', 'Имя игрока', 'Уровень', 'Статус', 'Активность']">
 		@foreach($members as $member)

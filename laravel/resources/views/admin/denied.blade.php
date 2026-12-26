@@ -1,3 +1,4 @@
+{{-- The level of the administrator does not open this section --}}
 @extends('layouts.main')
 @section('title', 'Нет доступа')
 @section('content')

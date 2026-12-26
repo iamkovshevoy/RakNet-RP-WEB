@@ -14,14 +14,18 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/** The page of payments: the balance, the forms of both systems and the history */
 class PaymentController
 {
+    /** The highest value of one code, in roubles */
     private const MONEY_MAX = 99999;
 
+    /** Orders of one player in 15 minutes: every order of Robokassa is a row in the table */
     private const ORDERS = 20;
 
     public function __construct(private CabinetAuth $auth) {}
 
+    /** The form and the history */
     public function index(Request $request, History $history): View
     {
         $member = $this->auth->player();
@@ -35,6 +39,7 @@ class PaymentController
         ]);
     }
 
+    /** Writes the order and shows what will be paid */
     public function robokassa(Request $request, Robokassa $robokassa): View|RedirectResponse
     {
         abort_unless(Robokassa::enabled(), 404);
@@ -42,6 +47,7 @@ class PaymentController
         return $this->order($request, 'Robokassa', Robokassa::FORM, 'POST', $robokassa->order(...));
     }
 
+    /** Shows what will be paid. UnitPay itself creates the payment, so nothing is written here. */
     public function unitpay(Request $request, UnitPay $unitpay): View|RedirectResponse
     {
         abort_unless(UnitPay::enabled(), 404);

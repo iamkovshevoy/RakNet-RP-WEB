@@ -12,8 +12,10 @@ use Throwable;
 /** The letter with the code of the registration. The game calls it with a HEAD request and does not read the answer. */
 class EmailCodeController
 {
+    /** Letters in 15 minutes to one email */
     private const LETTERS_TO_ADDRESS = 5;
 
+    /** Letters in 15 minutes for one IP of a player */
     private const LETTERS_TO_PLAYER = 10;
 
     public function __invoke(Request $request, Attempts $attempts): Response
@@ -60,6 +62,7 @@ class EmailCodeController
         return $addresses !== [] && array_diff($addresses, array_filter($allowed)) === [];
     }
 
+    /** A value from the address. An array in place of the text is taken as an empty one. */
     private function text(Request $request, string $name): string
     {
         $value = $request->query($name);

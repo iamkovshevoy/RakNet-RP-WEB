@@ -1,3 +1,4 @@
+{{-- How well the character handles weapons --}}
 <h4>
 	<table class="table">
 		<tr><td>Владение оружием</td><td></td></tr>

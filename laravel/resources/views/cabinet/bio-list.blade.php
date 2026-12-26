@@ -1,4 +1,5 @@
-<x-cabinet.page title="Биографии игроков">
+{{-- The list of approved biographies --}}
+<x-cabinet.page title="Биографии игроков" tables>
 	<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Ссылка на биографию', 'Рейтинг']">
 		@foreach($biographies as $member)
 			<tr>
@@ -9,5 +10,4 @@
 			</tr>
 		@endforeach
 	</x-cabinet.table>
-	<x-slot:script>@include('partials.cabinet-table')</x-slot:script>
 </x-cabinet.page>

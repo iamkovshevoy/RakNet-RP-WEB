@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
  */
 class Auction
 {
+    /** Limits of the first bid, in the money of the game */
     public const START_MIN = 1000;
 
     public const START_MAX = 5000000;
@@ -42,6 +43,7 @@ class Auction
         return DB::table('vehicles_player')->where('Owned', $member->member_id)->orderBy('ID')->get(['ID', 'Model', 'Probeg']);
     }
 
+    /** Puts a vehicle up for sale */
     public function open(Member $member, int $vehicle, int $start): ?string
     {
         if ($start < self::START_MIN || $start > self::START_MAX) {
@@ -57,6 +59,7 @@ class Auction
         });
     }
 
+    /** Takes the money at once. The previous bidder gets the money back. */
     public function bid(Member $member, int $id, int $price): ?string
     {
         return $this->players->change($member->member_id, function (Member $member) use ($id, $price) {
@@ -107,11 +110,13 @@ class Auction
         });
     }
 
+    /** The lot of this player, locked until the end of the transaction */
     private function own(Member $member, int $id): AuctionLot
     {
         return AuctionLot::whereKey($id)->where('Owned', $member->member_id)->lockForUpdate()->first() ?? throw new Refusal(self::NOT_FOUND);
     }
 
+    /** Moves the vehicle back to the game and gives it to the new owner */
     private function close(AuctionLot $lot, int $owner): void
     {
         $this->move('veh_auction', 'vehicles_player', $lot->ID);
@@ -125,6 +130,7 @@ class Auction
         DB::table($from)->where('ID', $id)->delete();
     }
 
+    /** The last bid goes to `cash_back`. The balance of the bidder is not touched: that player may be in the game. */
     private function giveBack(AuctionLot $lot): void
     {
         if ($lot->auc_member_id) {
@@ -132,6 +138,7 @@ class Auction
         }
     }
 
+    /** The lots with the nicks, common for both lists */
     private function named(): Builder
     {
         return AuctionLot::from('veh_auction as a')->leftJoin('members as o', 'o.member_id', '=', 'a.Owned')->leftJoin('members as b', 'b.member_id', '=', 'a.auc_member_id')

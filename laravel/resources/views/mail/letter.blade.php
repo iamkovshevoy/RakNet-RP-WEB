@@ -1,3 +1,4 @@
+{{-- The text of every letter, see App\Mail\Letter --}}
 @foreach($lines as $line)
 {{ $line }}<br />
 @endforeach

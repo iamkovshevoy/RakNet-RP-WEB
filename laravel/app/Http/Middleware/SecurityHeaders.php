@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/** Headers for all the pages of the panel and the cabinet */
 class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response

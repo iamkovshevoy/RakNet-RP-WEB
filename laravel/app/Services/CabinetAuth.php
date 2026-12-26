@@ -11,10 +11,12 @@ use Illuminate\Support\Facades\Cookie;
  */
 class CabinetAuth
 {
+    /** The cookie of "remember me" and its life in seconds */
     private const COOKIE = 'raknet_remember';
 
     private const REMEMBER_TIME = 14 * 86400;
 
+    /** How long the security code is waited for, in seconds */
     private const PENDING_TIME = 900;
 
     /** Accounts that have not confirmed the letter of the forum */
@@ -95,6 +97,7 @@ class CabinetAuth
         return $member;
     }
 
+    /** The player found by check() at the start of the request */
     public function player(): ?Member
     {
         return request()->attributes->get('player');
@@ -108,6 +111,7 @@ class CabinetAuth
         $this->enter($member, request()->cookie(self::COOKIE) !== null);
     }
 
+    /** Leaves the cabinet and the forum, also in this browser next time */
     public function logout(): void
     {
         $this->forum->leave($this->player());
@@ -115,6 +119,7 @@ class CabinetAuth
         Cookie::queue(Cookie::forget(self::COOKIE));
     }
 
+    /** Writes the player into the session, into the cookie if asked, and into the forum */
     private function enter(Member $member, bool $remember): void
     {
         request()->session()->put('cabinet.member', ['id' => $member->member_id, 'mark' => $this->fullMark($member)]);
@@ -139,6 +144,7 @@ class CabinetAuth
         return $this->find($saved, $this->passwordMark(...));
     }
 
+    /** The account, if its mark has not changed since the login */
     private function find(array $saved, callable $mark): ?Member
     {
         $member = Member::with('group')->find($saved['id']);
@@ -146,11 +152,13 @@ class CabinetAuth
         return $member !== null && hash_equals($mark($member), $saved['mark']) ? $member : null;
     }
 
+    /** Changes together with the password. The mark is a hash, so the session and the cookie do not keep the password itself. */
     private function passwordMark(Member $member): string
     {
         return hash('sha256', implode(':', [$member->member_id, $member->members_pass_bcrypt, $member->members_pass_hash]));
     }
 
+    /** Changes together with the password or with the security code */
     private function fullMark(Member $member): string
     {
         return hash('sha256', $this->passwordMark($member).':'.$member->code);

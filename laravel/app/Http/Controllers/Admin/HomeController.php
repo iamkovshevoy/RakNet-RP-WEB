@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/** The main page: administrators, leaders of the factions and the number of players in the game */
 class HomeController
 {
     public function __invoke(): View
@@ -18,6 +19,7 @@ class HomeController
         ]);
     }
 
+    /** Columns of both lists and the time of the last login to the game */
     private function staff(): Builder
     {
         return Member::with('group')

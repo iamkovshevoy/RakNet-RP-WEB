@@ -1,3 +1,4 @@
+{{-- The map with the marks. It is shown in a frame on pages of the panel and the cabinet. --}}
 @php($assets = asset('template/cabinet/img'))
 <!DOCTYPE html>
 <html lang="ru">

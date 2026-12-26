@@ -15,14 +15,18 @@ class CabinetSettings
 {
     private const TOO_MANY_CODES = 'Слишком много неверных кодов. Повторите через 15 минут';
 
+    /** Digits in the security code */
     private const CODE_LENGTH = 8;
 
+    /** Life of the link for the reset, in seconds */
     private const LINK_TIME = 3600;
 
+    /** Letters with the link for one player in an hour */
     private const LINKS_PER_HOUR = 3;
 
     public function __construct(private Attempts $attempts, private AccountEmail $email, private OfflinePlayer $players) {}
 
+    /** The password is common for the game, the forum and the sites */
     public function password(Member $member, string $old, string $new, string $repeat): ?string
     {
         if ($old === '' || $new === '' || $repeat === '') {
@@ -55,12 +59,14 @@ class CabinetSettings
         return null;
     }
 
+    /** Turns the security code on: it is made here and comes by email */
     public function enableCode(Member $member): ?string
     {
         // The code that is already on can only be switched off by entering it
         return (string) $member->code !== '' ? 'Код безопасности уже включён.' : $this->newCode($member, 'Вы установили код безопасности.');
     }
 
+    /** Turns the security code off */
     public function disableCode(Member $member, string $code): ?string
     {
         if (! $this->attempts->take('code', $member->member_id)) {
@@ -74,6 +80,7 @@ class CabinetSettings
         return $this->save($member, ['code' => '']) ? null : OfflinePlayer::IN_GAME;
     }
 
+    /** Whether others may see the profile */
     public function privacy(Member $member, int $setup): ?string
     {
         if (! in_array($setup, [Member::PROFILE_OPEN, Member::PROFILE_CLOSED], true)) {
@@ -123,6 +130,7 @@ class CabinetSettings
         return $used ? $this->newCode($member, 'Вы сбросили код безопасности.') : 'Ссылка неверная или устарела. Запросите новую.';
     }
 
+    /** Writes a new code and sends it. Without the letter the code is taken back. */
     private function newCode(Member $member, string $text): ?string
     {
         $code = '';
@@ -144,6 +152,7 @@ class CabinetSettings
         return null;
     }
 
+    /** Writes the columns only while the player is not in the game. False: the player is in the game. */
     private function save(Member $member, array $values): bool
     {
         return $this->players->change($member->member_id, fn () => DB::table('members')->where('member_id', $member->member_id)->update($values)) === null;

@@ -6,6 +6,7 @@ export function WorldMap(root, image)
 	var WORLD = 6000, HALF = 3000, MAX_SCALE = 0.7;
 	var scale = 0, left = 0, top = 0, markers = [], pointers = {}, moved = false, pinch = 0, opened = null;
 
+	// scale: pixels of the screen in one unit of the game, left and top: where the corner of the island is on the screen
 	function add(parent, tag, name)
 	{
 		var node = document.createElement(tag);
@@ -24,7 +25,9 @@ export function WorldMap(root, image)
 	loading.onload = function() { picture = loading; draw(); };
 	loading.src = image;
 
+	// The whole island is on the screen
 	function minScale() { return Math.min(root.clientWidth, root.clientHeight) / WORLD; }
+	// From the coordinates of the game to the screen. In the game Y grows to the north, on the screen it grows down.
 	function screenX(x) { return (x + HALF) * scale + left; }
 	function screenY(y) { return (HALF - y) * scale + top; }
 
@@ -43,6 +46,7 @@ export function WorldMap(root, image)
 		if(opened) popup.style.transform = "translate(" + screenX(opened.x) + "px," + (screenY(opened.y) - 14) + "px) translate(-50%,-100%)";
 	}
 
+	// The island cannot be dragged away from the screen
 	function limit()
 	{
 		var size = WORLD * scale, width = root.clientWidth, height = root.clientHeight;
@@ -50,6 +54,7 @@ export function WorldMap(root, image)
 		top = size <= height ? (height - size) / 2 : Math.min(0, Math.max(height - size, top));
 	}
 
+	// The point under the cursor stays in its place
 	function zoom(factor, x, y)
 	{
 		var next = Math.min(MAX_SCALE, Math.max(minScale(), scale * factor));

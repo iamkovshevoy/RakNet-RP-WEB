@@ -1,5 +1,6 @@
-@props(['id', 'title'])
-<div class="modal fade" id="{{ $id }}" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-title" aria-hidden="true">
+{{-- A window over the page. A button opens it with data-toggle="modal" and data-target="#id". "open": it is shown at once. --}}
+@props(['id', 'title', 'open' => false])
+<div class="modal fade" id="{{ $id }}" @if($open) data-open @endif tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-title" aria-hidden="true">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
