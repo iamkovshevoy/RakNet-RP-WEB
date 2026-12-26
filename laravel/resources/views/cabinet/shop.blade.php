@@ -9,13 +9,13 @@
 			['number', 'mobile', 'Покупка короткого номера', 'Выделяйся.', 'Купить'],
 			['car', 'car', 'Покупка элитного автомобиля', 'Отличайся от всех.', 'Купить'],
 		] as [$id, $icon, $title, $text, $button])
-			<div class="col-xs-12 col-md-4">
+			<div class="col-12 col-lg-4">
 				<div class="thumbnail">
 					<i class="fa fa-4x fa-{{ $icon }}"></i>
 					<div class="caption">
 						<h3>{{ $title }}</h3>
 						<p>{{ $text }}</p>
-						<a href="#shop-{{ $id }}" data-toggle="modal" class="btn btn-primary">{{ $button }}</a>
+						<a href="#shop-{{ $id }}" data-bs-toggle="modal" class="btn btn-primary">{{ $button }}</a>
 					</div>
 				</div>
 			</div>
@@ -48,7 +48,7 @@
 				<label class="input"><input type="text" name="number" id="number" value="{{ session('number') }}" maxlength="8" inputmode="numeric" autocomplete="off" required></label>
 				<div class="note">От 4 до 8 цифр. Цена от 40 руб., за каждый повтор цифры сверх двух ещё 10 руб.</div>
 			</section>
-			<button type="submit" class="btn btn-sm btn-default" formaction="{{ route('cabinet.shop.number.check') }}">Проверить</button>
+			<button type="submit" class="btn btn-sm btn-light" formaction="{{ route('cabinet.shop.number.check') }}">Проверить</button>
 			<button type="submit" class="btn btn-sm btn-primary">Купить</button>
 		</form>
 	</x-cabinet.modal>

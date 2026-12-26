@@ -7,7 +7,7 @@
 			Пользователь с таким идентификатором не найден
 		@else
 			<div class="row">
-				<div class="col-lg-5">
+				<div class="col-xl-5">
 					<h4>
 						<table class="table">
 							<tr><td>На руках/В банке:</td><td>$ {{ number_format($member->Cash) }} / $ {{ number_format($member->Bank) }}</td></tr>
@@ -20,17 +20,19 @@
 				</div>
 			</div>
 			<hr>
-			<div class="col-lg-4">
-				@include('partials.player.inventory')
-			</div>
-			<div class="col-lg-5">
-				@include('partials.player.languages')
-			</div>
-			<div class="col-lg-3">
-				@include('partials.player.weapons')
-			</div>
-			<div class="col-lg-8">
-				@include('partials.player.vehicles')
+			<div class="player-cards">
+				<div>
+					@include('partials.player.inventory')
+				</div>
+				<div>
+					@include('partials.player.languages')
+				</div>
+				<div>
+					@include('partials.player.weapons')
+				</div>
+				<div>
+					@include('partials.player.vehicles')
+				</div>
 			</div>
 		@endif
 	</x-box>

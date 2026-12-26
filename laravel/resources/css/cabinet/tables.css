@@ -1,6 +1,14 @@
 /* Tables of the cabinet, for js/cabinet/tables.js */
 @import '../shared/tables.css';
-table.table.dataTable.table-hover > tbody > tr:hover { background-color: #ecf3f8; }
+/* The parts of the bars above and below a table */
+.dt-start, .dt-end { float: left; width: 100%; min-height: 1px; padding: 0 13px; }
+@media (min-width: 768px) { .dt-start, .dt-end { width: 50%; } }
+div.dt-container div.dt-search label { float: left; }
+.dt-end .pagination { float: right; }
+.dt-toolbar-footer { min-height: 44.7px; }
+.dt-end .active > .page-link { font-weight: 700; }
+.table-bordered { border: 1px solid #ddd; }
+.table > tbody > tr > .dataTables_empty { color: #575757; }
 /* The picture and the field of the search stand together, the choice of the rows is at the edge */
 div.dt-container div.dt-search input { margin-left: 0; }
 div.dt-container div.dt-length select { width: 67px; margin-right: 0; }

@@ -4,7 +4,7 @@
 @section('content')
 	<x-box>
 		<x-alert type="success">Аккаунт {{ $target->name }} (№ {{ $target->member_id }}) удалён</x-alert>
-		<a href="{{ route('deletion') }}" class="btn btn-white">К поиску</a>
+		<a href="{{ route('deletion') }}" class="btn btn-light">К поиску</a>
 		@include('partials.deletion-journal')
 	</x-box>
 @endsection

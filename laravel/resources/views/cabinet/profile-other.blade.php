@@ -4,8 +4,8 @@
 @endphp
 <x-cabinet.page :title="'Просмотр профиля '.$member->name">
 	<div class="row">
-		<div class="col-xs-12 col-md-3">@include('partials.player.photo')</div>
-		<div class="col-xs-12 col-md-4">
+		<div class="col-12 col-lg-3">@include('partials.player.photo')</div>
+		<div class="col-12 col-lg-4">
 			<h4>
 				<table class="table">
 					<tr><td>Имя:</td><td>{{ $member->name }}</td></tr>
@@ -17,7 +17,7 @@
 				</table>
 			</h4>
 		</div>
-		<div class="col-xs-12 col-md-5">@include('partials.player.languages')</div>
+		<div class="col-12 col-lg-5">@include('partials.player.languages')</div>
 	</div>
 	<hr>
 	@include('partials.player.vehicles')

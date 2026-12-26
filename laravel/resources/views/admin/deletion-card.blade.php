@@ -33,7 +33,7 @@
 		@endif
 		@if($refusal)
 			<x-alert type="danger">{{ $refusal }}</x-alert>
-			<a href="{{ route('deletion') }}" class="btn btn-white">К поиску</a>
+			<a href="{{ route('deletion') }}" class="btn btn-light">К поиску</a>
 		@else
 			@if($property['ban'] > time())
 				<x-alert type="warning">Аккаунт заблокирован до {{ date('d.m.Y H:i', $property['ban']) }}. После удаления блокировка аккаунта перестанет действовать, и этот ник можно будет зарегистрировать снова.</x-alert>
@@ -58,7 +58,7 @@
 					<input type="password" class="form-control" id="code" name="code" maxlength="10" autocomplete="off" required>
 				</div>
 				<button class="btn btn-danger" type="submit">Удалить навсегда</button>
-				<a href="{{ route('deletion') }}" class="btn btn-white">К поиску</a>
+				<a href="{{ route('deletion') }}" class="btn btn-light">К поиску</a>
 			</form>
 		@endif
 	</x-box>

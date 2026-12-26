@@ -1,6 +1,6 @@
 // The video is loaded when its window opens and stops when the window closes
-import $ from '../shared/jquery.js';
+const help = document.getElementById("video1");
+const video = document.getElementById("guide-video");
 
-const video = $("#guide-video");
-
-$("#video1").on("show.bs.modal", () => video.attr("src", video.data("src"))).on("hidden.bs.modal", () => video.removeAttr("src"));
+help?.addEventListener("show.bs.modal", () => { video.src = video.dataset.src; });
+help?.addEventListener("hidden.bs.modal", () => video.removeAttribute("src"));

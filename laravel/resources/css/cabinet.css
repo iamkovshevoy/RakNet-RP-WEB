@@ -1,7 +1,8 @@
 /* All styles of the cabinet in one file. The order matters: what stands lower changes what stands higher. */
 @import './shared/fonts.css';
-@import './cabinet/bootstrap.less';
+@import './cabinet/bootstrap.scss';
 @import 'font-awesome/css/font-awesome.css';
+@import './shared/components.css';
 @import './cabinet/tables.css';
 @import './cabinet/template.css';
 @import './shared/dark.css';

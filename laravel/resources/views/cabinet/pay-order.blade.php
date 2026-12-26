@@ -13,6 +13,6 @@
 	<form action="{{ $form }}" method="{{ $method }}">
 		@foreach($fields as $name => $value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
 		<button type="submit" class="btn btn-primary">Перейти к оплате</button>
-		<a href="{{ route('cabinet.pay') }}" class="btn btn-default">Назад</a>
+		<a href="{{ route('cabinet.pay') }}" class="btn btn-light">Назад</a>
 	</form>
 </x-cabinet.page>

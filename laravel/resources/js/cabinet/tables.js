@@ -8,14 +8,14 @@ DataTable.ext.renderer.pagingContainer.bootstrap = (settings, buttons) => $("<ul
 
 document.querySelectorAll(".data-table").forEach((table) => new DataTable(table, {
 	// The bars above and below the table, as the theme draws them: f search, l rows on a page, t table, i info, p pages
-	dom: "<'dt-toolbar'<'col-xs-12 col-sm-6'f><'col-sm-6 col-xs-12 hidden-xs'l>r>t<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+	dom: "<'dt-toolbar'<'dt-start'f><'dt-end d-none d-md-block'l>r>t<'dt-toolbar-footer'<'dt-start d-none d-md-block'i><'dt-end'p>>",
 	pageLength: 30,
 	lengthMenu: [30, 60, 100],
 	language: {
 		...language,
 		lengthMenu: "_MENU_",
 		// The space at the end keeps the field inside of the label, next to the picture
-		search: '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>_INPUT_ ',
+		search: '<span class="input-group-text"><i class="fa fa-search"></i></span>_INPUT_ ',
 	},
 }));
 

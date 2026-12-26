@@ -11,10 +11,10 @@
 @endphp
 <li class="nav-header">
 	<div class="dropdown profile-element">
-		<span>@include('partials.avatar', ['member' => $admin, 'class' => 'img-circle', 'size' => 48])</span>
+		<span>@include('partials.avatar', ['member' => $admin, 'class' => 'rounded-circle', 'size' => 48])</span>
 		<span class="clear">
 			<span class="block m-t-xs"><strong class="font-bold">{{ $admin->styled() }}</strong></span>
-			<span class="text-muted text-xs block">Администратор {{ $admin->Admin }} LVL</span>
+			<span class="admin-level block">Администратор {{ $admin->Admin }} LVL</span>
 		</span>
 	</div>
 	<div class="logo-element">IN+</div>

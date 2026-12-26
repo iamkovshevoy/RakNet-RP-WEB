@@ -1,5 +1,6 @@
 // What forms and windows have in common
 import $ from '../shared/jquery.js';
+import { openWindow } from '../shared/bootstrap.js';
 
 // A question before the form is sent
 $("[data-confirm]").on("click", function() { return confirm(this.dataset.confirm); });
@@ -14,4 +15,4 @@ $(".purchase").on("submit", function(event)
 $(window).on("pageshow", () => $(".purchase").removeData("sent"));
 
 // A window that is open from the start: <x-cabinet.modal :open="true">
-$(".modal[data-open]").modal("show");
+document.querySelectorAll(".modal[data-open]").forEach(openWindow);

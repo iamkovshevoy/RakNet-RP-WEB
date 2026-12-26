@@ -1,6 +1,31 @@
 /* Additions of the panel to the theme */
+:root { --line: 20px; --field: 34px; --cards: 4fr 5fr 3fr; --cards-gap: 15px; }
+
+/* The menu */
+#side-menu, .nav-second-level { display: block; margin: 0; padding: 0; list-style: none; }
+.nav-second-level.collapse:not(.show) { display: none; }
+.nav > li, .nav > li > a { position: relative; display: block; }
+
+/* The line on top */
+.top-line { margin: 0 -15px; background: #f3f3f4; }
+.top-line nav { min-height: 50px; }
+.top-line .navbar-minimalize { margin: 14px 5px 5px 20px; padding: 4px 12px; }
+.top-line form { padding: 14px 10px 0 0; margin: 0; }
+
+label { font-weight: 700; }
+.badge-online { background-color: #1c84c6; }
+.badge-offline { background-color: #ed5565; }
+.btn:focus-visible, .page-link:focus-visible { outline: auto; }
+.btn-xs { padding: 1px 5px; font-size: 12px; line-height: 1.5; }
+.table > thead > tr > th { border-bottom-width: 1px; border-bottom-color: #ddd; vertical-align: top; }
+.table-bordered { border: 1px solid #ebebeb; }
+.table-bordered > :not(caption) > * > * { border-color: #e7e7e7; }
+.table-bordered > thead > tr > th { background-color: #f5f5f6; }
+.modal-content { border-color: transparent; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
 .search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .search-form .form-control { flex: 0 1 340px; width: auto; min-width: 0; }
 .search-form .btn { margin: 0; }
 .dataTables_length select.form-control { display: inline-block; width: auto; margin: 0 4px; padding: 2px 8px; }
 .dataTables_filter input.form-control { margin-left: 6px; }
+/* The menu takes a part of the screen, so the cards of a player stand side by side only on wide ones */
+@media (max-width: 1199px) { .player-cards { display: block; } }

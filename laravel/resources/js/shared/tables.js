@@ -1,6 +1,6 @@
 // Tables with the search, the order and pages. What both sites have in common, see cabinet/tables.js and panel/tables.js.
 import './jquery.js';
-import DataTable from 'datatables.net-bs';
+import DataTable from 'datatables.net-bs5';
 
 // The themes know the names of the previous version, so the parts of a table keep both the new names and the old ones
 const classes = DataTable.ext.classes;

@@ -1,11 +1,11 @@
 {{-- Friends and the search of new ones --}}
 <x-cabinet.page title="Друзья">
 	<ul class="nav nav-tabs bordered">
-		<li class="active"><a href="#book" data-toggle="tab">Телефонная книга</a></li>
-		<li><a href="#find" data-toggle="tab">Поиск друзей</a></li>
+		<li class="nav-item"><a class="nav-link active" href="#book" data-bs-toggle="tab">Телефонная книга</a></li>
+		<li class="nav-item"><a class="nav-link" href="#find" data-bs-toggle="tab">Поиск друзей</a></li>
 	</ul>
 	<div class="tab-content padding-10">
-		<div class="tab-pane fade in active" id="book">
+		<div class="tab-pane fade show active" id="book">
 			<x-cabinet.table class="data-table" :titles="['', 'Имя игрока', 'Работа', 'Организация', 'Ранг', 'Телефон', 'Статус', 'Действие']">
 				@foreach($friends as $member)
 					<tr>

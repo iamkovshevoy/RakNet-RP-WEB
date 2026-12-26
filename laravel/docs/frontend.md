@@ -16,11 +16,11 @@
 
 | Папка | Что в ней |
 | --- | --- |
-| `css/shared` | общее: шрифт `fonts.css`, таблицы `tables.css`, тёмная тема `dark.css` |
+| `css/shared` | общее: шрифт `fonts.css`, таблицы `tables.css`, тёмная тема `dark.css`, `components.css` — то, чего нет в Bootstrap 5 или что выглядит в нём иначе |
 | `css/cabinet`, `css/panel` | `template.css` — готовый шаблон, `tables.css` — таблицы, `pages.css` — свои дополнения |
-| `css/cabinet/bootstrap.less` | цвета и размеры Bootstrap для кабинета |
+| `css/cabinet/bootstrap.scss`, `css/panel/bootstrap.scss` | цвета, шрифт, размеры и кнопки Bootstrap для каждого сайта |
 | `css/panel/animation.css` | плавное появление страниц панели |
-| `js/shared` | общее: `jquery.js`, запросы без перезагрузки `ajax.js`, таблицы `tables.js`, кнопки кода безопасности `keypad.js`, кнопка темы `theme.js` |
+| `js/shared` | общее: `jquery.js`, нужные части Bootstrap `bootstrap.js`, запросы без перезагрузки `ajax.js`, таблицы `tables.js`, кнопки кода безопасности `keypad.js`, кнопка темы `theme.js` |
 | `js/cabinet` | меню и части страниц кабинета: аукцион, друзья, магазин и так далее |
 | `js/panel` | меню, окна, поиск, таблицы и проверка биографий в панели |
 | `js/map/worldmap.js` | сама карта: масштаб, перетаскивание, окна меток |
@@ -35,13 +35,13 @@
 
 | Библиотека | Для чего |
 | --- | --- |
-| `jquery` | нужна Bootstrap, таблицам и готовым шаблонам |
-| `bootstrap` | сетка, кнопки, окна, меню |
+| `jquery` | нужна таблицам, меню и своим скриптам |
+| `bootstrap` 5 | сетка, кнопки, поля, окна, вкладки, слайдер |
 | `font-awesome` | значки |
 | `@fontsource/open-sans` | шрифт Open Sans: файлы лежат в `node_modules/@fontsource/open-sans`, подключает их `css/shared/fonts.css`, после сборки они в `public/build/assets` |
-| `datatables.net-bs` и его дополнения | поиск, сортировка, страницы и печать таблиц |
+| `datatables.net-bs5` и его дополнения | поиск, сортировка, страницы и печать таблиц |
 | `metismenu`, `pace-js` | меню и полоска загрузки в панели |
-| `less` | собирает Bootstrap с цветами кабинета |
+| `sass-embedded` | собирает Bootstrap с цветами и размерами сайтов |
 
 Как обновить:
 
@@ -49,17 +49,22 @@
 2. `npm update` ставит новые версии в пределах тех же больших версий.
 3. `npm run build`, затем посмотрите страницы в браузере: таблицу, окно, меню, обе темы, телефон.
 
-Большие версии не меняйте без переделки шаблонов:
+Большие версии не меняйте без проверки всех страниц:
 
 | Библиотека | Почему не новее |
 | --- | --- |
-| `bootstrap` 3 | оба готовых шаблона написаны под неё, в 4 и 5 другие классы |
-| `jquery` 3 | Bootstrap 3 не работает с 4 |
+| `jquery` 3 | с четвёртой таблицы и меню не проверялись |
 | `metismenu` 2 | третьей нужен jQuery 4 |
 | `datatables.net` 2 | с третьей страницы не проверялись |
 | `font-awesome` 4 | в новых другие имена классов |
 
-`npm audit` сообщает об одной уязвимости средней важности в Bootstrap 3: опасный текст в атрибутах `data-...` подсказок и окон. Исправлена она только в Bootstrap 5. Поэтому не кладите текст игроков в атрибуты, которые читает Bootstrap: `data-title`, `data-content`, `data-template`.
+## Bootstrap 5
+
+- Названия классов стандартные, примеры есть на https://getbootstrap.com/docs/5.3. Подходят `col-md-6`, `btn btn-primary`, `text-end`, `d-none d-md-block` и остальные.
+- Цвета, размеры, шрифт и ширина сайта меняются в `bootstrap.scss` нужного сайта. Правила библиотеки руками не переписывайте.
+- Окно открывает кнопка с `data-bs-toggle="modal"` и `data-bs-target="#имя"`. Из скрипта — функция `openWindow` из `js/shared/bootstrap.js`.
+- Из скриптов Bootstrap подключены только окна, вкладки и слайдер. Понадобятся выпадающие меню или подсказки — выполните `npm install @popperjs/core` и добавьте в `js/shared/bootstrap.js` строку `import 'bootstrap/js/dist/dropdown';` или `tooltip`.
+- Примеры для Bootstrap 3 из интернета не подойдут: там `data-toggle`, `col-xs-6`, `pull-right`, `btn-default`. Сейчас это `data-bs-toggle`, `col-6`, `float-end`, `btn-light`.
 
 ## Команды
 
@@ -93,7 +98,7 @@
 
 ## Готовые шаблоны
 
-Кабинет сделан на шаблоне SmartAdmin, панель — на INSPINIA. В npm их нет. В `css/cabinet/template.css` и `css/panel/template.css` остались только те правила, которые нужны страницам: из 620 КБ получилось около 75. Скрипты шаблонов заменены на `js/cabinet/menu.js` и `js/panel/menu.js`.
+Кабинет сделан на шаблоне SmartAdmin, панель — на INSPINIA. В npm их нет. В `css/cabinet/template.css` и `css/panel/template.css` остались только те правила, которые нужны страницам: из 620 КБ получилось около 45. Скрипты шаблонов заменены на `js/cabinet/menu.js` и `js/panel/menu.js`.
 
 Если для новой страницы понадобится класс шаблона, которого здесь нет, допишите нужные правила в `pages.css`. Полные стили есть в старых сайтах и в истории Git.
 

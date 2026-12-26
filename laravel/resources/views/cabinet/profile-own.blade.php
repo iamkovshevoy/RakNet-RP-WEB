@@ -5,8 +5,8 @@
 <x-cabinet.page :title="'Просмотр профиля '.$member->name">
 	@if($refusal)<x-alert type="warning">{{ $refusal }}</x-alert>@endif
 	<div class="row">
-		<div class="col-xs-12 col-md-3">@include('partials.player.photo')</div>
-		<div class="col-xs-12 col-md-4">
+		<div class="col-12 col-lg-3">@include('partials.player.photo')</div>
+		<div class="col-12 col-lg-4">
 			<h4>
 				<table class="table">
 					<tr><td>Имя:</td><td>{{ $member->name }}</td></tr>
@@ -17,7 +17,7 @@
 				</table>
 			</h4>
 		</div>
-		<div class="col-xs-12 col-md-5">
+		<div class="col-12 col-lg-5">
 			<h4>
 				<table class="table">
 					<tr><td>На руках/В банке:</td><td>$ {{ number_format($member->Cash) }} / $ {{ number_format($member->Bank) }}</td></tr>
@@ -30,11 +30,11 @@
 		</div>
 	</div>
 	<hr>
-	<div class="row">
-		<div class="col-xs-12 col-md-5 inventory">@include('partials.player.inventory')</div>
-		<div class="col-xs-12 col-md-4">@include('partials.player.languages')</div>
-		<div class="col-xs-12 col-md-3">@include('partials.player.weapons')</div>
-		<div class="col-xs-12 col-md-7">@include('partials.player.vehicles')</div>
+	<div class="row player-cards">
+		<div class="inventory">@include('partials.player.inventory')</div>
+		<div>@include('partials.player.languages')</div>
+		<div>@include('partials.player.weapons')</div>
+		<div>@include('partials.player.vehicles')</div>
 	</div>
 	@if($biography !== '')
 		<hr>

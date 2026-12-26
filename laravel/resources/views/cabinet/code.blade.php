@@ -1,7 +1,7 @@
 {{-- Step 2 of the login: the security code --}}
 <x-cabinet.page title="Код безопасности">
 	<div class="row">
-		<div class="col-xs-12 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
+		<div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
 			<div class="well no-padding">
 				<form action="{{ route('cabinet.login.code') }}" method="POST" class="smart-form client-form">
 					@csrf
@@ -12,8 +12,8 @@
 						@include('partials.keypad', ['name' => 'code'])
 					</fieldset>
 					<footer>
-						<button type="submit" class="btn btn-default" formaction="{{ route('cabinet.logout') }}">Выйти</button>
-						<a href="{{ route('cabinet.forgot') }}" class="btn btn-default">Забыли код?</a>
+						<button type="submit" class="btn btn-light" formaction="{{ route('cabinet.logout') }}">Выйти</button>
+						<a href="{{ route('cabinet.forgot') }}" class="btn btn-light">Забыли код?</a>
 					</footer>
 				</form>
 			</div>

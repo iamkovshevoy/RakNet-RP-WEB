@@ -1,7 +1,7 @@
 {{-- Step 2 of the login: the code from the letter and the security code --}}
 @extends('layouts.lock')
 @section('content')
-	<div class="m-b-md">@include('partials.avatar', ['class' => 'img-circle circle-border'])</div>
+	<div class="m-b-md">@include('partials.avatar', ['class' => 'rounded-circle circle-border'])</div>
 	<h3>{{ $member->name }}</h3>
 	<p>Для того чтобы попасть в админ панель необходимо авторизоваться.</p>
 	<form class="m-t" action="{{ route('login.codes') }}" method="POST" autocomplete="off">

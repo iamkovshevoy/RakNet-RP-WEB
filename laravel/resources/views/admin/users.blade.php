@@ -6,7 +6,7 @@
 		<form class="search-form" id="user-search" data-url="{{ route('users.search') }}">
 			<input type="text" placeholder="Ник или его часть" name="name" class="form-control">
 			<input type="text" placeholder="Или точный номер аккаунта" name="userid" class="form-control">
-			<button class="btn btn-white" type="submit">Искать</button>
+			<button class="btn btn-light" type="submit">Искать</button>
 		</form>
 		<table class="table">
 			<thead><tr><th>Имя игрока</th><th>Номер аккаунта</th><th>Уровень</th></tr></thead>

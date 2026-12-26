@@ -21,25 +21,25 @@
 			<div id="logo-group">
 				<span id="logo"><img src="{{ $assets }}/img/logo.png" alt="{{ config('raknet.project') }}"></span>
 			</div>
-			<div class="pull-right">
-				<div id="hide-menu" class="btn-header pull-right">
+			<div class="float-end">
+				<div id="hide-menu" class="btn-header float-end">
 					<span><a href="javascript:void(0);" data-action="toggleMenu" title="Меню"><i class="fa fa-reorder"></i></a></span>
 				</div>
 				@if($player)
-					<form action="{{ route('cabinet.logout') }}" method="POST" class="btn-header transparent pull-right">
+					<form action="{{ route('cabinet.logout') }}" method="POST" class="btn-header transparent float-end">
 						@csrf
 						<span><button type="submit" class="header-exit" title="Выйти"><i class="fa fa-sign-out"></i></button></span>
 					</form>
 				@endif
-				<form action="{{ route('cabinet.search') }}" method="GET" class="header-search pull-right">
+				<form action="{{ route('cabinet.search') }}" method="GET" class="header-search float-end">
 					<input id="search-fld" type="text" name="name" maxlength="24" placeholder="Поиск игроков">
 					<button type="submit" title="Искать"><i class="fa fa-search"></i></button>
 					<a href="javascript:void(0);" id="cancel-search-js" title="Закрыть поиск"><i class="fa fa-times"></i></a>
 				</form>
-				<div id="fullscreen" class="btn-header transparent pull-right">
+				<div id="fullscreen" class="btn-header transparent float-end">
 					<span><a href="javascript:void(0);" data-action="launchFullscreen" title="На весь экран"><i class="fa fa-arrows-alt"></i></a></span>
 				</div>
-				<div class="btn-header transparent pull-right">
+				<div class="btn-header transparent float-end">
 					<span><a href="#" id="theme-button" title="Тёмная тема"><i class="fa fa-moon-o"></i></a></span>
 				</div>
 			</div>
@@ -89,13 +89,13 @@
 		<div id="main" role="main">
 			<div id="content">
 				<div class="row">
-					<article class="col-xs-12">{{ $slot }}</article>
+					<article class="col-12">{{ $slot }}</article>
 				</div>
 			</div>
 		</div>
 		<div class="page-footer">
 			<div class="row">
-				<div class="col-xs-12 col-sm-6"><span class="txt-color-white">{{ config('raknet.project') }} &copy; {{ config('raknet.since') }} - {{ date('Y') }}</span></div>
+				<div class="col-12 col-md-6"><span class="txt-color-white">{{ config('raknet.project') }} &copy; {{ config('raknet.since') }} - {{ date('Y') }}</span></div>
 			</div>
 		</div>
 		{{-- Never on the pages with a password or a code: one of the counters records the actions --}}

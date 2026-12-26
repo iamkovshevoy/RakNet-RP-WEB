@@ -1,5 +1,8 @@
-/* Tables of both sites: the library, but with the rows coloured by Bootstrap and the themes, not by shadows */
-@import 'datatables.net-bs/css/dataTables.bootstrap.css';
-table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) { background-color: #f9f9f9; }
+/* Tables with the search of both sites */
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+div.dt-container div.dt-paging ul.pagination { margin: 0; }
+/* The rows are coloured by Bootstrap and the themes, not by shadows of the library */
 table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) > *,
 table.table.dataTable.table-hover > tbody > tr:hover > * { box-shadow: none; }
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) > * { background-color: var(--bs-table-striped-bg); }
+table.table.dataTable.table-hover > tbody > tr:hover > * { background-color: var(--bs-table-hover-bg); }

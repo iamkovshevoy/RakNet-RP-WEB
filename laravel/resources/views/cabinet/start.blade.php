@@ -14,18 +14,18 @@
 <x-cabinet.page title="Начать игру">
 	<div class="row">
 		@foreach($steps as [$picture, $name])
-			<div class="{{ $picture === 'video1' ? 'col-xs-12' : 'col-xs-12 col-sm-6' }}">
-				<a href="#{{ $picture }}" data-toggle="modal" class="thumbnail"><img src="{{ $img }}/{{ $picture }}.png" width="100%" alt="{{ $name }}"></a>
+			<div class="{{ $picture === 'video1' ? 'col-12' : 'col-12 col-md-6' }}">
+				<a href="#{{ $picture }}" data-bs-toggle="modal" class="thumbnail"><img src="{{ $img }}/{{ $picture }}.png" width="100%" alt="{{ $name }}"></a>
 			</div>
 		@endforeach
 	</div>
 	@foreach($steps as [$picture, $name, $link])
-		<div class="modal fade" id="{{ $picture }}" tabindex="-1" role="dialog" aria-labelledby="{{ $picture }}-title" aria-hidden="true">
+		<div class="modal fade" id="{{ $picture }}" tabindex="-1" aria-labelledby="{{ $picture }}-title" aria-hidden="true">
 			<div class="modal-dialog @if($picture === 'video1') modal-lg @endif">
 				<div class="modal-content">
 					<div class="modal-header">
-						<button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">&times;</button>
 						<h4 class="modal-title" id="{{ $picture }}-title">{{ $name }}</h4>
+						<button type="button" class="close" data-bs-dismiss="modal" aria-label="Закрыть">&times;</button>
 					</div>
 					<div class="modal-body">
 						@switch($picture)
@@ -61,7 +61,7 @@
 						@elseif($link !== '')
 							<a href="{{ $link }}" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
 						@endif
-						<button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+						<button type="button" class="btn btn-light" data-bs-dismiss="modal">Закрыть</button>
 					</div>
 				</div>
 			</div>

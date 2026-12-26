@@ -5,7 +5,7 @@
 	<x-box>
 		<form class="search-form" id="ban-search" data-url="{{ url('/getban/all') }}">
 			<input type="text" class="form-control" id="ban_nick" maxlength="24" placeholder="Ник или его часть, от 3 букв" value="{{ $nick }}">
-			<button class="btn btn-white" type="submit">Искать</button>
+			<button class="btn btn-light" type="submit">Искать</button>
 		</form>
 		<x-data-table :titles="['Номер блокировки', 'Имя игрока - Номер аккаунта', 'Имя Администратора', 'Дата блокировки', 'Дата разблокировки', 'IP', 'Причина']">
 			@foreach($bans as $ban)
@@ -20,7 +20,7 @@
 				</tr>
 			@endforeach
 		</x-data-table>
-		@if($newer)<a class="btn btn-white" href="{{ route('bans.all', [$nick ?: '-', $newer]) }}">Новее</a>@endif
-		@if($older)<a class="btn btn-white" href="{{ route('bans.all', [$nick ?: '-', $older]) }}">Старее</a>@endif
+		@if($newer)<a class="btn btn-light" href="{{ route('bans.all', [$nick ?: '-', $newer]) }}">Новее</a>@endif
+		@if($older)<a class="btn btn-light" href="{{ route('bans.all', [$nick ?: '-', $older]) }}">Старее</a>@endif
 	</x-box>
 @endsection

@@ -6,7 +6,7 @@
 		<form class="search-form" action="{{ route('deletion') }}" method="POST">
 			@csrf
 			<input type="text" class="form-control" name="search" maxlength="24" placeholder="Ник или номер аккаунта" value="{{ $text }}" required>
-			<button class="btn btn-white" type="submit">Искать</button>
+			<button class="btn btn-light" type="submit">Искать</button>
 		</form>
 		@if($found)
 			@if($found->isEmpty())

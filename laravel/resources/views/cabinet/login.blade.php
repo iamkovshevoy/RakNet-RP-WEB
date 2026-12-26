@@ -1,7 +1,7 @@
 {{-- Step 1 of the login: the nick and the password --}}
 <x-cabinet.page title="Вход">
 	<div class="row">
-		<div class="col-xs-12 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
+		<div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
 			<div class="well no-padding">
 				<form action="{{ route('cabinet.login') }}" method="POST" class="smart-form client-form">
 					@csrf
@@ -30,7 +30,7 @@
 					</fieldset>
 					<footer>
 						<button type="submit" class="btn btn-primary">Войти</button>
-						<a href="{{ route('cabinet.start') }}" class="btn btn-default">Начать игру</a>
+						<a href="{{ route('cabinet.start') }}" class="btn btn-light">Начать игру</a>
 					</footer>
 				</form>
 			</div>

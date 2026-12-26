@@ -12,14 +12,14 @@ const menu = $("#side-menu");
 function fit()
 {
 	$("body").toggleClass("body-small", $(window).width() < PHONE_WIDTH);
-	$("#page-wrapper").css("min-height", Math.max($("nav.navbar-default").height(), $(window).height()) + "px");
+	$("#page-wrapper").css("min-height", Math.max($(".navbar-static-side").height(), $(window).height()) + "px");
 }
 
 // The login has no menu
 if(menu.length)
 {
 	Pace.start();
-	menu.metisMenu();
+	menu.metisMenu({collapseInClass: "show"});
 	$(window).on("load resize", fit);
 	fit();
 }

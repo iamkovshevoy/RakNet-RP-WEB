@@ -1,7 +1,7 @@
 // All scripts of the panel in one file. The order matters: jQuery and Bootstrap come first.
 // Every file looks for its own elements and does nothing on other pages.
 import './shared/jquery.js';
-import 'bootstrap';
+import './shared/bootstrap.js';
 import { startAjax } from './shared/ajax.js';
 import './shared/keypad.js';
 import './panel/menu.js';

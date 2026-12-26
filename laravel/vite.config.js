@@ -18,6 +18,12 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    css: {
+        preprocessorOptions: {
+            // Bootstrap 5 itself is written for older Sass: its warnings are not about our files
+            scss: { quietDeps: true, silenceDeprecations: ['import'] },
+        },
+    },
     // The dev server is open only for this computer
     server: {
         host: '127.0.0.1',

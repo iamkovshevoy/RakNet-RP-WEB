@@ -3,7 +3,7 @@
 <x-cabinet.page title="Настройки">
 	@if(session('result'))<x-alert :type="session('result')[0]">{{ session('result')[1] }}</x-alert>@endif
 	<div class="row">
-		<div class="col-xs-12 col-md-4">
+		<div class="col-12 col-lg-4">
 			<form action="{{ route('cabinet.settings.password') }}" method="POST" class="smart-form">
 				@csrf
 				<fieldset>
@@ -20,7 +20,7 @@
 				</fieldset>
 			</form>
 		</div>
-		<div class="col-xs-12 col-md-4">
+		<div class="col-12 col-lg-4">
 			@if((string) $member->code !== '')
 				<form action="{{ route('cabinet.settings.code.off') }}" method="POST" class="smart-form">
 					@csrf
@@ -43,7 +43,7 @@
 				</form>
 			@endif
 		</div>
-		<div class="col-xs-12 col-md-4">
+		<div class="col-12 col-lg-4">
 			<form action="{{ route('cabinet.settings.privacy') }}" method="POST" class="smart-form">
 				@csrf
 				<fieldset>

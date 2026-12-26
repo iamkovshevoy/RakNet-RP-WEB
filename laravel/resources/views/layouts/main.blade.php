@@ -11,7 +11,7 @@
 	</head>
 	<body>
 		<div id="wrapper">
-			<nav class="navbar-default navbar-static-side" role="navigation">
+			<nav class="navbar-static-side">
 				<div class="sidebar-collapse">
 					<ul class="nav" id="side-menu">
 						@include('partials.menu')
@@ -19,19 +19,17 @@
 				</div>
 			</nav>
 			<div id="page-wrapper" class="gray-bg">
-				<div class="row border-bottom">
-					<nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
-						<div class="navbar-header">
-							<a class="navbar-minimalize minimalize-styl-2 btn btn-primary" href="#"><i class="fa fa-bars"></i> </a>
-						</div>
-						<form class="navbar-right" action="{{ route('logout') }}" method="POST" style="padding: 14px 25px 0 0">
+				<div class="top-line border-bottom">
+					<nav class="d-flex align-items-start justify-content-md-between">
+						<a class="navbar-minimalize btn btn-primary" href="#"><i class="fa fa-bars"></i> </a>
+						<form action="{{ route('logout') }}" method="POST">
 							@csrf
-							<button class="btn btn-white btn-sm" type="submit"><i class="fa fa-sign-out"></i> Выйти</button>
+							<button class="btn btn-light btn-sm" type="submit"><i class="fa fa-sign-out"></i> Выйти</button>
 						</form>
 					</nav>
 				</div>
 				<div class="row wrapper border-bottom white-bg page-heading">
-					<div class="col-sm-4">
+					<div class="col-md-4">
 						<h2>@yield('title')</h2>
 					</div>
 				</div>

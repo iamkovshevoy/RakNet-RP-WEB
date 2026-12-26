@@ -2,7 +2,7 @@
 // Every file looks for its own elements and does nothing on other pages.
 import './shared/theme.js';
 import './shared/jquery.js';
-import 'bootstrap';
+import './shared/bootstrap.js';
 import { startAjax } from './shared/ajax.js';
 import './shared/keypad.js';
 import './cabinet/menu.js';
