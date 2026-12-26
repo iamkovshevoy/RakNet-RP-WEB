@@ -23,7 +23,7 @@
 - MariaDB 10.2.4 и новее или MySQL 8
 - Apache с `mod_rewrite`, `mod_headers` и разрешёнными `.htaccess` (`AllowOverride All`)
 
-Cron и Node не нужны.
+Cron не нужен. Node.js 22.12 или новее нужен только для сборки стилей и скриптов, на хостинге он не требуется.
 
 ## Установка
 
@@ -52,11 +52,15 @@ cd laravel
 composer install --no-dev --optimize-autoloader
 cp .env.example .env
 php artisan key:generate
+npm install
+npm run build
 ```
 
 В `.env` укажите доступ к базе, домены, адрес отправителя писем и `LETTER_KEY`: он должен совпадать с `authkey` в моде, в `gamemodes/src/player/auth.inc`. Для удаления аккаунтов из панели впишите в `FORUM_PATH` полный путь к папке `forum.raknet.ru` с косой чертой в конце. Все строки описаны в [laravel/README.md](laravel/README.md).
 
 Для общего входа укажите в `FORUM_COOKIE_DOMAIN` тот же домен, что в настройке форума `cookie_domain`, например `.example.com`.
+
+Если на хостинге нет Node.js, соберите стили у себя и загрузите папку `laravel/public/build`. Без неё страницы кабинета и панели не откроются.
 
 Команду `php artisan migrate` запускать не нужно, она отключена.
 

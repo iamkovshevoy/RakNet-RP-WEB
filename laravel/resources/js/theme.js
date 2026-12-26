@@ -1,4 +1,4 @@
-// Light and dark theme. Loaded in <head>, so that the page is not shown in the wrong theme first
+// Light and dark theme. The first choice is made earlier, in partials/theme-start.blade.php
 (function()
 {
 	var KEY = "theme", root = document.documentElement;

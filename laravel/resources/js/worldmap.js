@@ -1,7 +1,7 @@
 // Map of San Andreas for the house, business and petrol station pages. It needs no outside services.
 
 // image is a picture of the whole island, from -3000 to 3000 on both axes
-function WorldMap(root, image)
+export function WorldMap(root, image)
 {
 	var WORLD = 6000, HALF = 3000, MAX_SCALE = 0.7;
 	var scale = 0, left = 0, top = 0, markers = [], pointers = {}, moved = false, pinch = 0, opened = null;

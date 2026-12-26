@@ -9,7 +9,7 @@
 		<link href="{{ asset('template/raknet/css/animate.css') }}" rel="stylesheet">
 		<link href="{{ asset('template/raknet/css/style.css') }}" rel="stylesheet">
 		@yield('style')
-		<link href="{{ asset('template/raknet/css/panel.css') }}" rel="stylesheet">
+		@vite('resources/css/panel.css')
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 	</head>
 	<body>

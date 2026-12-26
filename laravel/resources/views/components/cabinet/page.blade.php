@@ -16,9 +16,8 @@
 		<link rel="stylesheet" href="{{ $assets }}/css/production-plugins.min.css">
 		<link rel="stylesheet" href="{{ $assets }}/css/production.min.css">
 		<link rel="stylesheet" href="{{ $assets }}/css/skins.min.css">
-		<link rel="stylesheet" href="{{ $assets }}/css/theme.css">
-		<link rel="stylesheet" href="{{ $assets }}/css/cabinet.css">
-		<script src="{{ $assets }}/js/theme.js"></script>
+		@include('partials.theme-start')
+		@vite(['resources/css/theme.css', 'resources/css/cabinet.css', 'resources/js/theme.js'])
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,300,400,700">
 	</head>

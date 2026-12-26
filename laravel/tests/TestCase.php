@@ -33,6 +33,13 @@ abstract class TestCase extends BaseTestCase
         return $app;
     }
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // The tests do not need the files built by npm
+        $this->withoutVite();
+    }
+
     protected function tearDown(): void
     {
         // MyISAM: a transaction does not cancel these rows
