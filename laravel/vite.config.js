@@ -11,8 +11,10 @@ export default defineConfig({
                 'resources/css/map.css',
                 'resources/css/panel.css',
                 'resources/js/cabinet.js',
+                'resources/js/cabinet/tables.js',
                 'resources/js/map.js',
                 'resources/js/panel.js',
+                'resources/js/panel/tables.js',
             ],
             // In the dev mode the page also reloads after a change of a template
             refresh: true,

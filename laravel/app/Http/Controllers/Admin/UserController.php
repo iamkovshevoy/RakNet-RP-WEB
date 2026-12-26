@@ -31,13 +31,13 @@ class UserController
         $name = is_string($name) ? trim($name) : '';
         $number = is_string($number) ? trim($number) : '';
 
-        $query = Member::select(['member_id', 'name', 'Level'])->orderBy('name')->limit(self::SEARCH_LIMIT);
+        $columns = ['member_id', 'name', 'Level'];
         if (! Text::fitsGame($name.$number) || $name.$number === '') {
             $members = collect();
         } elseif ($name === '') {
-            $members = $query->where('member_id', (int) $number)->get();
+            $members = Member::whereKey((int) $number)->get($columns);
         } else {
-            $members = $query->where('members_l_username', 'like', Text::mask(strtolower($name)))->where('member_id', 'like', Text::mask($number))->get();
+            $members = Member::byNick('members_l_username', $name, self::SEARCH_LIMIT, $number)->get($columns);
         }
 
         return view('admin.users-found', ['members' => $members]);

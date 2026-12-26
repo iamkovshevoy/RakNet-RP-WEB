@@ -23,3 +23,23 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Pages, styles, scripts and the map go to the browser compressed: about a fifth of their size. Pictures and fonts are compressed already.
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>
+
+# How long the browser keeps files and does not ask for them again. The pages themselves are never kept, see SecurityHeaders.
+<IfModule mod_headers.c>
+    # Pictures: a month. A changed picture needs a new name.
+    <FilesMatch "\.(webp|png|jpg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # Built files: a year. Their names change together with the content.
+    <If "%{REQUEST_URI} =~ m#/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>

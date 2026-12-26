@@ -71,15 +71,15 @@ class AccountDeletion
     /** By the number or by a part of the nick */
     public function search(string $text): Collection
     {
-        $query = Member::select(['member_id', 'name', 'Level', 'Admin', 'Online']);
+        $columns = ['member_id', 'name', 'Level', 'Admin', 'Online'];
         if (ctype_digit($text)) {
-            return $query->where('member_id', $text)->get();
+            return Member::whereKey($text)->get($columns);
         }
         if (! Text::fitsGame($text)) {
             return collect();
         }
 
-        return $query->where('members_l_username', 'like', Text::mask(strtolower($text)))->orderBy('name')->limit(self::SEARCH_LIMIT)->get();
+        return Member::byNick('members_l_username', $text, self::SEARCH_LIMIT)->get($columns);
     }
 
     /** What the account has. Read again right before the deletion. */

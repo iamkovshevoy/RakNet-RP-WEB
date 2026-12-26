@@ -233,7 +233,7 @@ html.dark-theme .page-footer {
 html.dark-theme .nav-tabs .nav-link {
 	background: transparent !important;
 }
-html.dark-theme img[src$="/shop/0.png"] {
+html.dark-theme img[src$="/shop/0.webp"] {
 	opacity: 0.05;
 }
 html.dark-theme .table td>div[style*="background"] {

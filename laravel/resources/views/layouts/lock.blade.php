@@ -5,6 +5,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>{{ config('raknet.project') }}</title>
+		@include('partials.fonts')
 		@vite(['resources/css/panel.css', 'resources/js/panel.js'])
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 	</head>

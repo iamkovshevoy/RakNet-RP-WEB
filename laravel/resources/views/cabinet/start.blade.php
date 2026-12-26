@@ -15,7 +15,7 @@
 	<div class="row">
 		@foreach($steps as [$picture, $name])
 			<div class="{{ $picture === 'video1' ? 'col-12' : 'col-12 col-md-6' }}">
-				<a href="#{{ $picture }}" data-bs-toggle="modal" class="thumbnail"><img src="{{ $img }}/{{ $picture }}.png" width="100%" alt="{{ $name }}"></a>
+				<a href="#{{ $picture }}" data-bs-toggle="modal" class="thumbnail"><img src="{{ $img }}/{{ $picture }}.webp" width="100%" alt="{{ $name }}"></a>
 			</div>
 		@endforeach
 	</div>
@@ -33,11 +33,11 @@
 								<p>Для начала игры вам потребуется Grand Theft Auto: San Andreas версии 1.0 для компьютера.</p>
 								@break
 							@case('samp1')
-								<p class="text-center"><img src="{{ $img }}/samp_logo.png" alt="SA:MP" style="max-width: 100%;"></p>
+								<p class="text-center"><img src="{{ $img }}/samp_logo.webp" alt="SA:MP" style="max-width: 100%;"></p>
 								<p>Чтобы играть по сети, нужен клиент SA:MP. Скачайте лаунчер open.mp и укажите в нём папку с установленной игрой.</p>
 								@break
 							@case('sanltd1')
-								<p class="text-center"><img src="{{ $img }}/sanltd.png" alt="SanLtd Team" style="max-width: 100%;"></p>
+								<p class="text-center"><img src="{{ $img }}/sanltd.webp" alt="SanLtd Team" style="max-width: 100%;"></p>
 								<p>Скачайте и установите русификатор от SanLtd Team в папку с установленной игрой.</p>
 								@break
 							@case('set1')

@@ -21,7 +21,7 @@
 - PHP 8.3 или новее с расширениями `mysqli`, `pdo_mysql`, `mbstring`, `gd`, `curl`, `openssl`, `dom`, `fileinfo`. Код проверен на PHP 8.6.0
 - [Composer](https://getcomposer.org/)
 - MariaDB 10.2.4 и новее или MySQL 8
-- Apache с `mod_rewrite`, `mod_headers` и разрешёнными `.htaccess` (`AllowOverride All`)
+- Apache с `mod_rewrite`, `mod_headers` и разрешёнными `.htaccess` (`AllowOverride All`). Для сжатия страниц нужны ещё `mod_deflate` и `mod_filter`, без них сайт работает, но открывается медленнее
 
 Cron не нужен. Node.js 22.12 или новее нужен только для сборки стилей и скриптов, на хостинге он не требуется.
 

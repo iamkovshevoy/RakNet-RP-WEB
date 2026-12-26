@@ -10,7 +10,7 @@
 		@vite(['resources/css/map.css', 'resources/js/map.js'])
 	</head>
 	<body>
-		<div id="map" data-image="{{ $assets }}/map.jpg" data-icons="{{ $assets }}/icons"></div>
+		<div id="map" data-image="{{ $assets }}/map.webp" data-icons="{{ $assets }}/icons"></div>
 		<script id="map-marks" type="application/json">@json($marks)</script>
 	</body>
 </html>

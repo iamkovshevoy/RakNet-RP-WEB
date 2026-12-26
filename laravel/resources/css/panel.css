@@ -1,5 +1,5 @@
 /* All styles of the panel in one file. The order matters: what stands lower changes what stands higher. */
-@import './shared/fonts.css';
+@import './shared/fonts.scss';
 @import './panel/bootstrap.scss';
 @import 'font-awesome/css/font-awesome.css';
 @import './shared/components.css';

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\Text;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +33,21 @@ class Member extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'member_group_id', 'g_id')->select(['g_id', 'prefix', 'suffix', 'g_access_cp']);
+    }
+
+    /**
+     * Players with this part in the nick, in the order of nicks. The numbers are found in the index of the column,
+     * and only the rows that will be shown are read from the table: it is wide, reading all of it takes long.
+     *
+     * @param  string  $column  `members_l_username` or `members_l_display_name`: both have an index
+     */
+    public static function byNick(string $column, string $part, int $limit, string $number = ''): Builder
+    {
+        $found = DB::table('members')->select('member_id as found_id')->where($column, 'like', Text::mask(strtolower($part)))
+            ->when($number !== '', fn ($query) => $query->where('member_id', 'like', Text::mask($number)))
+            ->orderBy($column)->limit($limit);
+
+        return self::query()->joinSub($found, 'found', 'found.found_id', '=', 'members.member_id')->orderBy('members.name');
     }
 
     /** The nick in the colour of the group. The prefix and the suffix are HTML from the settings of the forum. */

@@ -45,7 +45,7 @@ class FriendController
 
         return view('cabinet.friends-found', [
             'key' => $player->forumKey(),
-            'members' => Member::where('members_l_username', 'like', Text::mask(strtolower($name)))->orderBy('name')->limit(self::SEARCH_LIMIT)
+            'members' => Member::byNick('members_l_username', $name, self::SEARCH_LIMIT)
                 ->get(['member_id', 'name', 'Char', 'Job', 'Member', 'Rank', 'Online']),
         ]);
     }

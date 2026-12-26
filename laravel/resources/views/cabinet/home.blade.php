@@ -4,7 +4,7 @@
 	<div id="slides" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
 		<div class="carousel-inner">
 			@for($i = 1; $i <= 8; $i++)
-				<div class="carousel-item @if($i === 1) active @endif"><img src="{{ $assets }}/img/slide/{{ $i }}.webp" width="1100" height="500" alt=""></div>
+				<div class="carousel-item @if($i === 1) active @endif"><img src="{{ $assets }}/img/slide/{{ $i }}.webp" width="1100" height="500" alt="" fetchpriority="{{ $i === 1 ? 'high' : 'low' }}"></div>
 			@endfor
 		</div>
 	</div>

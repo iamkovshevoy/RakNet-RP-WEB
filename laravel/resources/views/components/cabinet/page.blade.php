@@ -13,13 +13,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
 		@include('partials.theme-start')
+		@include('partials.fonts')
 		@vite(['resources/css/cabinet.css', 'resources/js/cabinet.js'])
+		@stack('scripts')
 		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 	</head>
 	<body class="smart-style-2 container menu-on-top">
 		<header id="header">
 			<div id="logo-group">
-				<span id="logo"><img src="{{ $assets }}/img/logo.png" alt="{{ config('raknet.project') }}"></span>
+				<span id="logo"><img src="{{ $assets }}/img/logo.webp" alt="{{ config('raknet.project') }}"></span>
 			</div>
 			<div class="float-end">
 				<div id="hide-menu" class="btn-header float-end">

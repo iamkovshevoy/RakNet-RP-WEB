@@ -1,108 +1,108 @@
 // Bootstrap with the colours, the font and the sizes of the cabinet. The rest is as in the library.
 // All names of the variables: node_modules/bootstrap/scss/_variables.scss
-@use 'bootstrap/scss/bootstrap' as * with (
-	$font-family-sans-serif: ('Open Sans', Arial, Helvetica, sans-serif),
-	$font-size-base: 13px,
-	$font-size-sm: 12px,
-	$font-size-lg: 17px,
-	$line-height-base: 1.42857143,
-	$line-height-sm: 1.5,
-	$line-height-lg: 1.33,
-	$enable-rfs: false,
-	$enable-smooth-scroll: false,
-	$h1-font-size: 24px,
-	$h2-font-size: 22px,
-	$h3-font-size: 19px,
-	$h4-font-size: 18px,
-	$h5-font-size: 17px,
-	$h6-font-size: 15px,
-	$headings-font-weight: 300,
-	$headings-line-height: 1.1,
-	$paragraph-margin-bottom: 9px,
-	$hr-margin-y: 18px,
-	$hr-border-color: #eee,
-	$hr-opacity: 1,
+$font-family-sans-serif: ('Open Sans', Arial, Helvetica, sans-serif);
+$font-size-base: 13px;
+$font-size-sm: 12px;
+$font-size-lg: 17px;
+$line-height-base: 1.42857143;
+$line-height-sm: 1.5;
+$line-height-lg: 1.33;
+$enable-rfs: false;
+$enable-smooth-scroll: false;
+$h1-font-size: 24px;
+$h2-font-size: 22px;
+$h3-font-size: 19px;
+$h4-font-size: 18px;
+$h5-font-size: 17px;
+$h6-font-size: 15px;
+$headings-font-weight: 300;
+$headings-line-height: 1.1;
+$paragraph-margin-bottom: 9px;
+$hr-margin-y: 18px;
+$hr-border-color: #eee;
+$hr-opacity: 1;
 
-	$primary: #3276b1,
-	$success: #739e73,
-	$info: #57889c,
-	$warning: #c79121,
-	$danger: #a90329,
-	$body-color: #333,
-	$border-color: #ddd,
-	$border-radius: 2px,
-	$border-radius-sm: 2px,
-	$border-radius-lg: 3px,
-	$link-decoration: none,
-	$link-hover-decoration: none,
-	$link-hover-color: #204c73,
+$primary: #3276b1;
+$success: #739e73;
+$info: #57889c;
+$warning: #c79121;
+$danger: #a90329;
+$body-color: #333;
+$border-color: #ddd;
+$border-radius: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 3px;
+$link-decoration: none;
+$link-hover-decoration: none;
+$link-hover-color: #204c73;
 
-	$grid-gutter-width: 26px,
-	$container-max-widths: (md: 746px, lg: 966px, xl: 1166px),
+$grid-gutter-width: 26px;
+$container-max-widths: (md: 746px, lg: 966px, xl: 1166px);
 
-	$btn-border-width: 0,
-	$btn-border-radius: 0,
-	$btn-border-radius-sm: 0,
-	$btn-border-radius-lg: 0,
-	$btn-padding-y: 6px,
-	$btn-padding-x: 12px,
-	$btn-padding-y-lg: 10px,
-	$btn-padding-x-lg: 16px,
-	$btn-font-weight: 400,
-	$btn-focus-width: 0,
+$btn-border-width: 0;
+$btn-border-radius: 0;
+$btn-border-radius-sm: 0;
+$btn-border-radius-lg: 0;
+$btn-padding-y: 6px;
+$btn-padding-x: 12px;
+$btn-padding-y-lg: 10px;
+$btn-padding-x-lg: 16px;
+$btn-font-weight: 400;
+$btn-focus-width: 0;
 
-	$input-padding-y: 6px,
-	$input-padding-x: 12px,
-	$input-placeholder-color: #999,
-	$input-color: #555,
-	$input-border-color: #ccc,
-	$input-border-radius: 0,
+$input-padding-y: 6px;
+$input-padding-x: 12px;
+$input-placeholder-color: #999;
+$input-color: #555;
+$input-border-color: #ccc;
+$input-border-radius: 0;
 
-	$table-color: currentColor,
-	$table-bg: transparent,
-	$table-cell-padding-y: 8px,
-	$table-cell-padding-x: 10px,
-	$table-striped-bg: #f9f9f9,
-	$table-hover-bg: #ecf3f8,
+$table-color: currentColor;
+$table-bg: transparent;
+$table-cell-padding-y: 8px;
+$table-cell-padding-x: 10px;
+$table-striped-bg: #f9f9f9;
+$table-hover-bg: #ecf3f8;
 
-	$nav-link-padding-y: 9px,
-	$nav-link-padding-x: 10px,
-	$nav-link-focus-box-shadow: none,
-	$nav-tabs-link-hover-border-color: #eee #eee #ddd,
-	$nav-tabs-link-active-bg: #fff,
-	$nav-tabs-link-active-color: #555,
+$nav-link-padding-y: 9px;
+$nav-link-padding-x: 10px;
+$nav-link-focus-box-shadow: none;
+$nav-tabs-link-hover-border-color: #eee #eee #ddd;
+$nav-tabs-link-active-bg: #fff;
+$nav-tabs-link-active-color: #555;
 
-	$pagination-padding-y-sm: 5px,
-	$pagination-padding-x-sm: 10px,
-	$pagination-border-color: #ddd,
-	$pagination-hover-bg: #eee,
-	$pagination-hover-border-color: #ddd,
-	$pagination-disabled-color: #999,
-	$pagination-disabled-bg: #fff,
-	$pagination-disabled-border-color: #ddd,
-	$pagination-focus-box-shadow: none,
+$pagination-padding-y-sm: 5px;
+$pagination-padding-x-sm: 10px;
+$pagination-border-color: #ddd;
+$pagination-hover-bg: #eee;
+$pagination-hover-border-color: #ddd;
+$pagination-disabled-color: #999;
+$pagination-disabled-bg: #fff;
+$pagination-disabled-border-color: #ddd;
+$pagination-focus-box-shadow: none;
 
-	$badge-font-size: 75%,
-	$badge-padding-y: .2em,
-	$badge-padding-x: .6em,
-	$badge-border-radius: .25em,
+$badge-font-size: 75%;
+$badge-padding-y: .2em;
+$badge-padding-x: .6em;
+$badge-border-radius: .25em;
 
-	$modal-md: 600px,
-	$modal-lg: 900px,
-	$modal-dialog-margin: 0,
-	$modal-dialog-margin-y-sm-up: 30px,
-	$modal-inner-padding: 20px,
-	$modal-footer-margin-between: 0,
-	$modal-content-border-radius: 3px,
-	$modal-header-border-color: #e5e5e5,
-	$modal-header-padding-y: 15px,
-	$modal-header-padding-x: 15px,
-	$modal-title-line-height: 1.42857143,
-	$zindex-modal-backdrop: 1290,
-	$zindex-modal: 1300,
+$modal-md: 600px;
+$modal-lg: 900px;
+$modal-dialog-margin: 0;
+$modal-dialog-margin-y-sm-up: 30px;
+$modal-inner-padding: 20px;
+$modal-footer-margin-between: 0;
+$modal-content-border-radius: 3px;
+$modal-header-border-color: #e5e5e5;
+$modal-header-padding-y: 15px;
+$modal-header-padding-x: 15px;
+$modal-title-line-height: 1.42857143;
+$zindex-modal-backdrop: 1290;
+$zindex-modal: 1300;
 
-	$carousel-transition-duration: .7s
-);
+$carousel-transition-duration: .7s;
+
+@import '../shared/bootstrap-parts';
 
 // The buttons: usual, border, under the mouse and its border
 @each $name, $background, $border, $hover, $hover-border in (

@@ -28,7 +28,7 @@ class SearchController
         } elseif (! $attempts->take('search_ip', (string) $request->ip(), self::PER_MINUTE, 60)) {
             $hint = ['danger', 'Слишком много запросов. Подождите минуту.'];
         } else {
-            $members = Member::with('group')->where('members_l_display_name', 'like', Text::mask(strtolower($name)))->orderBy('name')->limit(self::LIMIT)
+            $members = Member::byNick('members_l_display_name', $name, self::LIMIT)->with('group')
                 ->get(['member_id', 'members_display_name', 'member_group_id', 'Level', 'Char', 'Job', 'Member', 'Rank']);
         }
 

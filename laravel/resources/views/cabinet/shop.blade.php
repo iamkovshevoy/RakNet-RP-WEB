@@ -68,7 +68,7 @@
 				@csrf
 				<input type="hidden" name="model" value="{{ $car->model }}">
 				<input type="hidden" name="price" value="{{ $car->price }}">
-				<img data-src="{{ asset('template/raknet/img/cars/'.$car->model.'.png') }}" alt="{{ $car->name }}">
+				<img data-src="{{ asset('template/raknet/img/cars/'.$car->model.'.webp') }}" alt="{{ $car->name }}">
 				<div>
 					Название: {{ $car->name }}<br>
 					Максимальная скорость: {{ $car->speed }} км/ч<br>

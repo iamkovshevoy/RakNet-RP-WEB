@@ -17,6 +17,6 @@ function element(tag, text)
 for(const mark of marks)
 {
 	const lines = mark.lines.map((line) => element('b', line[0] + ':') + ' ' + element('span', line[1]) + (line[2] ? ' <span style="color: green;">$</span>' : ''));
-	map.addMarker(root.dataset.icons + '/' + mark.icon + '.png', mark.x, mark.y, element('h3', mark.title) + lines.join('<br>'));
+	map.addMarker(root.dataset.icons + '/' + mark.icon + '.webp', mark.x, mark.y, element('h3', mark.title) + lines.join('<br>'));
 }
 map.draw();

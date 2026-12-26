@@ -7,7 +7,7 @@
 			@foreach($vehicles as $vehicle)
 				<td>
 					<p>{{ \App\Support\GameData::vehicleName($vehicle->Model) }}</p>
-					<img src="{{ $images }}/cars/{{ $vehicle->Model }}.png">
+					<img loading="lazy" src="{{ $images }}/cars/{{ $vehicle->Model }}.webp">
 					<p>Тип: {{ \App\Support\GameData::vehicleType($vehicle->Model) }}</p>
 					<p>Пробег: {{ floor($vehicle->Probeg) }} км.</p>
 					<p>Цвета:
