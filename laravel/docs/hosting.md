@@ -59,8 +59,8 @@ MAIL_FROM_ADDRESS=no-reply@example.com
 
 ## Обновление
 
-1. Соберите стили: `npm run build`.
-2. Загрузите изменённые файлы и `public/build`.
+1. На своём компьютере выполните `npm install`, если менялся `package-lock.json`, затем соберите стили: `npm run build`.
+2. Загрузите изменённые файлы и папку `public/build` целиком. Имена собранных файлов меняются, поэтому старые в ней потом можно удалить.
 3. Выполните `composer install --no-dev --optimize-autoloader`, если менялся `composer.lock`.
 4. Выполните `php artisan config:cache`, `route:cache` и `view:cache`.
 

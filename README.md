@@ -10,7 +10,7 @@
 
 | Папка или файл | Что это |
 |---|---|
-| `laravel` | личный кабинет, админ-панель и письма с кодом при регистрации в игре. Начните с [laravel/README.md](laravel/README.md), документация лежит в [laravel/docs](laravel/docs) |
+| `laravel` | личный кабинет, админ-панель и письма с кодом при регистрации в игре: Laravel 13, Bootstrap 5, Vite. Начните с [laravel/README.md](laravel/README.md), документация лежит в [laravel/docs](laravel/docs) |
 | `forum.raknet.ru` | форум на IP.Board 3.4.8 |
 | `database.sql` | готовая база для игры, форума и сайта |
 
@@ -63,6 +63,8 @@ npm run build
 Если на хостинге нет Node.js, соберите стили у себя и загрузите папку `laravel/public/build`. Без неё страницы кабинета и панели не откроются.
 
 Команду `php artisan migrate` запускать не нужно, она отключена.
+
+**Если сайт уже стоит** и вы скачали новую версию, ещё раз выполните `npm install` и `npm run build`: библиотеки могли измениться. Базу и `.env` при этом не трогайте. Порядок обновления на хостинге описан в [laravel/docs/hosting.md](laravel/docs/hosting.md#обновление).
 
 ### 3. Домены
 

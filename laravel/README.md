@@ -2,7 +2,7 @@
 
 Админ-панель и личный кабинет ролевого сервера RakNet RP (SA-MP / open.mp). Отсюда же уходят письма с кодом при регистрации в игре. Форум IP.Board остаётся как есть.
 
-**Стек:** PHP 8.3 или новее, Laravel 13, Blade, MySQL, Vite. Node.js 22.12 или новее нужен только для сборки стилей и скриптов, на хостинге он не требуется.
+**Стек:** PHP 8.3 или новее, Laravel 13, Blade, MySQL, Bootstrap 5, Vite. Node.js 22.12 или новее нужен только для сборки стилей и скриптов, на хостинге он не требуется.
 
 ## Что умеет
 
@@ -24,7 +24,7 @@
 | [docs/database.md](docs/database.md) | таблицы и колонки, что можно и нельзя менять |
 | [docs/accounts.md](docs/accounts.md) | вход, пароли, код безопасности, ограничение попыток, удаление аккаунта |
 | [docs/money.md](docs/money.md) | R-Shop, донат-коды, оплата, аукцион |
-| [docs/frontend.md](docs/frontend.md) | стили, скрипты, библиотеки из npm и их обновление, Vite, тёмная тема |
+| [docs/frontend.md](docs/frontend.md) | стили, скрипты, Bootstrap 5, библиотеки из npm и их обновление, Vite, тёмная тема |
 | [docs/settings.md](docs/settings.md) | все строки `.env` и `config/raknet.php` |
 | [docs/hosting.md](docs/hosting.md) | установка на хостинг, переезд со старых сайтов, обновление |
 | [forum-bridge/README.md](forum-bridge/README.md) | как сайт удаляет аккаунт кодом форума |
@@ -80,6 +80,8 @@ npm install
 npm run build
 ```
 
+Повторяйте обе команды, когда скачали новую версию проекта: в ней могли смениться библиотеки. Если стили выглядят странно, обновите страницу через Ctrl+F5.
+
 **4. Запуск.**
 
 ```powershell
@@ -106,7 +108,7 @@ php artisan serve
 | `resources/css`, `resources/js`, `resources/images` | стили, скрипты и картинки для стилей, их собирает Vite |
 | `resources/data` | названия машин, фракций, рангов и работ, характеристики машин R-Shop |
 | `public/template` | картинки сайтов |
-| `package.json` | библиотеки для браузера: jQuery, Bootstrap, DataTables, значки, шрифт |
+| `package.json` | библиотеки для браузера: jQuery 3, Bootstrap 5, DataTables 2, значки, шрифт |
 | `forum-bridge` | удаление аккаунта кодом форума в отдельном процессе |
 | `tests` | автотесты |
 | `docs` | документация |

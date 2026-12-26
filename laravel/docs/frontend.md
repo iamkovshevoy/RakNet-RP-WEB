@@ -63,7 +63,7 @@
 - Названия классов стандартные, примеры есть на https://getbootstrap.com/docs/5.3. Подходят `col-md-6`, `btn btn-primary`, `text-end`, `d-none d-md-block` и остальные.
 - Цвета, размеры, шрифт и ширина сайта меняются в `bootstrap.scss` нужного сайта. Правила библиотеки руками не переписывайте.
 - Окно открывает кнопка с `data-bs-toggle="modal"` и `data-bs-target="#имя"`. Из скрипта — функция `openWindow` из `js/shared/bootstrap.js`.
-- Из скриптов Bootstrap подключены только окна, вкладки и слайдер. Понадобятся выпадающие меню или подсказки — выполните `npm install @popperjs/core` и добавьте в `js/shared/bootstrap.js` строку `import 'bootstrap/js/dist/dropdown';` или `tooltip`.
+- Из скриптов Bootstrap подключены только окна, вкладки и слайдер. Понадобятся выпадающие меню или подсказки — выполните `npm install @popperjs/core` и добавьте в `js/shared/bootstrap.js` строку `import 'bootstrap/js/dist/dropdown';` или `tooltip`. Подсказки, в отличие от меню, нужно ещё включить своим скриптом.
 - Примеры для Bootstrap 3 из интернета не подойдут: там `data-toggle`, `col-xs-6`, `pull-right`, `btn-default`. Сейчас это `data-bs-toggle`, `col-6`, `float-end`, `btn-light`.
 
 ## Команды
