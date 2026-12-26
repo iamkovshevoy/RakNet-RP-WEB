@@ -20,4 +20,10 @@ class Cached
 
         return collect($rows)->map(fn (array $row) => (object) $row);
     }
+
+    /** The list has changed on the site itself: the next visitor gets a new one at once */
+    public static function forget(string $key): void
+    {
+        Cache::forget($key);
+    }
 }

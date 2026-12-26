@@ -13,12 +13,15 @@ use Illuminate\View\View;
 /** Biographies that the administrators have approved */
 class BiographyController
 {
+    /** The list with the numbers of the likes in the cache */
+    private const LIST = 'biographies';
+
     public function __construct(private CabinetAuth $auth) {}
 
     /** Biographies of all the players with open profiles */
     public function index(): View
     {
-        return view('cabinet.bio-list', ['biographies' => Cached::rows('biographies', fn () => DB::table('profile_portal as p')->join('members as m', 'm.member_id', '=', 'p.pp_member_id')
+        return view('cabinet.bio-list', ['biographies' => Cached::rows(self::LIST, fn () => DB::table('profile_portal as p')->join('members as m', 'm.member_id', '=', 'p.pp_member_id')
             ->where('p.pp_about_me', '>', '')->where('p.pp_moderators_confirm', Profile::APPROVED)->where('m.profile_setup', '<>', Member::PROFILE_CLOSED)
             ->orderBy('m.member_id')->select(['m.member_id', 'm.name', 'm.Char'])
             ->selectSub(DB::table('likes')->selectRaw('COUNT(*)')->whereColumn('likes.pp_member_id', 'm.member_id'), 'likes')->get())]);
@@ -51,6 +54,9 @@ class BiographyController
             return response('', 404);
         }
         $added = DB::table('likes')->insertOrIgnore(['pp_member_id' => $id, 'member_id' => $this->auth->player()->member_id]);
+        if ($added) {
+            Cached::forget(self::LIST);
+        }
 
         return response($added ? 'Мне нравится '.$this->likes($id) : 'Вы уже ставили отметку мне нравится');
     }

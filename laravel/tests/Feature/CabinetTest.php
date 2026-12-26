@@ -151,7 +151,10 @@ class CabinetTest extends CabinetTestCase
         $this->get($url)->assertSee('Одобрил')->assertSee('Bio_Judge')->assertDontSee('id="like"', false);
 
         $this->play($this->member('Bio_Reader'))->get($url)->assertSee('id="like"', false);
+        $likes = fn () => $this->get('/bio')->viewData('biographies')->firstWhere('member_id', $author->member_id)->likes;
+        $this->assertSame(0, $likes());
         $this->post("/bio/like/{$author->member_id}")->assertOk()->assertSee('Мне нравится 1');
+        $this->assertSame(1, $likes(), 'the list must not wait until its cache is over');
         $this->post("/bio/like/{$author->member_id}")->assertSee('уже ставили');
         $this->get($url)->assertDontSee('id="like"', false);
         $this->assertSame(1, DB::table('likes')->where('pp_member_id', $author->member_id)->count());
