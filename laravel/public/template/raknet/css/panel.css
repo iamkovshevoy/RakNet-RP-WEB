@@ -1,0 +1,8 @@
+/* Additions of the panel to the theme */
+.search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.search-form .form-control { flex: 0 1 340px; width: auto; min-width: 0; }
+.search-form .btn { margin: 0; }
+.dataTables_length select.form-control { display: inline-block; width: auto; margin: 0 4px; padding: 2px 8px; }
+.dataTables_filter input.form-control { margin-left: 6px; }
+/* The arrows are drawn with a font, the theme has no pictures for them */
+table.dataTable thead [class*="sorting"] { background-image: none; }
