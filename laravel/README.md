@@ -22,7 +22,7 @@ php artisan key:generate
 php artisan serve
 ```
 
-Затем в `.env` указать базу. Файл `.env` в Git не попадает. Письма при `MAIL_MAILER=log` не отправляются, код из письма виден в `storage/logs`.
+Затем в `.env` указать базу: `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. Файл `.env` в Git не попадает. Письма при `MAIL_MAILER=log` не отправляются, код из письма виден в `storage/logs`.
 
 Сайт выбирается по адресу. С настройками из `.env.example` на своём компьютере панель открывается на `http://127.0.0.1:8000`, кабинет на `http://localhost:8000`.
 
@@ -147,7 +147,7 @@ php vendor/bin/phpunit
 
 - Домены кабинета, панели и писем смотрят в папку `public`, остальные папки снаружи не видны.
 - `APP_ENV=production`, `APP_DEBUG=false`, адрес с `https`, `SESSION_SECURE_COOKIE=true`.
-- `MAIL_MAILER=sendmail` или `smtp`, иначе не придут коды для входа и ссылки для сброса кода.
+- `MAIL_FROM_ADDRESS` — ваш адрес отправителя, `MAIL_MAILER=sendmail` или `smtp`, иначе не придут коды для входа и ссылки для сброса кода.
 - Папки `storage` и `bootstrap/cache` доступны для записи.
 - Для удаления аккаунтов нужны функция `proc_open`, консольный PHP и форум на том же сервере.
 - Старые сайты могут работать рядом на своих адресах: база, журнал и счётчики попыток общие.

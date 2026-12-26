@@ -38,6 +38,7 @@
         <env name="ROBOKASSA_PASSWORD2" value="test-two" force="true"/>
         <env name="UNITPAY_PUBLIC_KEY" value="1-test" force="true"/>
         <env name="UNITPAY_SECRET_KEY" value="test-secret" force="true"/>
+        <env name="MAIL_FROM_ADDRESS" value="no-reply@example.com" force="true"/>
         <env name="LETTER_HOST" value="mail.test" force="true"/>
         <env name="LETTER_KEY" value="test-key" force="true"/>
         <env name="GAME_ADDRESSES" value="10.0.0.5, 10.0.0.6" force="true"/>
